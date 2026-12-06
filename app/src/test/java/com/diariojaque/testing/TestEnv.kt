@@ -1,0 +1,54 @@
+package com.diariojaque.testing
+
+import android.content.Context
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import com.diariojaque.core.data.CatalogSeeder
+import com.diariojaque.core.data.SelfCareRepository
+import com.diariojaque.core.database.AppDatabase
+import com.diariojaque.core.datastore.SettingsRepository
+import com.diariojaque.core.time.TodayProvider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import java.io.File
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+
+/** Relógio de teste que pode avançar. */
+class MutableClock(var current: Instant, private val zoneId: ZoneId = ZoneOffset.UTC) : Clock() {
+    override fun getZone(): ZoneId = zoneId
+    override fun withZone(zone: ZoneId): Clock = MutableClock(current, zone)
+    override fun instant(): Instant = current
+    fun advance(duration: Duration) {
+        current = current.plus(duration)
+    }
+}
+
+/** Banco em memória, DataStore temporário e relógio controlado. */
+class TestEnv(start: Instant = Instant.parse("2026-12-06T12:00:00Z")) {
+    val context: Context = ApplicationProvider.getApplicationContext()
+    val clock = MutableClock(start)
+    val time = TodayProvider { clock }
+    val db: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
+    private val file = File.createTempFile("settings", ".preferences_pb", context.cacheDir).also { it.delete() }
+    val settings = SettingsRepository(
+        PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)) { file },
+    )
+    val selfCare = SelfCareRepository(db, settings, time)
+    val seeder = CatalogSeeder(db, settings, selfCare, time)
+
+    fun advance(duration: Duration) {
+        clock.advance(duration)
+        time.refresh()
+    }
+
+    fun close() {
+        db.close()
+        file.delete()
+    }
+}

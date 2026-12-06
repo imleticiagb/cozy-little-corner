@@ -113,57 +113,57 @@ estática de tokens, ícones e ilustrações-base em grafite.
 
 ### Regras de domínio (`:domain`)
 
-- [ ] T047 [P] Create `D/time/DateFormats.kt` (`longPtBr`) and `D/time/DayBoundary.kt` per contracts/domain-rules.md (FR-001)
-- [ ] T048 [P] Create `D/gamification/XpModels.kt` (`XpSource`, `XpGrantRecord`, `RewardDecision`, `DenyReason`) matching data-model.md XpGrantEntity.source
-- [ ] T049 Implement `D/gamification/XpPolicy.kt` (15/10 XP, limites 5/5/4/6, cooldown 30 min, precedência de negações) per contracts/domain-rules.md (RF27, FR-063–FR-065)
-- [ ] T050 [P] Implement `D/gamification/LevelCalculator.kt` (1 + ⌊XP/100⌋, progresso no nível) (FR-066)
-- [ ] T051 [P] Implement `D/gamification/UnlockCatalog.kt` with the 10 pets (150 XP cada, RF28), 12 wardrobe items by level (RF29) and 12 decor items by XP (RF30) from data-model.md §8, including `newUnlocks(beforeXp, afterXp)`
-- [ ] T052 [P] Implement `D/gamification/CareRules.kt` and `D/gamification/PetDecay.kt` (efeitos, teto 100, −5/3 h, piso 50, relógio retroativo) per contracts/domain-rules.md (FR-061a, FR-062)
-- [ ] T053 [P] Implement `D/medication/MedicationSchedule.kt` (`dosesOn`, `canMark`) using data-model.md MedicationScheduleEntity.valid_from, MedicationScheduleEntity.valid_to, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.start_date, MedicationScheduleEntity.end_date and MedicationEntity.deleted_at
-- [ ] T054 [P] Implement `D/water/WaterRules.kt` enforcing data-model.md WaterLogEntity.total_ml and goal range of data-model.md §7 `water_goal_ml` (FR-020, FR-023, FR-024)
-- [ ] T055 [P] Implement `D/diary/DiaryFilter.kt` (`QuickFilter`, `isCompleted`, effective date) per data-model.md DiaryEntryEntity.effective_date and DiaryEntryEntity.completed
-- [ ] T056 [P] Implement `D/media/TextNormalizer.kt` and `D/media/MediaFilter.kt` (normalização NFD, "ou" dentro do grupo, "e" entre grupos) for data-model.md MediaItemEntity.title_normalized
+- [X] T047 [P] Create `D/time/DateFormats.kt` (`longPtBr`) and `D/time/DayBoundary.kt` per contracts/domain-rules.md (FR-001)
+- [X] T048 [P] Create `D/gamification/XpModels.kt` (`XpSource`, `XpGrantRecord`, `RewardDecision`, `DenyReason`) matching data-model.md XpGrantEntity.source
+- [X] T049 Implement `D/gamification/XpPolicy.kt` (15/10 XP, limites 5/5/4/6, cooldown 30 min, precedência de negações) per contracts/domain-rules.md (RF27, FR-063–FR-065)
+- [X] T050 [P] Implement `D/gamification/LevelCalculator.kt` (1 + ⌊XP/100⌋, progresso no nível) (FR-066)
+- [X] T051 [P] Implement `D/gamification/UnlockCatalog.kt` with the 10 pets (150 XP cada, RF28), 12 wardrobe items by level (RF29) and 12 decor items by XP (RF30) from data-model.md §8, including `newUnlocks(beforeXp, afterXp)`
+- [X] T052 [P] Implement `D/gamification/CareRules.kt` and `D/gamification/PetDecay.kt` (efeitos, teto 100, −5/3 h, piso 50, relógio retroativo) per contracts/domain-rules.md (FR-061a, FR-062)
+- [X] T053 [P] Implement `D/medication/MedicationSchedule.kt` (`dosesOn`, `canMark`) using data-model.md MedicationScheduleEntity.valid_from, MedicationScheduleEntity.valid_to, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.start_date, MedicationScheduleEntity.end_date and MedicationEntity.deleted_at
+- [X] T054 [P] Implement `D/water/WaterRules.kt` enforcing data-model.md WaterLogEntity.total_ml and goal range of data-model.md §7 `water_goal_ml` (FR-020, FR-023, FR-024)
+- [X] T055 [P] Implement `D/diary/DiaryFilter.kt` (`QuickFilter`, `isCompleted`, effective date) per data-model.md DiaryEntryEntity.effective_date and DiaryEntryEntity.completed
+- [X] T056 [P] Implement `D/media/TextNormalizer.kt` and `D/media/MediaFilter.kt` (normalização NFD, "ou" dentro do grupo, "e" entre grupos) for data-model.md MediaItemEntity.title_normalized
 
 ### Testes de domínio
 
-- [ ] T057 [P] Write `DT/gamification/XpPolicyTest.kt` with every row and precedence rule of contracts/domain-rules.md XpPolicy
-- [ ] T058 [P] Write `DT/gamification/LevelAndUnlockTest.kt` with the XP/level/unlock table of contracts/domain-rules.md
-- [ ] T059 [P] Write `DT/gamification/PetDecayTest.kt` and `DT/gamification/CareRulesTest.kt` with the decay table of contracts/domain-rules.md
-- [ ] T060 [P] Write `DT/medication/MedicationScheduleTest.kt` (seg/qui, término, versões, exclusão)
-- [ ] T061 [P] Write `DT/water/WaterRulesTest.kt`, `DT/diary/DiaryFilterTest.kt`, `DT/media/TextNormalizerTest.kt`, `DT/time/DateFormatsTest.kt`
+- [X] T057 [P] Write `DT/gamification/XpPolicyTest.kt` with every row and precedence rule of contracts/domain-rules.md XpPolicy
+- [X] T058 [P] Write `DT/gamification/LevelAndUnlockTest.kt` with the XP/level/unlock table of contracts/domain-rules.md
+- [X] T059 [P] Write `DT/gamification/PetDecayTest.kt` and `DT/gamification/CareRulesTest.kt` with the decay table of contracts/domain-rules.md
+- [X] T060 [P] Write `DT/medication/MedicationScheduleTest.kt` (seg/qui, término, versões, exclusão)
+- [X] T061 [P] Write `DT/water/WaterRulesTest.kt`, `DT/diary/DiaryFilterTest.kt`, `DT/media/TextNormalizerTest.kt`, `DT/time/DateFormatsTest.kt`
 
 ### Banco Room
 
-- [ ] T062 Create `A/core/database/Converters.kt` (LocalDate ISO, LocalTime `HH:MM`, Instant epoch ms, enums por nome)
-- [ ] T063 [P] Create `A/core/database/entity/MedicationEntities.kt` with MedicationEntity, MedicationScheduleEntity and MedicationLogEntity per data-model.md MedicationEntity.name, MedicationEntity.deleted_at, MedicationScheduleEntity.medication_id, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.end_date, MedicationLogEntity.date, MedicationLogEntity.time (unique with medication_id and date), MedicationLogEntity.taken_at
-- [ ] T064 [P] Create `A/core/database/entity/WaterLogEntity.kt` per data-model.md WaterLogEntity.date, WaterLogEntity.total_ml, WaterLogEntity.goal_ml
-- [ ] T065 [P] Create `A/core/database/entity/MealEntity.kt` per data-model.md MealEntity.description, MealEntity.type, MealEntity.date, MealEntity.deleted_at
-- [ ] T066 [P] Create `A/core/database/entity/MediaItemEntity.kt` per data-model.md MediaItemEntity.title, MediaItemEntity.title_normalized, MediaItemEntity.category, MediaItemEntity.status, MediaItemEntity.cover_local_path, MediaItemEntity.cover_url, MediaItemEntity.season, MediaItemEntity.episode, MediaItemEntity.notes, MediaItemEntity.rating, MediaItemEntity.deleted_at
-- [ ] T067 [P] Create `A/core/database/entity/DiaryEntities.kt` with DiaryEntryEntity and DiaryChecklistItemEntity per data-model.md DiaryEntryEntity.type, DiaryEntryEntity.title, DiaryEntryEntity.notebook, DiaryEntryEntity.time, DiaryEntryEntity.created_date, DiaryEntryEntity.effective_date, DiaryEntryEntity.deleted_at, DiaryChecklistItemEntity.entry_id, DiaryChecklistItemEntity.text, DiaryChecklistItemEntity.position
-- [ ] T068 [P] Create `A/core/database/entity/ProgressEntities.kt` with XpGrantEntity, PetStateEntity and UnlockedItemEntity per data-model.md XpGrantEntity.source_key (unique with source), XpGrantEntity.local_date, XpGrantEntity.amount, XpGrantEntity.granted_at, PetStateEntity.pet_id, PetStateEntity.name, PetStateEntity.unlocked_at, PetStateEntity.mood, PetStateEntity.hunger, PetStateEntity.affection, PetStateEntity.rest, PetStateEntity.decay_anchor_at, PetStateEntity.equipped_head, PetStateEntity.equipped_neck, PetStateEntity.equipped_body, UnlockedItemEntity.item_id, UnlockedItemEntity.kind, UnlockedItemEntity.placed_x, UnlockedItemEntity.placed_y
-- [ ] T069 [P] Create `A/core/database/dao/MedicationDao.kt` (agenda vigente por data, logs por data, upsert/delete de log)
-- [ ] T070 [P] Create `A/core/database/dao/WaterDao.kt` (dia por data, histórico desc)
-- [ ] T071 [P] Create `A/core/database/dao/MealDao.kt` (por dia, histórico agrupável, exclusão adiada)
-- [ ] T072 [P] Create `A/core/database/dao/MediaDao.kt` (consulta combinada `LIKE` + `IN` + favorito, research.md §R19)
-- [ ] T073 [P] Create `A/core/database/dao/DiaryDao.kt` (por `effective_date`, filtros rápidos, dias com registros por mês, cadernos distintos, lembretes futuros não concluídos, lembretes do dia)
-- [ ] T074 [P] Create `A/core/database/dao/ProgressDao.kt` (soma de XP, concessões do dia, última concessão por fonte, pets, itens)
-- [ ] T075 Create `A/core/database/AppDatabase.kt` (versão 1, `exportSchema = true`, sem `fallbackToDestructiveMigration`) and commit `app/schemas/com.diariojaque.core.database.AppDatabase/1.json`
+- [X] T062 Create `A/core/database/Converters.kt` (LocalDate ISO, LocalTime `HH:MM`, Instant epoch ms, enums por nome)
+- [X] T063 [P] Create `A/core/database/entity/MedicationEntities.kt` with MedicationEntity, MedicationScheduleEntity and MedicationLogEntity per data-model.md MedicationEntity.name, MedicationEntity.deleted_at, MedicationScheduleEntity.medication_id, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.end_date, MedicationLogEntity.date, MedicationLogEntity.time (unique with medication_id and date), MedicationLogEntity.taken_at
+- [X] T064 [P] Create `A/core/database/entity/WaterLogEntity.kt` per data-model.md WaterLogEntity.date, WaterLogEntity.total_ml, WaterLogEntity.goal_ml
+- [X] T065 [P] Create `A/core/database/entity/MealEntity.kt` per data-model.md MealEntity.description, MealEntity.type, MealEntity.date, MealEntity.deleted_at
+- [X] T066 [P] Create `A/core/database/entity/MediaItemEntity.kt` per data-model.md MediaItemEntity.title, MediaItemEntity.title_normalized, MediaItemEntity.category, MediaItemEntity.status, MediaItemEntity.cover_local_path, MediaItemEntity.cover_url, MediaItemEntity.season, MediaItemEntity.episode, MediaItemEntity.notes, MediaItemEntity.rating, MediaItemEntity.deleted_at
+- [X] T067 [P] Create `A/core/database/entity/DiaryEntities.kt` with DiaryEntryEntity and DiaryChecklistItemEntity per data-model.md DiaryEntryEntity.type, DiaryEntryEntity.title, DiaryEntryEntity.notebook, DiaryEntryEntity.time, DiaryEntryEntity.created_date, DiaryEntryEntity.effective_date, DiaryEntryEntity.deleted_at, DiaryChecklistItemEntity.entry_id, DiaryChecklistItemEntity.text, DiaryChecklistItemEntity.position
+- [X] T068 [P] Create `A/core/database/entity/ProgressEntities.kt` with XpGrantEntity, PetStateEntity and UnlockedItemEntity per data-model.md XpGrantEntity.source_key (unique with source), XpGrantEntity.local_date, XpGrantEntity.amount, XpGrantEntity.granted_at, PetStateEntity.pet_id, PetStateEntity.name, PetStateEntity.unlocked_at, PetStateEntity.mood, PetStateEntity.hunger, PetStateEntity.affection, PetStateEntity.rest, PetStateEntity.decay_anchor_at, PetStateEntity.equipped_head, PetStateEntity.equipped_neck, PetStateEntity.equipped_body, UnlockedItemEntity.item_id, UnlockedItemEntity.kind, UnlockedItemEntity.placed_x, UnlockedItemEntity.placed_y
+- [X] T069 [P] Create `A/core/database/dao/MedicationDao.kt` (agenda vigente por data, logs por data, upsert/delete de log)
+- [X] T070 [P] Create `A/core/database/dao/WaterDao.kt` (dia por data, histórico desc)
+- [X] T071 [P] Create `A/core/database/dao/MealDao.kt` (por dia, histórico agrupável, exclusão adiada)
+- [X] T072 [P] Create `A/core/database/dao/MediaDao.kt` (consulta combinada `LIKE` + `IN` + favorito, research.md §R19)
+- [X] T073 [P] Create `A/core/database/dao/DiaryDao.kt` (por `effective_date`, filtros rápidos, dias com registros por mês, cadernos distintos, lembretes futuros não concluídos, lembretes do dia)
+- [X] T074 [P] Create `A/core/database/dao/ProgressDao.kt` (soma de XP, concessões do dia, última concessão por fonte, pets, itens)
+- [X] T075 Create `A/core/database/AppDatabase.kt` (versão 1, `exportSchema = true`, sem `fallbackToDestructiveMigration`) and commit `app/schemas/com.diariojaque.core.database.AppDatabase/1.json`
 
 ### Preferências, tempo e progresso
 
-- [ ] T076 [P] Create `A/core/datastore/SettingsRepository.kt` with keys of data-model.md §7 (`water_goal_ml`, `theme_mode`, `active_pet_id`, `catalog_seeded`, `exact_alarm_hint_shown`) per contracts/repositories.md
-- [ ] T077 [P] Create `A/core/time/TodayProvider.kt` (`Flow<LocalDate>` com `Clock` injetável, reemissão em `ON_START`, `DATE_CHANGED`, `TIME_SET`, `TIMEZONE_CHANGED`) (research.md §R18)
-- [ ] T078 Implement `A/core/data/SelfCareRepository.kt` (grant em transação, care, applyDecay, renamePet, equip, placeDecor, markUnlockAnnounced; escreve PetStateEntity.unlocked_at e UnlockedItemEntity ao cruzar limiares) per contracts/repositories.md
-- [ ] T079 Implement `A/core/data/CatalogSeeder.kt` (bichinho 1 desbloqueado com indicadores 75, 2 roupas e 4 decorações iniciais; marca `catalog_seeded`) per data-model.md PetStateEntity.unlock_announced
-- [ ] T080 Implement `A/core/data/DeletionPurger.kt` (remove linhas com `deleted_at` há > 10 s e arquivos de capa associados; medicamentos excluídos nunca são purgados)
-- [ ] T081 Wire `ProcessLifecycleOwner` `ON_START` in `A/DiarioJaqueApp.kt` to run seeding, `SelfCareRepository.applyDecay(now)` and `DeletionPurger`
+- [X] T076 [P] Create `A/core/datastore/SettingsRepository.kt` with keys of data-model.md §7 (`water_goal_ml`, `theme_mode`, `active_pet_id`, `catalog_seeded`, `exact_alarm_hint_shown`) per contracts/repositories.md
+- [X] T077 [P] Create `A/core/time/TodayProvider.kt` (`Flow<LocalDate>` com `Clock` injetável, reemissão em `ON_START`, `DATE_CHANGED`, `TIME_SET`, `TIMEZONE_CHANGED`) (research.md §R18)
+- [X] T078 Implement `A/core/data/SelfCareRepository.kt` (grant em transação, care, applyDecay, renamePet, equip, placeDecor, markUnlockAnnounced; escreve PetStateEntity.unlocked_at e UnlockedItemEntity ao cruzar limiares) per contracts/repositories.md
+- [X] T079 Implement `A/core/data/CatalogSeeder.kt` (bichinho 1 desbloqueado com indicadores 75, 2 roupas e 4 decorações iniciais; marca `catalog_seeded`) per data-model.md PetStateEntity.unlock_announced
+- [X] T080 Implement `A/core/data/DeletionPurger.kt` (remove linhas com `deleted_at` há > 10 s e arquivos de capa associados; medicamentos excluídos nunca são purgados)
+- [X] T081 Wire `ProcessLifecycleOwner` `ON_START` in `A/DiarioJaqueApp.kt` to run seeding, `SelfCareRepository.applyDecay(now)` and `DeletionPurger`
 
 ### Testes de dados
 
-- [ ] T082 [P] Write `AT/core/database/MedicationDaoTest.kt`, `WaterDaoTest.kt`, `MealDaoTest.kt` (Robolectric, banco em memória, consultas por data)
-- [ ] T083 [P] Write `AT/core/database/MediaDaoTest.kt`, `DiaryDaoTest.kt`, `ProgressDaoTest.kt`
-- [ ] T084 Write `AT/core/data/SelfCareRepositoryTest.kt` (idempotência por chave, limites, cooldown, desbloqueio ao cruzar 150 XP, rollback quando a escrita falha, decaimento)
-- [ ] T085 [P] Write `AIT/core/database/SchemaTest.kt` validating schema v1 with `MigrationTestHelper` (base para migrações futuras)
+- [X] T082 [P] Write `AT/core/database/MedicationDaoTest.kt`, `WaterDaoTest.kt`, `MealDaoTest.kt` (Robolectric, banco em memória, consultas por data)
+- [X] T083 [P] Write `AT/core/database/MediaDaoTest.kt`, `DiaryDaoTest.kt`, `ProgressDaoTest.kt`
+- [X] T084 Write `AT/core/data/SelfCareRepositoryTest.kt` (idempotência por chave, limites, cooldown, desbloqueio ao cruzar 150 XP, rollback quando a escrita falha, decaimento)
+- [X] T085 [P] Write `AIT/core/database/SchemaTest.kt` validating schema v1 with `MigrationTestHelper` (base para migrações futuras)
 
 **Checkpoint**: `./gradlew check` verde; motor de XP e banco prontos.
 
