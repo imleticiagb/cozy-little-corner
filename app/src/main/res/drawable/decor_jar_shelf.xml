@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item de decoração da Casinha. Fonte: art/. Gerado por tools/art/build_art.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8,70h84" />
+    <path
+        android:fillColor="#F1EDDD"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M16,46h16v24h-16zM42,40h18v30h-18zM70,50h14v20h-14z" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M18,40h12M44,34h14" />
+</vector>

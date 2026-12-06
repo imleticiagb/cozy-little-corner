@@ -146,7 +146,7 @@ private fun MediaCard(
     }
 }
 
-/** Favorito: traço circular em coral ao marcar; estado também pela forma do coração. */
+/** Favorito: traço circular em coral ao marcar (uma vez); o estado fica na forma do coração. */
 @Composable
 fun FavoriteToggle(favorite: Boolean, title: String, onToggle: () -> Unit) {
     val palette = SketchTheme.palette
@@ -163,7 +163,7 @@ fun FavoriteToggle(favorite: Boolean, title: String, onToggle: () -> Unit) {
         SketchIcon(
             if (favorite) R.drawable.ic_heart_filled else R.drawable.ic_heart,
             contentDescription = null,
-            tint = if (favorite) palette.accentStroke else palette.iconPrimary,
+            tint = palette.iconPrimary,
         )
     }
 }

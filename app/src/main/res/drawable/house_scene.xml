@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cenário da Casinha: parede de papel e chão de tábuas. Fonte: art/. Gerado por tools/art/build_art.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path
+        android:fillColor="#F8F3E3"
+        android:pathData="M0,0h200v200h-200z" />
+    <path
+        android:fillColor="#E9E4D8"
+        android:pathData="M0,128h200v72h-200z" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M0,128C60,126 140,130 200,127" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M0,150C70,148 130,152 200,149M0,174C60,172 140,176 200,173" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M40,128L30,200M100,128V200M160,128L170,200" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10,40C40,38 70,42 100,40C130,38 160,42 190,40" />
+</vector>

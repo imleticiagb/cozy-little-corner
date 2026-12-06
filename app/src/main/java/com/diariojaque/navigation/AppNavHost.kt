@@ -27,7 +27,11 @@ import com.diariojaque.feature.diary.DiaryEntryEditScreen
 import com.diariojaque.feature.diary.DiaryScreen
 import com.diariojaque.feature.home.HomeActions
 import com.diariojaque.feature.home.HomeScreen
+import com.diariojaque.feature.house.DecorateScreen
+import com.diariojaque.feature.house.HouseActions
 import com.diariojaque.feature.house.HouseScreen
+import com.diariojaque.feature.house.PetCollectionScreen
+import com.diariojaque.feature.house.WardrobeScreen
 import com.diariojaque.feature.media.MediaEditScreen
 import com.diariojaque.feature.media.MediaScreen
 import com.diariojaque.feature.settings.SettingsScreen
@@ -169,7 +173,18 @@ fun AppNavHost(navController: NavHostController = rememberNavController(), deepL
                         onDone = { navController.popBackStack() },
                     )
                 }
-                composable<House> { HouseScreen() }
+                composable<House> {
+                    HouseScreen(
+                        HouseActions(
+                            openCollection = { navController.navigate(PetCollection) },
+                            openWardrobe = { navController.navigate(Wardrobe) },
+                            openDecorate = { navController.navigate(Decorate) },
+                        ),
+                    )
+                }
+                composable<PetCollection> { PetCollectionScreen(onBack = navController::popBackStack) }
+                composable<Wardrobe> { WardrobeScreen(onBack = navController::popBackStack) }
+                composable<Decorate> { DecorateScreen(onBack = navController::popBackStack) }
             }
         }
         if (selected >= 0) {

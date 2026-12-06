@@ -64,6 +64,22 @@ fun Modifier.radialVignette(): Modifier = this
         )
     }
 
+/** Vinheta mais leve para cenas grandes (Casinha): só as bordas se dissolvem. */
+fun Modifier.radialVignetteSoft(): Modifier = this
+    .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+    .drawWithContent {
+        drawContent()
+        drawRect(
+            brush = Brush.radialGradient(
+                0.78f to SketchColors.Charcoal,
+                1f to SketchColors.Charcoal.copy(alpha = 0.15f),
+                center = Offset(size.width / 2, size.height / 2),
+                radius = max(size.width, size.height) * 0.75f,
+            ),
+            blendMode = BlendMode.DstIn,
+        )
+    }
+
 /**
  * Imagem com vinheta radial. [model] pode ser arquivo local, URL http/https ou `null`;
  * sem imagem disponível, mostra [fallback] (ilustração em grafite) com a mesma vinheta.
@@ -93,8 +109,9 @@ fun VignetteImage(
 }
 
 /**
- * Traço de lápis que circula e preenche em coral (600 ms, uma vez) ao ativar. O contorno em
- * coral-deep e a mudança de forma do [content] indicam o estado além da cor.
+ * Traço de lápis que circula e preenche em coral (600 ms, uma vez) ao ativar. O coral aparece
+ * só durante o traço: em repouso a tela não guarda coral, respeitando "uma cor de emoção por
+ * tela" mesmo com vários favoritos. O estado fica na forma do [content] (ex.: coração cheio).
  */
 @Composable
 fun PencilCircleReveal(
@@ -105,31 +122,27 @@ fun PencilCircleReveal(
 ) {
     val palette = SketchTheme.palette
     val motion = SketchTheme.motion
-    val progress = remember { Animatable(if (active) 1f else 0f) }
+    val progress = remember { Animatable(0f) }
     var first by remember { mutableStateOf(true) }
     LaunchedEffect(active) {
         if (first) {
             first = false
             return@LaunchedEffect
         }
-        if (active) {
-            progress.snapTo(0f)
+        progress.snapTo(0f)
+        if (active && !motion.reduced) {
             progress.animateTo(1f, motion.reveal())
-        } else {
             progress.snapTo(0f)
         }
     }
     val stroke = SketchTheme.sizes.pencilStroke
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(SketchTheme.sizes.touchTarget)) {
-            if (progress.value <= 0f) return@Canvas
+            val p = progress.value
+            if (p <= 0f) return@Canvas
             val points = PencilPath.circlePoints(center, size.minDimension / 2 - stroke.toPx(), seed, stroke.toPx() * 0.6f)
-            drawPath(PencilPath.closedPath(points), palette.accent.copy(alpha = 0.35f * progress.value))
-            drawPath(
-                PencilPath.partialPath(points, progress.value),
-                palette.accentStroke,
-                style = Stroke(stroke.toPx(), cap = StrokeCap.Round),
-            )
+            drawPath(PencilPath.closedPath(points), palette.accent.copy(alpha = 0.35f * p))
+            drawPath(PencilPath.partialPath(points, p), palette.accentStroke, style = Stroke(stroke.toPx(), cap = StrokeCap.Round))
         }
         content()
     }

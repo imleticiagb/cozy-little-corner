@@ -28,6 +28,19 @@ class CatalogSeeder(
             }
         }
         selfCare.reconcileUnlocks()
-        if (!settings.current().catalogSeeded) settings.markCatalogSeeded()
+        if (!settings.current().catalogSeeded) {
+            // Na primeira abertura, os itens iniciais já vêm arrumados; depois a pessoa muda à vontade.
+            INITIAL_LAYOUT.forEach { (id, position) -> dao.placeItem(id, position.first, position.second) }
+            settings.markCatalogSeeded()
+        }
+    }
+
+    companion object {
+        val INITIAL_LAYOUT = mapOf(
+            "decor_moon_lamp" to (0.14f to 0.62f),
+            "decor_plant_pot" to (0.86f to 0.6f),
+            "decor_notebook_stack" to (0.8f to 0.86f),
+            "decor_woven_rug" to (0.5f to 0.9f),
+        )
     }
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Peça do guarda-roupa em grafite. Fonte: art/. Gerado por tools/art/build_art.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#F1EDDD"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M18,20C40,28 60,28 82,20L96,84C66,92 34,92 4,84Z" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20,46q6,-8 12,0M44,50q6,-8 12,0M68,46q6,-8 12,0M30,66q6,-8 12,0M56,68q6,-8 12,0" />
+</vector>

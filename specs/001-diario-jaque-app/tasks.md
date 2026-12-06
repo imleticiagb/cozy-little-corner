@@ -273,29 +273,29 @@ estática de tokens, ícones e ilustrações-base em grafite.
 **Goal**: Casinha com indicadores e ações, coleção de 10 bichinhos.
 **Independent Test**: US5 cenários 1–7.
 
-- [ ] T130 [P] [US5] Draw pets 2–10 in `art/pets/pet_2_lume.svg` … `art/pets/pet_10_aurora.svg` and convert to `AR/drawable/pet_2_lume.xml` … `AR/drawable/pet_10_aurora.xml`, adding their anchors to `A/core/theme/illustration/PetAnchors.kt` (revisão visual obrigatória, research.md §R14)
-- [ ] T131 [US5] Create `A/feature/house/HouseViewModel.kt` (progresso, bichinho ativo, ações com `RewardOutcome`, mensagem gentil de próxima recompensa e de desbloqueio única)
-- [ ] T132 [US5] Replace the root of `A/feature/house/HouseScreen.kt` with the pet over the scene, `SoftMeter`s for Nível, Humor, Fome, Carinho, Descanso and buttons Alimentar, Fazer carinho, Colocar para dormir, Brincar with soft feedback (sem bounce/confete) (FR-060–FR-062, RF25, RF26)
-- [ ] T133 [P] [US5] Create `A/feature/house/PetCollectionScreen.kt` (10 bichinhos, bloqueados com XP necessário em texto, escolher ativo, renomear) validating data-model.md PetStateEntity.name and §7 `active_pet_id` (FR-067, FR-068)
-- [ ] T134 [US5] Write `AT/feature/house/HouseScreenTest.kt` (US5 cenários 1–7, incluindo 30 dias sem uso com `Clock` controlado — SC-010)
+- [X] T130 [P] [US5] Draw pets 2–10 in `art/pets/pet_2_lume.svg` … `art/pets/pet_10_aurora.svg` and convert to `AR/drawable/pet_2_lume.xml` … `AR/drawable/pet_10_aurora.xml`, adding their anchors to `A/core/theme/illustration/PetAnchors.kt` (revisão visual obrigatória, research.md §R14)
+- [X] T131 [US5] Create `A/feature/house/HouseViewModel.kt` (progresso, bichinho ativo, ações com `RewardOutcome`, mensagem gentil de próxima recompensa e de desbloqueio única)
+- [X] T132 [US5] Replace the root of `A/feature/house/HouseScreen.kt` with the pet over the scene, `SoftMeter`s for Nível, Humor, Fome, Carinho, Descanso and buttons Alimentar, Fazer carinho, Colocar para dormir, Brincar with soft feedback (sem bounce/confete) (FR-060–FR-062, RF25, RF26)
+- [X] T133 [P] [US5] Create `A/feature/house/PetCollectionScreen.kt` (10 bichinhos, bloqueados com XP necessário em texto, escolher ativo, renomear) validating data-model.md PetStateEntity.name and §7 `active_pet_id` (FR-067, FR-068)
+- [X] T134 [US5] Write `AT/feature/house/HouseScreenTest.kt` (US5 cenários 1–7, incluindo 30 dias sem uso com `Clock` controlado — SC-010)
 
 ### US8 — Vestir o bichinho e decorar a Casinha (P3)
 
 **Goal**: guarda-roupa por nível e decoração posicionável por XP.
 **Independent Test**: US8 cenários 1–4.
 
-- [ ] T135 [P] [US8] Draw the 12 wardrobe items `art/wardrobe/*.svg` → `AR/drawable/wardrobe_*.xml` aligned to the `head`/`neck`/`body` anchors
-- [ ] T136 [P] [US8] Draw the 12 decor items `art/decor/*.svg` → `AR/drawable/decor_*.xml` and the house scene `AR/drawable/house_scene.xml`
-- [ ] T137 [US8] Create `A/feature/house/WardrobeScreen.kt` (liberados e bloqueados com nível em texto, vestir/retirar, uma peça por posição) writing data-model.md PetStateEntity.equipped_head, PetStateEntity.equipped_neck, PetStateEntity.equipped_body (FR-069, FR-070)
-- [ ] T138 [US8] Create `A/feature/house/DecorateScreen.kt` (arrastar/posicionar/guardar itens liberados; alternativa acessível por botões de posição) writing data-model.md UnlockedItemEntity.placed_x and UnlockedItemEntity.placed_y (FR-071, FR-072)
-- [ ] T139 [US8] Render equipped items and placed decor in `A/feature/house/PetIllustration.kt` and reuse it in `A/feature/home/PetSummaryCard.kt`
-- [ ] T140 [US8] Write `AT/feature/house/WardrobeAndDecorTest.kt` (US8 cenários 1–4, posições persistem)
+- [X] T135 [P] [US8] Draw the 12 wardrobe items `art/wardrobe/*.svg` → `AR/drawable/wardrobe_*.xml` aligned to the `head`/`neck`/`body` anchors
+- [X] T136 [P] [US8] Draw the 12 decor items `art/decor/*.svg` → `AR/drawable/decor_*.xml` and the house scene `AR/drawable/house_scene.xml`
+- [X] T137 [US8] Create `A/feature/house/WardrobeScreen.kt` (liberados e bloqueados com nível em texto, vestir/retirar, uma peça por posição) writing data-model.md PetStateEntity.equipped_head, PetStateEntity.equipped_neck, PetStateEntity.equipped_body (FR-069, FR-070)
+- [X] T138 [US8] Create `A/feature/house/DecorateScreen.kt` (arrastar/posicionar/guardar itens liberados; alternativa acessível por botões de posição) writing data-model.md UnlockedItemEntity.placed_x and UnlockedItemEntity.placed_y (FR-071, FR-072)
+- [X] T139 [US8] Render equipped items and placed decor in `A/feature/house/PetIllustration.kt` and reuse it in `A/feature/home/PetSummaryCard.kt`
+- [X] T140 [US8] Write `AT/feature/house/WardrobeAndDecorTest.kt` (US8 cenários 1–4, posições persistem)
 
 ### Polimento visual
 
-- [ ] T141 [P] Review every `NightEmptyState` usage across `A/feature/**` for a short Caveat phrase in moonlight over charcoal and record captures in `AT/feature/EmptyStatesScreenshotTest.kt`
-- [ ] T142 Review the dark lunar theme on every screen with `AT/feature/DarkThemeScreenshotTest.kt` (sem coral como texto, contraste ≥ 4,5:1, grão visível) and fix tokens only in `A/core/theme/PaperPalette.kt`
-- [ ] T143 [P] Audit "uma cor de emoção" (no máximo um acento coral por tela) and 30–50% de área vazia, recording findings and fixes in `docs/design-review.md`
+- [X] T141 [P] Review every `NightEmptyState` usage across `A/feature/**` for a short Caveat phrase in moonlight over charcoal and record captures in `AT/feature/EmptyStatesScreenshotTest.kt`
+- [X] T142 Review the dark lunar theme on every screen with `AT/feature/DarkThemeScreenshotTest.kt` (sem coral como texto, contraste ≥ 4,5:1, grão visível) and fix tokens only in `A/core/theme/PaperPalette.kt`
+- [X] T143 [P] Audit "uma cor de emoção" (no máximo um acento coral por tela) and 30–50% de área vazia, recording findings and fixes in `docs/design-review.md`
 
 **Checkpoint**: todas as histórias funcionais; arte final completa.
 
