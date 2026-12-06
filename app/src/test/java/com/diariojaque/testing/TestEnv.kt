@@ -5,7 +5,11 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.diariojaque.core.data.CatalogSeeder
+import com.diariojaque.core.data.DiaryRepository
 import com.diariojaque.core.data.HomeSummaryRepository
+import com.diariojaque.core.data.MediaRepository
+import com.diariojaque.core.media.CoverStorage
+import com.diariojaque.core.notifications.ReminderScheduler
 import com.diariojaque.core.data.MealRepository
 import com.diariojaque.core.data.MedicationRepository
 import com.diariojaque.core.data.WaterRepository
@@ -50,6 +54,10 @@ class TestEnv(start: Instant = Instant.parse("2026-12-06T12:00:00Z")) {
     val medications = MedicationRepository(db, selfCare, time)
     val meals = MealRepository(db, selfCare, time)
     val homeSummary = HomeSummaryRepository(db, medications, water, meals, selfCare, time)
+    val covers = CoverStorage(context)
+    val media = MediaRepository(db, covers, time)
+    val reminders = ReminderScheduler(context, time::zone)
+    val diary = DiaryRepository(db, selfCare, reminders, time)
 
     fun advance(duration: Duration) {
         clock.advance(duration)

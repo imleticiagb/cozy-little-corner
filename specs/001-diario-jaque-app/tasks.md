@@ -238,29 +238,29 @@ estática de tokens, ícones e ilustrações-base em grafite.
 **Goal**: obras com capa, status, luas, favorito, busca e filtros.
 **Independent Test**: US7 cenários 1–7.
 
-- [ ] T113 [P] [US7] Implement `A/core/media/CoverStorage.kt` (Photo Picker URI → `filesDir/covers/{uuid}.webp`, máx. 1080 px, apagar antiga) for data-model.md MediaItemEntity.cover_local_path (FR-035)
-- [ ] T114 [P] [US7] Implement `A/core/media/ImageLoaderFactory.kt` (Coil 3, OkHttp, cache de disco 50 MB em `cacheDir/image_cache`, fallback/error = `cover_fallback`) for data-model.md MediaItemEntity.cover_url (FR-035a)
-- [ ] T115 [US7] Implement `A/core/data/MediaRepository.kt` (`items(query)`, `save` atualizando MediaItemEntity.title_normalized, capas, `setRating`, `toggleFavorite`, delete/undo) per contracts/repositories.md
-- [ ] T116 [US7] Create `A/feature/media/MediaViewModel.kt` (busca a cada caractere, categorias e status com múltipla seleção, apenas favoritos, limpar filtros) (FR-039–FR-041)
-- [ ] T117 [US7] Replace the root of `A/feature/media/MediaScreen.kt` with the real list (`VignetteImage`, `MoonRating`, favorito com `PencilCircleReveal`, `FilterTag`s, `NightEmptyState` sem resultados)
-- [ ] T118 [P] [US7] Create `A/feature/media/MediaEditScreen.kt` and `MediaEditViewModel.kt` (categoria, título, capa da galeria ou link http/https, temporada/episódio ocultos para Filme, observações, status) validating data-model.md MediaItemEntity.category, MediaItemEntity.status, MediaItemEntity.season, MediaItemEntity.episode, MediaItemEntity.notes, MediaItemEntity.rating (FR-033–FR-038)
-- [ ] T119 [US7] Write `AT/core/data/MediaRepositoryTest.kt` (filtros combinados, acentos, capa sobrevive à remoção do original) and `AT/feature/media/MediaScreenTest.kt` (US7 cenários 1–7, busca < 0,5 s com 500 obras — SC-005)
+- [X] T113 [P] [US7] Implement `A/core/media/CoverStorage.kt` (Photo Picker URI → `filesDir/covers/{uuid}.webp`, máx. 1080 px, apagar antiga) for data-model.md MediaItemEntity.cover_local_path (FR-035)
+- [X] T114 [P] [US7] Implement `A/core/media/ImageLoaderFactory.kt` (Coil 3, OkHttp, cache de disco 50 MB em `cacheDir/image_cache`, fallback/error = `cover_fallback`) for data-model.md MediaItemEntity.cover_url (FR-035a)
+- [X] T115 [US7] Implement `A/core/data/MediaRepository.kt` (`items(query)`, `save` atualizando MediaItemEntity.title_normalized, capas, `setRating`, `toggleFavorite`, delete/undo) per contracts/repositories.md
+- [X] T116 [US7] Create `A/feature/media/MediaViewModel.kt` (busca a cada caractere, categorias e status com múltipla seleção, apenas favoritos, limpar filtros) (FR-039–FR-041)
+- [X] T117 [US7] Replace the root of `A/feature/media/MediaScreen.kt` with the real list (`VignetteImage`, `MoonRating`, favorito com `PencilCircleReveal`, `FilterTag`s, `NightEmptyState` sem resultados)
+- [X] T118 [P] [US7] Create `A/feature/media/MediaEditScreen.kt` and `MediaEditViewModel.kt` (categoria, título, capa da galeria ou link http/https, temporada/episódio ocultos para Filme, observações, status) validating data-model.md MediaItemEntity.category, MediaItemEntity.status, MediaItemEntity.season, MediaItemEntity.episode, MediaItemEntity.notes, MediaItemEntity.rating (FR-033–FR-038)
+- [X] T119 [US7] Write `AT/core/data/MediaRepositoryTest.kt` (filtros combinados, acentos, capa sobrevive à remoção do original) and `AT/feature/media/MediaScreenTest.kt` (US7 cenários 1–7, busca < 0,5 s com 500 obras — SC-005)
 
 ### US4 — Escrever no diário (P2)
 
 **Goal**: notas, lembretes com notificação, listas, cadernos, filtros, calendário.
 **Independent Test**: US4 cenários 1–8.
 
-- [ ] T120 [P] [US4] Implement `A/core/notifications/ReminderScheduler.kt` (exato se `canScheduleExactAlarms`, senão janela de 10 min; cancelar; requestCode = id) and `A/core/notifications/NotificationChannels.kt` (research.md §R8)
-- [ ] T121 [P] [US4] Implement `A/core/notifications/ReminderReceiver.kt` (notificação com título neutro, toque abre o deep link) and `A/core/notifications/RescheduleReceiver.kt` (`BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`, `MY_PACKAGE_REPLACED`) registered in `app/src/main/AndroidManifest.xml` (FR-051a, FR-051d)
-- [ ] T122 [US4] Implement `A/core/data/DiaryRepository.kt` (entries por consulta, daysWithEntries, notebooks, saveNote/Reminder/List com XP `DIARY`, setReminderCompleted, setItemDone, delete/undo com cancelamento e reagendamento) using data-model.md DiaryEntryEntity.date, DiaryEntryEntity.time, DiaryEntryEntity.completed, DiaryChecklistItemEntity.done per contracts/repositories.md (FR-050–FR-056, FR-051b)
-- [ ] T123 [US4] Create `A/feature/diary/DiaryViewModel.kt` (filtros rápidos Todos/Notas/Lembretes/Listas/Concluídos combinados com dia, indicação e limpeza do dia filtrado)
-- [ ] T124 [US4] Replace the root of `A/feature/diary/DiaryScreen.kt` with the real list, quick `FilterTag`s, calendar button in the header and `NightEmptyState`
-- [ ] T125 [P] [US4] Create `A/feature/diary/DiaryCalendar.kt` wiring the design-system `SketchCalendarSheet` (T028) to `DiaryRepository.daysWithEntries(month)`, closing the sheet and applying the day filter on tap (FR-057, FR-058, RF24)
-- [ ] T126 [P] [US4] Create `A/feature/diary/DiaryEntryEditScreen.kt` and `DiaryEntryEditViewModel.kt` for notes, reminders and lists (título, corpo, caderno com sugestões, data, hora só em lembrete, itens com adicionar/editar/reordenar/remover) validating data-model.md DiaryEntryEntity.title, DiaryEntryEntity.body, DiaryEntryEntity.notebook, DiaryChecklistItemEntity.text (FR-050–FR-053)
-- [ ] T127 [US4] Implement notification permission flow in `A/feature/diary/NotificationPermission.kt` (pedido só no primeiro lembrete com hora, aviso discreto se negado, sugestão única do ajuste de alarmes exatos usando data-model.md §7 `exact_alarm_hint_shown`) (FR-051c)
-- [ ] T128 [US4] Write `AT/core/data/DiaryRepositoryTest.kt` (Concluídos, dia efetivo, limite de XP, undo) and `AT/feature/diary/DiaryScreenTest.kt` (US4 cenários 1–6, calendário)
-- [ ] T129 [US4] Write `AIT/core/notifications/ReminderSchedulerTest.kt` (agenda, reagenda ao editar, cancela ao concluir/excluir, reagenda após reboot simulado; US4 cenários 7–8, com alarme exato concedido e, sem ele, dentro da janela de 10 min de FR-051a)
+- [X] T120 [P] [US4] Implement `A/core/notifications/ReminderScheduler.kt` (exato se `canScheduleExactAlarms`, senão janela de 10 min; cancelar; requestCode = id) and `A/core/notifications/NotificationChannels.kt` (research.md §R8)
+- [X] T121 [P] [US4] Implement `A/core/notifications/ReminderReceiver.kt` (notificação com título neutro, toque abre o deep link) and `A/core/notifications/RescheduleReceiver.kt` (`BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED`, `MY_PACKAGE_REPLACED`) registered in `app/src/main/AndroidManifest.xml` (FR-051a, FR-051d)
+- [X] T122 [US4] Implement `A/core/data/DiaryRepository.kt` (entries por consulta, daysWithEntries, notebooks, saveNote/Reminder/List com XP `DIARY`, setReminderCompleted, setItemDone, delete/undo com cancelamento e reagendamento) using data-model.md DiaryEntryEntity.date, DiaryEntryEntity.time, DiaryEntryEntity.completed, DiaryChecklistItemEntity.done per contracts/repositories.md (FR-050–FR-056, FR-051b)
+- [X] T123 [US4] Create `A/feature/diary/DiaryViewModel.kt` (filtros rápidos Todos/Notas/Lembretes/Listas/Concluídos combinados com dia, indicação e limpeza do dia filtrado)
+- [X] T124 [US4] Replace the root of `A/feature/diary/DiaryScreen.kt` with the real list, quick `FilterTag`s, calendar button in the header and `NightEmptyState`
+- [X] T125 [P] [US4] Create `A/feature/diary/DiaryCalendar.kt` wiring the design-system `SketchCalendarSheet` (T028) to `DiaryRepository.daysWithEntries(month)`, closing the sheet and applying the day filter on tap (FR-057, FR-058, RF24)
+- [X] T126 [P] [US4] Create `A/feature/diary/DiaryEntryEditScreen.kt` and `DiaryEntryEditViewModel.kt` for notes, reminders and lists (título, corpo, caderno com sugestões, data, hora só em lembrete, itens com adicionar/editar/reordenar/remover) validating data-model.md DiaryEntryEntity.title, DiaryEntryEntity.body, DiaryEntryEntity.notebook, DiaryChecklistItemEntity.text (FR-050–FR-053)
+- [X] T127 [US4] Implement notification permission flow in `A/feature/diary/NotificationPermission.kt` (pedido só no primeiro lembrete com hora, aviso discreto se negado, sugestão única do ajuste de alarmes exatos usando data-model.md §7 `exact_alarm_hint_shown`) (FR-051c)
+- [X] T128 [US4] Write `AT/core/data/DiaryRepositoryTest.kt` (Concluídos, dia efetivo, limite de XP, undo) and `AT/feature/diary/DiaryScreenTest.kt` (US4 cenários 1–6, calendário)
+- [X] T129 [US4] Write `AIT/core/notifications/ReminderSchedulerTest.kt` (agenda, reagenda ao editar, cancela ao concluir/excluir, reagenda após reboot simulado; US4 cenários 7–8, com alarme exato concedido e, sem ele, dentro da janela de 10 min de FR-051a)
 
 **Checkpoint**: catálogo e diário completos e testados.
 

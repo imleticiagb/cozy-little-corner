@@ -4,10 +4,14 @@ import android.app.Application
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import com.diariojaque.core.media.ImageLoaderFactory
 import com.diariojaque.di.AppContainer
 import kotlinx.coroutines.launch
 
-class DiarioJaqueApp : Application() {
+class DiarioJaqueApp : Application(), SingletonImageLoader.Factory {
 
     lateinit var container: AppContainer
         private set
@@ -17,6 +21,8 @@ class DiarioJaqueApp : Application() {
         container = AppContainer(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(AppVisibilityObserver())
     }
+
+    override fun newImageLoader(context: PlatformContext): ImageLoader = ImageLoaderFactory.create(context)
 
     /** Ao abrir ou voltar ao app: semeia o catálogo, aplica o decaimento e limpa exclusões. */
     private inner class AppVisibilityObserver : DefaultLifecycleObserver {

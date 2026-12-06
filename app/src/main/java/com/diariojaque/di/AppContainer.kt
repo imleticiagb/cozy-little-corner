@@ -3,6 +3,10 @@ package com.diariojaque.di
 import android.content.Context
 import com.diariojaque.core.data.CatalogSeeder
 import com.diariojaque.core.data.DeletionPurger
+import com.diariojaque.core.data.DiaryRepository
+import com.diariojaque.core.data.MediaRepository
+import com.diariojaque.core.media.CoverStorage
+import com.diariojaque.core.notifications.ReminderScheduler
 import com.diariojaque.core.data.HomeSummaryRepository
 import com.diariojaque.core.data.MealRepository
 import com.diariojaque.core.data.MedicationRepository
@@ -34,4 +38,8 @@ class AppContainer(
     val medications = MedicationRepository(database, selfCare, time)
     val meals = MealRepository(database, selfCare, time)
     val homeSummary = HomeSummaryRepository(database, medications, water, meals, selfCare, time)
+    val covers = CoverStorage(context)
+    val media = MediaRepository(database, covers, time)
+    val reminders = ReminderScheduler(context, time::zone)
+    val diary = DiaryRepository(database, selfCare, reminders, time)
 }

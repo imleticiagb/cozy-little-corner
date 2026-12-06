@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -20,10 +21,14 @@ import com.diariojaque.R
 import com.diariojaque.core.theme.SketchTheme
 import com.diariojaque.core.theme.components.BottomBarItem
 import com.diariojaque.core.theme.components.SketchBottomBar
+import com.diariojaque.domain.diary.DiaryEntryType
+import com.diariojaque.domain.diary.QuickFilter
+import com.diariojaque.feature.diary.DiaryEntryEditScreen
 import com.diariojaque.feature.diary.DiaryScreen
 import com.diariojaque.feature.home.HomeActions
 import com.diariojaque.feature.home.HomeScreen
 import com.diariojaque.feature.house.HouseScreen
+import com.diariojaque.feature.media.MediaEditScreen
 import com.diariojaque.feature.media.MediaScreen
 import com.diariojaque.feature.settings.SettingsScreen
 import com.diariojaque.feature.wellness.meals.MealEditScreen
@@ -57,7 +62,7 @@ fun NavHostController.navigateTopLevel(route: Any) {
  * aparece nas quatro áreas principais.
  */
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController()) {
+fun AppNavHost(navController: NavHostController = rememberNavController(), deepLinkEntryId: Long? = null, onDeepLinkHandled: () -> Unit = {}) {
     val motion = SketchTheme.motion
     val backStack by navController.currentBackStackEntryAsState()
     val destination = backStack?.destination
@@ -68,6 +73,15 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
         destination.hasRoute<Diary>() -> 2
         destination.hasRoute<House>() -> 3
         else -> -1
+    }
+
+    // Toque na notificação de lembrete: abre o registro (contracts/navigation.md, FR-051d).
+    LaunchedEffect(deepLinkEntryId) {
+        if (deepLinkEntryId != null) {
+            navController.navigateTopLevel(Diary())
+            navController.navigate(DiaryEntryEdit(deepLinkEntryId, DiaryEntryType.REMINDER.name))
+            onDeepLinkHandled()
+        }
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -91,7 +105,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                                 navController.navigateTopLevel(Diary(day = LocalDate.now().toString(), filter = "REMINDERS"))
                             },
                             openHouse = { navController.navigateTopLevel(House) },
-                            write = { navController.navigateTopLevel(Diary()) },
+                            write = { navController.navigate(DiaryEntryEdit(type = DiaryEntryType.NOTE.name)) },
                         ),
                     )
                 }
@@ -132,8 +146,29 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                 composable<MealEdit> { entry ->
                     MealEditScreen(id = entry.toRoute<MealEdit>().id, onDone = { navController.popBackStack() })
                 }
-                composable<Media> { MediaScreen() }
-                composable<Diary> { DiaryScreen() }
+                composable<Media> {
+                    MediaScreen(onAdd = { navController.navigate(MediaEdit()) }, onEdit = { navController.navigate(MediaEdit(it)) })
+                }
+                composable<MediaEdit> { entry ->
+                    MediaEditScreen(id = entry.toRoute<MediaEdit>().id, onDone = { navController.popBackStack() })
+                }
+                composable<Diary> { entry ->
+                    val route = entry.toRoute<Diary>()
+                    DiaryScreen(
+                        onCreate = { navController.navigate(DiaryEntryEdit(type = it.name)) },
+                        onOpen = { id, type -> navController.navigate(DiaryEntryEdit(id, type.name)) },
+                        initialDay = route.day?.let(LocalDate::parse),
+                        initialFilter = route.filter?.let { f -> QuickFilter.entries.firstOrNull { it.name == f } } ?: QuickFilter.ALL,
+                    )
+                }
+                composable<DiaryEntryEdit> { entry ->
+                    val route = entry.toRoute<DiaryEntryEdit>()
+                    DiaryEntryEditScreen(
+                        id = route.id,
+                        type = DiaryEntryType.entries.firstOrNull { it.name == route.type } ?: DiaryEntryType.NOTE,
+                        onDone = { navController.popBackStack() },
+                    )
+                }
                 composable<House> { HouseScreen() }
             }
         }

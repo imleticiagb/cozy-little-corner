@@ -139,14 +139,14 @@ fun SketchCalendarSheet(
         Row(Modifier.fillMaxWidth()) {
             for (i in 0 until 7) {
                 val day = weekStart.plus(i.toLong())
-                SketchText(
-                    day.getDisplayName(TextStyle.NARROW, ptBr).uppercase(ptBr),
-                    style = SketchTheme.typography.label13,
-                    color = palette.textSecondary,
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { contentDescription = day.getDisplayName(TextStyle.FULL, ptBr) },
-                )
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    SketchText(
+                        day.getDisplayName(TextStyle.NARROW, ptBr).uppercase(ptBr),
+                        style = SketchTheme.typography.label13,
+                        color = palette.textSecondary,
+                        modifier = Modifier.semantics { contentDescription = day.getDisplayName(TextStyle.FULL, ptBr) },
+                    )
+                }
             }
         }
         val first = month.atDay(1)
@@ -205,7 +205,14 @@ private fun CalendarDay(date: LocalDate, marked: Boolean, selected: Boolean, isT
                 Modifier
                     .size(SketchTheme.sizes.dot)
                     .clip(CircleShape)
-                    .background(if (marked) palette.selected else palette.selected.copy(alpha = 0f)),
+                    .background(
+                        when {
+                            !marked -> palette.selected.copy(alpha = 0f)
+                            // No dia selecionado (fundo blush) o ponto passa a charcoal para continuar visível.
+                            selected -> palette.onSelected
+                            else -> palette.selected
+                        },
+                    ),
             )
         }
     }
