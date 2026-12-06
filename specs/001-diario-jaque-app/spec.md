@@ -11,6 +11,37 @@ catálogo cultural e bichinho virtual, cobrindo integralmente os requisitos RF01
 critérios de aceitação verificáveis e suporte offline total" (texto integral dos requisitos
 RF01–RF30 reproduzido nos requisitos funcionais abaixo).
 
+## Clarifications
+
+### Session 2026-12-05
+
+- Q: Como os atributos do bichinho evoluem com o tempo? → A: Humor, Fome, Carinho e Descanso
+  vão de 0 a 100, começam em 75 e decaem gradualmente conforme o tempo decorrido desde a última
+  abertura do app, calculado pelo relógio local ao abrir, sem tarefas em segundo plano.
+- Q: Como as capas de obras devem ser guardadas? → A: Imagens da galeria são copiadas para o
+  armazenamento interno privado do app; links HTTP/HTTPS são carregados com cache em disco e
+  mostram uma ilustração substituta em grafite quando a imagem não está disponível offline.
+  (Detalhes técnicos indicados para o plano: pasta `filesDir/covers/` e biblioteca Coil.)
+- Q: O app tem tema escuro? → A: Sim. O padrão é o tema claro (fundo paper); o tema escuro usa
+  fundo charcoal, superfícies moss e texto moonlight; a pessoa escolhe nas configurações entre
+  Claro, Escuro ou Seguir o sistema.
+- Q: Quanto XP cada ação concede e como funcionam níveis e desbloqueios? → A: +15 XP por dose
+  tomada, refeição registrada ou entrada no diário; +10 XP por registro de água (até 4
+  recompensas por dia); +10 XP por cuidado com o bichinho (espera de 30 min por tipo de ação).
+  Cada nível exige 100 XP; os 10 bichinhos são liberados em 0, 150, 300, …, 1350 XP.
+- Q: Além do limite da água e da espera de 30 min, deve haver limite diário de XP para
+  refeições, diário e cuidados? → A: Sim: refeições até 5 recompensas/dia (75 XP), diário até
+  5/dia (75 XP), cuidados até 6/dia no total (60 XP); água 4/dia (40 XP); doses limitadas às
+  cadastradas para hoje.
+
+### Session 2026-12-06
+
+- Q: Os dados podem entrar no backup automático do Android na conta Google? → A: Não. O backup
+  automático na nuvem é bloqueado; só a transferência direta entre aparelhos é permitida.
+- Q: Os medicamentos se repetem todos os dias ou em dias escolhidos? → A: Todo dia (padrão) ou
+  em dias da semana escolhidos, com data de início e data de término opcionais.
+
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Abrir o app e ver o dia (Priority: P1)
@@ -39,6 +70,13 @@ resumo (vazio ou preenchido) e navegar pelas quatro áreas pela barra e pelos at
    registro de água de hoje aumenta 200 ml sem sair da tela inicial.
 5. **Given** a redução de movimento do sistema está ativa, **When** a pessoa troca de área,
    **Then** a troca ocorre sem animação de deslocamento ou desfoque.
+6. **Given** primeiro uso, **When** a pessoa abre o app, **Then** o tema claro (fundo paper) é
+   usado, mesmo que o sistema esteja no modo escuro.
+7. **Given** a pessoa escolhe "Escuro" nas configurações, **When** volta a qualquer tela, **Then**
+   o fundo é charcoal, as superfícies são moss e o texto é moonlight, e a escolha permanece após
+   reabrir o app.
+8. **Given** a opção "Seguir o sistema", **When** o sistema muda para o modo escuro, **Then** o app
+   passa ao tema escuro sem precisar ser reiniciado.
 
 ---
 
@@ -66,6 +104,10 @@ reabrir o app, navegar para ontem e para hoje e conferir os estados.
    que o app é apenas um organizador pessoal continua legível e acessível na tela.
 5. **Given** um medicamento com histórico, **When** a pessoa o exclui e confirma, **Then** ele
    some dos dias futuros e o histórico dos dias passados continua visível.
+6. **Given** um medicamento só às segundas e quintas, **When** a pessoa abre uma terça-feira,
+   **Then** ele não aparece e não conta como pendente.
+7. **Given** um medicamento com término em 10/12, **When** a pessoa abre 11/12, **Then** ele não
+   aparece; ao abrir 10/12, as doses daquele dia aparecem normalmente.
 
 ---
 
@@ -146,8 +188,8 @@ limites diários, alcançar 150 XP e conferir o desbloqueio e a troca de bichinh
    coleção, nível 1, 0 XP e os cinco indicadores.
 2. **Given** Fome em 60, **When** a pessoa toca "Alimentar", **Then** Fome sobe para 85 com um
    feedback visual suave e sem confete ou bounce.
-3. **Given** 145 XP acumulados, **When** a pessoa marca uma dose como tomada (+5 XP), **Then** o
-   total chega a 150 XP, o segundo bichinho é desbloqueado e uma mensagem gentil o apresenta.
+3. **Given** 140 XP acumulados, **When** a pessoa marca uma dose de hoje como tomada (+15 XP),
+   **Then** o total chega a 155 XP, o segundo bichinho é desbloqueado e uma mensagem gentil o apresenta.
 4. **Given** dois bichinhos desbloqueados, **When** a pessoa escolhe o segundo como ativo,
    **Then** a tela inicial e a Casinha passam a mostrar o segundo bichinho.
 5. **Given** o limite diário de XP de "registrar refeição" já atingido, **When** a pessoa registra
@@ -244,13 +286,22 @@ remover itens de decoração, reabrir o app e conferir.
   (250 a 10 000 ml) é recusada com mensagem; consumo acima de 10 000 ml num dia é recusado.
 - **Água e meta**: alterar a meta vale para hoje e dias futuros; dias passados mantêm a meta
   vigente naquele dia.
+- **Mudança de frequência**: alterar dias da semana ou datas vale para hoje e dias futuros;
+  doses já registradas em dias passados permanecem no histórico.
+- **Término no passado**: um medicamento cujo término já passou não aparece mais em hoje, mas
+  continua no histórico dos dias em que valia.
 - **Medicamentos**: medicamento criado hoje não aparece em dias anteriores à sua criação; doses
   de dias futuros são visíveis, mas não podem ser marcadas; nomes vazios são recusados.
 - **XP e desmarcação**: desmarcar uma dose, remover água ou excluir um registro não retira XP
   já concedido; marcar de novo a mesma dose no mesmo dia não concede XP outra vez.
 - **Exclusões**: toda exclusão pede confirmação ou oferece desfazer.
-- **Capa por URL sem internet**: a obra é salva; a capa mostra uma ilustração substituta até que
-  a imagem seja obtida em um momento com conexão.
+- **Capa por URL sem internet**: a obra é salva; a capa mostra a ilustração substituta em
+  grafite até que a imagem seja obtida com conexão; se o cache for limpo, a substituta volta a
+  aparecer até a próxima conexão.
+- **Imagem da galeria apagada**: a capa continua visível, pois o app guarda uma cópia própria.
+- **Relógio do aparelho atrasado**: o decaimento dos indicadores não é aplicado nem revertido.
+- **Tema do sistema muda com o app aberto** (opção "Seguir o sistema"): o app troca de tema sem
+  perder o que estava na tela.
 - **Capa por URL inválida**: a obra é salva com a ilustração substituta e uma mensagem discreta.
 - **Diário sem data associada**: o registro é considerado do dia em que foi criado para o
   filtro por dia e para o calendário.
@@ -263,6 +314,12 @@ remover itens de decoração, reabrir o app e conferir.
   mensagens de desbloqueio de bichinho.
 - **Texto grande**: com a fonte do sistema no máximo, nenhum texto é cortado e todas as ações
   continuam alcançáveis por rolagem.
+- **Cuidado repetido**: alimentar duas vezes em menos de 30 min altera o indicador nas duas
+  vezes, mas só a primeira concede XP.
+- **Água adicionada em dia passado**: altera o total daquele dia sem conceder XP.
+- **Troca de celular**: com transferência direta entre aparelhos, todos os dados chegam ao novo
+  aparelho; sem ela (ou ao desinstalar o app), os dados são perdidos, e a tela de
+  Configurações informa isso de forma clara.
 - **Ausência prolongada**: indicadores do bichinho nunca ficam abaixo do piso "tranquilo" e
   nenhuma mensagem de culpa é exibida.
 
@@ -280,6 +337,9 @@ remover itens de decoração, reabrir o app e conferir.
 - **FR-000c**: Toda exclusão MUST pedir confirmação ou oferecer desfazer por pelo menos 5 s.
 - **FR-000d**: Nenhum dado pessoal MUST ser enviado para fora do aparelho.
 - **FR-000e**: Todos os textos da interface MUST estar em português do Brasil.
+- **FR-000f**: Os dados do app MUST NOT ser incluídos no backup automático do sistema na nuvem;
+  MUST ser permitida apenas a transferência direta entre aparelhos (por cabo ou na configuração
+  de um aparelho novo), incluindo registros, progresso, preferências e capas copiadas.
 
 #### Módulo 1 — Tela inicial e navegação
 
@@ -300,6 +360,13 @@ remover itens de decoração, reabrir o app e conferir.
   Alimentação a partir dos respectivos itens do resumo.
 - **FR-008** (RF03): A troca entre as quatro áreas MUST usar crossfade de 300 ms, sem deslize
   lateral; com redução de movimento ativa, a troca MUST ser instantânea ou crossfade curto.
+- **FR-009**: A tela inicial MUST dar acesso a uma tela de Configurações com a escolha de tema:
+  Claro (padrão no primeiro uso), Escuro ou Seguir o sistema. A escolha MUST ser aplicada
+  imediatamente e persistir.
+- **FR-009a**: O tema claro MUST usar fundo paper; o tema escuro MUST usar fundo charcoal,
+  superfícies moss e texto principal e de apoio em moonlight. Em ambos os temas, todo texto MUST
+  ter contraste ≥ 4,5:1; no tema escuro, coral e coral-deep MUST NOT ser usados como cor de
+  texto (coral-deep sobre charcoal = 1,85:1), e o coral só aparece em ícones e marcas (3,93:1).
 
 #### Módulo 2 — Medicamentos
 
@@ -307,6 +374,12 @@ remover itens de decoração, reabrir o app e conferir.
   (obrigatório, até 60 caracteres) e um ou mais horários previstos no formato HH:MM.
 - **FR-011** (RF04): Cada combinação de medicamento, horário e dia MUST ser uma dose com estado
   "pendente" ou "tomada", que a pessoa pode alternar em hoje e em dias passados.
+- **FR-010a** (RF04): Cada medicamento MUST ter uma frequência informada pela pessoa: "todo dia"
+  (padrão) ou dias da semana escolhidos (pelo menos um), além de data de início (padrão: hoje) e
+  data de término opcional (igual ou posterior ao início). O app MUST NOT sugerir esses valores.
+- **FR-010b** (RF04/RF05): Um dia só MUST ter doses de um medicamento se estiver entre o início e
+  o término (inclusive) e corresponder à frequência; nos outros dias, o medicamento não aparece
+  nem conta como pendente no resumo da tela inicial.
 - **FR-012** (RF04): Doses de dias futuros MUST ser exibidas como previstas e MUST NOT poder ser
   marcadas.
 - **FR-013** (RF05): A tela MUST permitir navegar dia a dia para datas passadas e voltar a hoje
@@ -352,9 +425,13 @@ remover itens de decoração, reabrir o app e conferir.
 - **FR-034** (RF15): Cada obra MUST ter título (obrigatório, até 120 caracteres) e pode ter:
   capa (imagem da galeria ou URL), temporada atual e episódio atual (inteiros ≥ 1; não exibidos
   para Filme) e observações (até 2000 caracteres).
-- **FR-035** (RF15): Capas da galeria MUST ser copiadas para o armazenamento do app; capas por
-  URL MUST ser obtidas quando houver conexão e guardadas no aparelho; sem imagem disponível,
-  MUST ser exibida uma ilustração substituta. Toda capa MUST ser exibida com vinheta radial.
+- **FR-035** (RF15): Ao escolher uma imagem da galeria, o app MUST copiá-la para seu
+  armazenamento interno privado, de modo que a capa continue visível se o arquivo original for
+  movido ou apagado; excluir a obra ou trocar a capa MUST apagar a cópia anterior.
+- **FR-035a** (RF15): Capas por link MUST aceitar apenas endereços HTTP/HTTPS, ser carregadas
+  quando houver conexão e mantidas em cache no aparelho; sem imagem disponível (offline e fora
+  do cache, link inválido ou erro), MUST ser exibida a ilustração substituta em grafite.
+- **FR-035b** (RF15): Toda capa e a ilustração substituta MUST ser exibidas com vinheta radial.
 - **FR-036** (RF16): Cada obra MUST ter um status: "Quero assistir" (padrão), "Assistindo" ou
   "Terminei".
 - **FR-037** (RF17): A pessoa MUST poder atribuir avaliação de 1 a 5 e removê-la (tocar de novo
@@ -411,31 +488,38 @@ remover itens de decoração, reabrir o app e conferir.
   decoração do cenário) e os indicadores Nível, Humor, Fome, Carinho e Descanso, cada um com
   valor numérico ou textual além de representação visual.
 - **FR-061** (RF25): Humor, Fome, Carinho e Descanso MUST variar de 0 a 100, em que valores
-  maiores indicam a necessidade atendida; com o passar do tempo, MUST diminuir no máximo 5
-  pontos a cada 3 horas e MUST NOT ficar abaixo de 50 ("tranquilo").
+  maiores indicam a necessidade atendida, e MUST começar em 75 em cada bichinho.
+- **FR-061a** (RF25): O decaimento MUST ser calculado ao abrir o app (e ao voltar a ele), a
+  partir do tempo decorrido desde a última abertura medido pelo relógio local: 5 pontos a cada
+  3 horas completas, por indicador, sem tarefas em segundo plano. Os indicadores MUST NOT ficar
+  abaixo de 50 ("tranquilo") por decaimento. Se o relógio do aparelho voltar no tempo, nenhum
+  decaimento é aplicado.
 - **FR-062** (RF26): A Casinha MUST oferecer as ações Alimentar (+25 Fome), Fazer carinho
   (+20 Carinho, +5 Humor), Colocar para dormir (+30 Descanso) e Brincar (+20 Humor), com
   limite de 100 por indicador e feedback visual suave sem bounce ou confete.
-- **FR-063** (RF27): O app MUST conceder XP conforme a tabela abaixo, respeitando os limites
-  diários; ações acima do limite continuam funcionando sem conceder XP.
+- **FR-063** (RF27): O app MUST conceder XP conforme a tabela abaixo, respeitando os limites;
+  ações acima do limite ou dentro da espera continuam funcionando (e alterando os indicadores
+  do bichinho) sem conceder XP, e a tela informa de forma gentil quando a próxima recompensa
+  estará disponível.
 
-  | Ação | XP | Limite diário |
+  | Ação | XP | Limite |
   |---|---|---|
-  | Marcar dose de hoje como tomada (1ª vez por dose/dia) | 5 | 30 |
-  | Água de hoje atingir 25%, 50%, 75% e 100% da meta (cada marco 1 vez/dia) | 5 | 20 |
-  | Registrar refeição com data de hoje | 5 | 25 |
-  | Criar registro no diário ou concluir lembrete/item de lista | 5 | 25 |
-  | Ação de cuidado com o bichinho | 2 | 20 |
+  | Marcar dose de hoje como tomada (1ª vez por dose/dia) | 15 | doses cadastradas para hoje |
+  | Registrar refeição com data de hoje | 15 | 5 recompensas/dia (75 XP) |
+  | Criar registro no diário ou concluir lembrete/item de lista | 15 | 5 recompensas/dia (75 XP) |
+  | Adicionar água (+200 ou +400 ml) no dia de hoje | 10 | 4 recompensas/dia (40 XP) |
+  | Ação de cuidado com o bichinho | 10 | 30 min de espera por tipo; 6 recompensas/dia no total (60 XP) |
 
 - **FR-064** (RF27): XP concedido MUST NOT ser retirado por desmarcar, remover ou excluir; a
-  mesma dose, marco de água ou item MUST NOT conceder XP duas vezes no mesmo dia.
+  mesma dose ou o mesmo item MUST NOT conceder XP duas vezes no mesmo dia; remover água
+  (−200 ml) não concede XP. O "dia" dos limites é o dia local, reiniciado à meia-noite.
 - **FR-065** (RF27): XP MUST NOT ser concedido por doses fora dos horários cadastrados nem por
   doses de dias passados, para não incentivar doses extras (constituição, Princípio X).
-- **FR-066** (RF27/RF02): O XP é único para a pessoa (não por bichinho); o nível é
-  1 + ⌊XP ÷ 100⌋ e é compartilhado pelo bichinho ativo.
+- **FR-066** (RF27/RF02): O XP é único para a pessoa (não por bichinho); cada nível exige
+  100 XP acumulados (nível = 1 + ⌊XP ÷ 100⌋) e é compartilhado pelo bichinho ativo.
 - **FR-067** (RF28): O primeiro dos 10 bichinhos MUST estar disponível desde o início; o
-  bichinho n (n = 2..10) MUST ser desbloqueado automaticamente ao atingir 150 × (n − 1) XP, com
-  uma mensagem gentil única.
+  bichinho n (n = 2..10) MUST ser desbloqueado automaticamente ao atingir 150 × (n − 1) XP
+  (150, 300, 450, 600, 750, 900, 1050, 1200 e 1350 XP), com uma mensagem gentil única.
 - **FR-068** (RF28): A pessoa MUST poder escolher qual bichinho desbloqueado é o ativo e
   renomear qualquer bichinho (até 24 caracteres).
 - **FR-069** (RF29): O guarda-roupa MUST ter 12 itens (ex.: suéter de musgo, coroa de flores,
@@ -456,8 +540,8 @@ remover itens de decoração, reabrir o app e conferir.
 |---|---|---|
 | RF01 | FR-001, FR-002, FR-003 | US1 |
 | RF02 | FR-004, FR-066 | US1, US5 |
-| RF03 | FR-005 a FR-008 | US1 |
-| RF04 | FR-010 a FR-012 | US2 |
+| RF03 | FR-005 a FR-009a | US1 |
+| RF04 | FR-010 a FR-012 (inclui FR-010a, FR-010b) | US2 |
 | RF05 | FR-013 a FR-015 | US2 |
 | RF06 | FR-016, FR-017 | US2 |
 | RF07 | FR-020, FR-021 | US3 |
@@ -468,7 +552,7 @@ remover itens de decoração, reabrir o app e conferir.
 | RF12 | FR-031 | US6 |
 | RF13 | FR-032 | US6 |
 | RF14 | FR-033 | US7 |
-| RF15 | FR-034, FR-035 | US7 |
+| RF15 | FR-034, FR-035, FR-035a, FR-035b | US7 |
 | RF16 | FR-036 | US7 |
 | RF17 | FR-037, FR-038 | US7 |
 | RF18 | FR-039 a FR-041 | US7 |
@@ -478,7 +562,7 @@ remover itens de decoração, reabrir o app e conferir.
 | RF22 | FR-054 | US4 |
 | RF23 | FR-055, FR-056 | US4 |
 | RF24 | FR-057, FR-058 | US4 |
-| RF25 | FR-060, FR-061 | US5 |
+| RF25 | FR-060, FR-061, FR-061a | US5 |
 | RF26 | FR-062 | US5 |
 | RF27 | FR-063 a FR-066 | US5 |
 | RF28 | FR-067, FR-068 | US5 |
@@ -487,11 +571,13 @@ remover itens de decoração, reabrir o app e conferir.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Medicamento**: nome, lista de horários previstos, data de criação, data de exclusão (se
-  houver).
+- **Medicamento**: nome, lista de horários previstos, frequência (todo dia ou dias da semana),
+  data de início, data de término (opcional), data de criação, data de exclusão (se houver).
 - **Dose**: medicamento, data, horário, estado (pendente/tomada), momento em que foi marcada.
 - **Registro de água do dia**: data, total em ml, meta vigente no dia.
-- **Configuração de água**: meta diária atual.
+- **Preferências**: meta diária de água atual e tema escolhido (Claro, Escuro, Seguir o
+  sistema).
+- **Estado do app**: momento da última abertura, usado para o decaimento dos indicadores.
 - **Refeição**: descrição, tipo (uma das cinco categorias), data, horário.
 - **Obra**: título, categoria, status, capa (local ou URL com cópia local), temporada,
   episódio, observações, avaliação (1–5 ou vazia), favorito.
@@ -523,9 +609,9 @@ remover itens de decoração, reabrir o app e conferir.
   menos de 0,5 s.
 - **SC-006**: Com 2 anos de registros diários, abrir o calendário e filtrar por um dia leva
   menos de 1 s.
-- **SC-007**: Em uso típico (todas as ações de XP até o limite), o máximo diário é de 120 XP, de
-  modo que o segundo bichinho não pode ser obtido em menos de 2 dias e a coleção completa exige
-  pelo menos 12 dias de uso.
+- **SC-007**: Com todos os limites atingidos, o máximo diário é de 250 XP mais 15 XP por dose
+  cadastrada para hoje; com até 3 doses diárias, a coleção completa (1350 XP) exige pelo menos
+  5 dias de uso e nenhuma repetição de ação ultrapassa esses valores.
 - **SC-008**: 100% dos textos atendem contraste ≥ 4,5:1 e 100% dos alvos de toque têm pelo menos
   48 × 48 dp, verificados em todas as telas.
 - **SC-009**: Nenhuma tela mostra mais de 7 itens de conteúdo antes da rolagem no tamanho de
@@ -552,7 +638,7 @@ remover itens de decoração, reabrir o app e conferir.
   planejamento.
 - Telas de Medicamentos, Água e Alimentação são acessadas pela tela inicial e não aparecem na
   barra inferior, que tem apenas as quatro áreas do RF03.
-- Backup, exportação de dados, tema escuro manual e idiomas além do português estão fora do
+- Backup na nuvem, exportação de dados e idiomas além do português estão fora do
   escopo desta versão.
 - A avaliação usa luas crescentes em vez de estrelas para respeitar o Princípio XV da
   constituição (decisão de 2026-12-05).
