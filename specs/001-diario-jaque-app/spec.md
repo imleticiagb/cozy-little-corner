@@ -164,7 +164,8 @@ lembrete para hoje; usar filtros de tipo, o filtro "Concluídos" e o calendário
    caderno, **Then** a nota continua salva, sem caderno, na mesma data.
 7. **Given** um lembrete "Ligar para a vó" para hoje às 18:00 e permissão concedida, **When**
    chegam 18:00 com o app fechado e o aparelho offline, **Then** aparece uma notificação com o
-   título e, ao tocá-la, o lembrete abre no diário.
+   título (às 18:00 com alarme exato permitido; até 18:10 sem ele) e, ao tocá-la, o lembrete
+   abre no diário.
 8. **Given** esse lembrete, **When** a pessoa o marca como concluído às 17:00, **Then** nenhuma
    notificação é exibida às 18:00.
 
@@ -320,6 +321,9 @@ remover itens de decoração, reabrir o app e conferir.
 - **Troca de celular**: com transferência direta entre aparelhos, todos os dados chegam ao novo
   aparelho; sem ela (ou ao desinstalar o app), os dados são perdidos, e a tela de
   Configurações informa isso de forma clara.
+- **Android 8.0 e 8.1**: o sistema não separa backup na nuvem de transferência entre aparelhos;
+  nessas versões nenhum backup é feito e os dados ficam só no aparelho, o que a tela de
+  Configurações também informa.
 - **Ausência prolongada**: indicadores do bichinho nunca ficam abaixo do piso "tranquilo" e
   nenhuma mensagem de culpa é exibida.
 
@@ -339,7 +343,8 @@ remover itens de decoração, reabrir o app e conferir.
 - **FR-000e**: Todos os textos da interface MUST estar em português do Brasil.
 - **FR-000f**: Os dados do app MUST NOT ser incluídos no backup automático do sistema na nuvem;
   MUST ser permitida apenas a transferência direta entre aparelhos (por cabo ou na configuração
-  de um aparelho novo), incluindo registros, progresso, preferências e capas copiadas.
+  de um aparelho novo), incluindo registros, progresso, preferências e capas copiadas; no
+  Android 8.0 e 8.1 nenhum backup é permitido (ver situações-limite).
 
 #### Módulo 1 — Tela inicial e navegação
 
@@ -456,7 +461,10 @@ remover itens de decoração, reabrir o app e conferir.
 - **FR-051** (RF19): Lembretes MUST poder ser marcados e desmarcados como concluídos.
 - **FR-051a** (RF19/RF21): Lembretes MUST aceitar, opcionalmente, uma hora (HH:MM) junto com a
   data. Um lembrete com data e hora, não concluído, MUST gerar uma notificação do sistema
-  naquele momento, mesmo com o app fechado, sem internet ou após reiniciar o aparelho.
+  naquele momento, mesmo com o app fechado, sem internet ou após reiniciar o aparelho. Quando o
+  sistema não permitir alarmes exatos (padrão no Android 14+), a notificação MUST chegar em até
+  10 minutos após o horário, e a tela do lembrete MUST oferecer uma única vez, sem insistir, o
+  ajuste do sistema que permite o horário exato.
 - **FR-051b**: Editar a data ou a hora MUST reagendar a notificação; concluir ou excluir o
   lembrete antes do horário MUST cancelá-la; datas e horas já passadas MUST NOT notificar.
 - **FR-051c**: A permissão de notificação MUST ser pedida apenas quando a pessoa salvar o

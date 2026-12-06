@@ -73,7 +73,7 @@ estática de tokens, ícones e ilustrações-base em grafite.
 - [ ] T025 [P] Create `A/core/theme/components/SketchTextField.kt`, `SketchTimeField.kt`, `SketchDateField.kt` (sem Material; limite moss-2 ≥ 3:1; erro com texto + ícone; valor anunciado ao TalkBack)
 - [ ] T026 [P] Create `A/core/theme/components/SketchCheckbox.kt` and `A/core/theme/components/FilterTag.kt` (estado por forma + texto, nunca pílula)
 - [ ] T027 [P] Create `A/core/theme/components/SketchBottomBar.kt` (4 destinos com ícone + rótulo, seleção por traço e peso)
-- [ ] T028 [P] Create `A/core/theme/components/SketchSheet.kt` (folha modal sobre `Dialog` + `AnchoredDraggable`) and `A/core/theme/components/UndoBar.kt` (desfazer ≥ 5 s)
+- [ ] T028 [P] Create `A/core/theme/components/SketchSheet.kt` (folha modal sobre `Dialog` + `AnchoredDraggable`), `A/core/theme/components/SketchCalendarSheet.kt` (grade mensal, navegação de mês, ponto blush + descrição acessível nos dias marcados, callback de toque no dia; recebe `markedDays` e não acessa dados) and `A/core/theme/components/UndoBar.kt` (desfazer ≥ 5 s) per contracts/design-system.md
 - [ ] T029 [P] Create `A/core/theme/components/SoftMeter.kt` (0–100 com número em texto) and `A/core/theme/components/WatercolorFill.kt` (preenchimento em aquarela suave, cheio acima de 100%)
 - [ ] T030 [P] Create `A/core/theme/components/VignetteImage.kt` (máscara radial `BlendMode.DstIn` em camada offscreen aplicada também ao fallback)
 - [ ] T031 [P] Create `A/core/theme/components/PencilCircleReveal.kt` (600 ms uma vez, traço circular e preenchimento coral com contorno coral-deep; sem animação com redução de movimento)
@@ -135,7 +135,7 @@ estática de tokens, ícones e ilustrações-base em grafite.
 ### Banco Room
 
 - [ ] T062 Create `A/core/database/Converters.kt` (LocalDate ISO, LocalTime `HH:MM`, Instant epoch ms, enums por nome)
-- [ ] T063 [P] Create `A/core/database/entity/MedicationEntities.kt` with MedicationEntity, MedicationScheduleEntity and MedicationLogEntity per data-model.md MedicationEntity.name, MedicationEntity.deleted_at, MedicationScheduleEntity.medication_id, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.end_date, MedicationLogEntity.date, MedicationLogEntity.time (unique with medication_id), MedicationLogEntity.taken_at
+- [ ] T063 [P] Create `A/core/database/entity/MedicationEntities.kt` with MedicationEntity, MedicationScheduleEntity and MedicationLogEntity per data-model.md MedicationEntity.name, MedicationEntity.deleted_at, MedicationScheduleEntity.medication_id, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.end_date, MedicationLogEntity.date, MedicationLogEntity.time (unique with medication_id and date), MedicationLogEntity.taken_at
 - [ ] T064 [P] Create `A/core/database/entity/WaterLogEntity.kt` per data-model.md WaterLogEntity.date, WaterLogEntity.total_ml, WaterLogEntity.goal_ml
 - [ ] T065 [P] Create `A/core/database/entity/MealEntity.kt` per data-model.md MealEntity.description, MealEntity.type, MealEntity.date, MealEntity.deleted_at
 - [ ] T066 [P] Create `A/core/database/entity/MediaItemEntity.kt` per data-model.md MediaItemEntity.title, MediaItemEntity.title_normalized, MediaItemEntity.category, MediaItemEntity.status, MediaItemEntity.cover_local_path, MediaItemEntity.cover_url, MediaItemEntity.season, MediaItemEntity.episode, MediaItemEntity.notes, MediaItemEntity.rating, MediaItemEntity.deleted_at
@@ -225,7 +225,7 @@ estática de tokens, ícones e ilustrações-base em grafite.
 - [ ] T109 [US1] Create `A/feature/home/HomeScreen.kt` (cabeçalho assimétrico Cormorant, acesso a Configurações, resumo com no máximo 7 itens e "ver todos", itens que abrem Medicamentos/Água/Refeições) (FR-001–FR-003, FR-007)
 - [ ] T110 [P] [US1] Create `A/feature/home/PetSummaryCard.kt` (ilustração do bichinho ativo com roupas, nome, nível, XP no nível) (FR-004, RF02)
 - [ ] T111 [P] [US1] Create `A/feature/home/QuickActions.kt` (+200 ml sem sair da Início, escrever no diário, visitar a Casinha) (FR-006)
-- [ ] T112 [US1] Write `AT/feature/home/HomeScreenTest.kt` (US1 cenários 1, 2, 4; ≤ 7 itens; virada do dia com `Clock` controlado)
+- [ ] T112 [US1] Write `AT/feature/home/HomeScreenTest.kt` (US1 cenários 1, 2, 4; ≤ 7 itens; virada do dia com `Clock` controlado; SC-003: +200 ml em 1 toque e dose pendente marcada em até 2 toques a partir da Início)
 
 **Checkpoint**: MVP — Início, navegação, tema, água, medicamentos e refeições funcionando offline.
 
@@ -256,11 +256,11 @@ estática de tokens, ícones e ilustrações-base em grafite.
 - [ ] T122 [US4] Implement `A/core/data/DiaryRepository.kt` (entries por consulta, daysWithEntries, notebooks, saveNote/Reminder/List com XP `DIARY`, setReminderCompleted, setItemDone, delete/undo com cancelamento e reagendamento) using data-model.md DiaryEntryEntity.date, DiaryEntryEntity.time, DiaryEntryEntity.completed, DiaryChecklistItemEntity.done per contracts/repositories.md (FR-050–FR-056, FR-051b)
 - [ ] T123 [US4] Create `A/feature/diary/DiaryViewModel.kt` (filtros rápidos Todos/Notas/Lembretes/Listas/Concluídos combinados com dia, indicação e limpeza do dia filtrado)
 - [ ] T124 [US4] Replace the root of `A/feature/diary/DiaryScreen.kt` with the real list, quick `FilterTag`s, calendar button in the header and `NightEmptyState`
-- [ ] T125 [P] [US4] Create `A/feature/diary/SketchCalendarSheet.kt` (grade mensal, navegação de mês, ponto blush + descrição acessível nos dias com registros, toque fecha e filtra) (FR-057, FR-058, RF24)
+- [ ] T125 [P] [US4] Create `A/feature/diary/DiaryCalendar.kt` wiring the design-system `SketchCalendarSheet` (T028) to `DiaryRepository.daysWithEntries(month)`, closing the sheet and applying the day filter on tap (FR-057, FR-058, RF24)
 - [ ] T126 [P] [US4] Create `A/feature/diary/DiaryEntryEditScreen.kt` and `DiaryEntryEditViewModel.kt` for notes, reminders and lists (título, corpo, caderno com sugestões, data, hora só em lembrete, itens com adicionar/editar/reordenar/remover) validating data-model.md DiaryEntryEntity.title, DiaryEntryEntity.body, DiaryEntryEntity.notebook, DiaryChecklistItemEntity.text (FR-050–FR-053)
 - [ ] T127 [US4] Implement notification permission flow in `A/feature/diary/NotificationPermission.kt` (pedido só no primeiro lembrete com hora, aviso discreto se negado, sugestão única do ajuste de alarmes exatos usando data-model.md §7 `exact_alarm_hint_shown`) (FR-051c)
 - [ ] T128 [US4] Write `AT/core/data/DiaryRepositoryTest.kt` (Concluídos, dia efetivo, limite de XP, undo) and `AT/feature/diary/DiaryScreenTest.kt` (US4 cenários 1–6, calendário)
-- [ ] T129 [US4] Write `AIT/core/notifications/ReminderSchedulerTest.kt` (agenda, reagenda ao editar, cancela ao concluir/excluir, reagenda após reboot simulado; US4 cenários 7–8)
+- [ ] T129 [US4] Write `AIT/core/notifications/ReminderSchedulerTest.kt` (agenda, reagenda ao editar, cancela ao concluir/excluir, reagenda após reboot simulado; US4 cenários 7–8, com alarme exato concedido e, sem ele, dentro da janela de 10 min de FR-051a)
 
 **Checkpoint**: catálogo e diário completos e testados.
 
@@ -307,7 +307,7 @@ estática de tokens, ícones e ilustrações-base em grafite.
 
 - [ ] T144 [P] Write `AIT/EndToEndTest.kt` (abrir, registrar água, marcar dose, criar nota, cuidar do bichinho, conferir XP total)
 - [ ] T145 [P] Write `AIT/PersistenceTest.kt` (recriar a Activity e matar o processo preservam todos os módulos — SC-002)
-- [ ] T146 [P] Write `AT/accessibility/AccessibilityAuditTest.kt` running Compose accessibility checks on every screen (alvos ≥ 48 × 48 dp, rótulos TalkBack, nada só por cor)
+- [ ] T146 [P] Write `AT/accessibility/AccessibilityAuditTest.kt` running Compose accessibility checks on every screen (alvos ≥ 48 × 48 dp, rótulos TalkBack, nada só por cor, no máximo 7 itens de conteúdo antes da rolagem no tamanho de fonte padrão — SC-009)
 - [ ] T147 [P] Write `AT/accessibility/FontScaleScreenshotTest.kt` (todas as telas em fonte 2,0×, sem cortes)
 - [ ] T148 [P] Write `AT/performance/LargeDataTest.kt` (500 obras e 2 anos de diário: SC-005 e SC-006)
 - [ ] T149 Run `./gradlew check connectedDebugAndroidTest` on API 26 and API 35+ emulators and fix failures
@@ -366,7 +366,7 @@ Task: "Create A/core/database/entity/*.kt (T063–T068)"
 ```bash
 Task: "Implement A/core/notifications/ReminderScheduler.kt (T120)"
 Task: "Implement A/core/notifications/ReminderReceiver.kt and RescheduleReceiver.kt (T121)"
-Task: "Create A/feature/diary/SketchCalendarSheet.kt (T125)"
+Task: "Create A/feature/diary/DiaryCalendar.kt (T125)"
 Task: "Create A/feature/diary/DiaryEntryEditScreen.kt (T126)"
 ```
 
