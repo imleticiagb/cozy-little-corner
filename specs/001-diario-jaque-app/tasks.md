@@ -176,56 +176,56 @@ estática de tokens, ícones e ilustrações-base em grafite.
 **Goal**: barra inferior com Início, Séries, Diário e Casinha; Configurações com tema.
 **Independent Test**: instalar sem internet, alternar áreas e tema (US1 cenários 3, 5–8).
 
-- [ ] T086 [US1] Create `A/navigation/Routes.kt` with all `@Serializable` routes of contracts/navigation.md
-- [ ] T087 [US1] Create `A/navigation/AppNavHost.kt` with crossfade 300 ms, `launchSingleTop`, `saveState/restoreState`, back-to-Home rule and deep link `diariojaque://diary/entry/{id}` (FR-005, FR-008)
-- [ ] T088 [P] [US1] Create placeholder-free area roots `A/feature/media/MediaScreen.kt`, `A/feature/diary/DiaryScreen.kt`, `A/feature/house/HouseScreen.kt` showing `NightEmptyState` until their stories land (estado vazio real, sem dados fictícios)
-- [ ] T089 [P] [US1] Create `A/feature/settings/SettingsViewModel.kt` and `A/feature/settings/SettingsScreen.kt` (Claro/Escuro/Seguir o sistema; aviso sobre troca de celular sem transferência direta) using data-model.md §7 `theme_mode` (FR-009, FR-000f)
-- [ ] T090 [US1] Apply `theme_mode` from `SettingsRepository` in `A/MainActivity.kt` (padrão LIGHT, troca imediata e ao mudar o tema do sistema)
-- [ ] T091 [US1] Write `AT/navigation/NavigationTest.kt` (4 destinos, crossfade/snap com redução de movimento, voltar) and `AT/feature/settings/ThemeSettingsTest.kt` (US1 cenários 6–8)
+- [X] T086 [US1] Create `A/navigation/Routes.kt` with all `@Serializable` routes of contracts/navigation.md
+- [X] T087 [US1] Create `A/navigation/AppNavHost.kt` with crossfade 300 ms, `launchSingleTop`, `saveState/restoreState`, back-to-Home rule and deep link `diariojaque://diary/entry/{id}` (FR-005, FR-008)
+- [X] T088 [P] [US1] Create placeholder-free area roots `A/feature/media/MediaScreen.kt`, `A/feature/diary/DiaryScreen.kt`, `A/feature/house/HouseScreen.kt` showing `NightEmptyState` until their stories land (estado vazio real, sem dados fictícios)
+- [X] T089 [P] [US1] Create `A/feature/settings/SettingsViewModel.kt` and `A/feature/settings/SettingsScreen.kt` (Claro/Escuro/Seguir o sistema; aviso sobre troca de celular sem transferência direta) using data-model.md §7 `theme_mode` (FR-009, FR-000f)
+- [X] T090 [US1] Apply `theme_mode` from `SettingsRepository` in `A/MainActivity.kt` (padrão LIGHT, troca imediata e ao mudar o tema do sistema)
+- [X] T091 [US1] Write `AT/navigation/NavigationTest.kt` (4 destinos, crossfade/snap com redução de movimento, voltar) and `AT/feature/settings/ThemeSettingsTest.kt` (US1 cenários 6–8)
 
 ### US3 — Registrar água (P1)
 
 **Goal**: meta, +200/+400/−200 ml, aquarela, histórico.
 **Independent Test**: US3 cenários 1–6.
 
-- [ ] T092 [US3] Implement `A/core/data/WaterRepository.kt` (`day`, `history`, `add`, `remove`; meta copiada para WaterLogEntity.goal_ml; XP `WATER` só em hoje) per data-model.md WaterLogEntity.total_ml and contracts/repositories.md
-- [ ] T093 [US3] Create `A/feature/wellness/water/WaterViewModel.kt` (dia selecionado, meta 250–10 000 ml de data-model.md §7 `water_goal_ml`)
-- [ ] T094 [US3] Create `A/feature/wellness/water/WaterScreen.kt` (+200, +400, −200 com `IrregularMossButton`, `WatercolorFill`, "X ml de Y ml (Z%)", navegação entre dias, editar meta) (FR-020–FR-024)
-- [ ] T095 [P] [US3] Create `A/feature/wellness/water/WaterHistoryScreen.kt` (por dia, desc, total/meta/percentual, `NightEmptyState`) (FR-025)
-- [ ] T096 [US3] Write `AT/core/data/WaterRepositoryTest.kt` (clamp 0/10 000, meta por dia, XP 4/dia só em hoje) and `AT/feature/wellness/water/WaterScreenTest.kt` (US3 cenários 1–6)
+- [X] T092 [US3] Implement `A/core/data/WaterRepository.kt` (`day`, `history`, `add`, `remove`; meta copiada para WaterLogEntity.goal_ml; XP `WATER` só em hoje) per data-model.md WaterLogEntity.total_ml and contracts/repositories.md
+- [X] T093 [US3] Create `A/feature/wellness/water/WaterViewModel.kt` (dia selecionado, meta 250–10 000 ml de data-model.md §7 `water_goal_ml`)
+- [X] T094 [US3] Create `A/feature/wellness/water/WaterScreen.kt` (+200, +400, −200 com `IrregularMossButton`, `WatercolorFill`, "X ml de Y ml (Z%)", navegação entre dias, editar meta) (FR-020–FR-024)
+- [X] T095 [P] [US3] Create `A/feature/wellness/water/WaterHistoryScreen.kt` (por dia, desc, total/meta/percentual, `NightEmptyState`) (FR-025)
+- [X] T096 [US3] Write `AT/core/data/WaterRepositoryTest.kt` (clamp 0/10 000, meta por dia, XP 4/dia só em hoje) and `AT/feature/wellness/water/WaterScreenTest.kt` (US3 cenários 1–6)
 
 ### US2 — Acompanhar medicamentos (P1)
 
 **Goal**: cadastro com frequência, doses do dia, histórico, aviso fixo.
 **Independent Test**: US2 cenários 1–7.
 
-- [ ] T097 [US2] Implement `A/core/data/MedicationRepository.kt` (`dosesFor`, `create`, `update` versionando MedicationScheduleEntity.valid_to/valid_from, `delete` via MedicationEntity.deleted_at, `setTaken` com XP `DOSE` em transação) per contracts/repositories.md
-- [ ] T098 [US2] Create `A/feature/wellness/medication/MedicationsViewModel.kt` (data selecionada, `canMark`, voltar a hoje)
-- [ ] T099 [US2] Create `A/feature/wellness/medication/MedicationsScreen.kt` with the fixed disclaimer of FR-016 always visible and readable by TalkBack, dose rows with state by icon + text, day navigation (FR-013, FR-014, FR-016)
-- [ ] T100 [P] [US2] Create `A/feature/wellness/medication/MedicationEditScreen.kt` and `MedicationEditViewModel.kt` (nome, horários, todo dia/dias da semana, início, término opcional, exclusão com confirmação) validating data-model.md MedicationEntity.name, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.start_date, MedicationScheduleEntity.end_date (FR-010, FR-010a)
-- [ ] T101 [US2] Review all medication texts in `app/src/main/res/values/strings_medication.xml` so nothing suggests drugs, doses, times or treatment changes (FR-017, Princípio X)
-- [ ] T102 [US2] Write `AT/core/data/MedicationRepositoryTest.kt` (versões, histórico após exclusão, XP só hoje e uma vez) and `AT/feature/wellness/medication/MedicationsScreenTest.kt` (US2 cenários 1–7, aviso sempre presente)
+- [X] T097 [US2] Implement `A/core/data/MedicationRepository.kt` (`dosesFor`, `create`, `update` versionando MedicationScheduleEntity.valid_to/valid_from, `delete` via MedicationEntity.deleted_at, `setTaken` com XP `DOSE` em transação) per contracts/repositories.md
+- [X] T098 [US2] Create `A/feature/wellness/medication/MedicationsViewModel.kt` (data selecionada, `canMark`, voltar a hoje)
+- [X] T099 [US2] Create `A/feature/wellness/medication/MedicationsScreen.kt` with the fixed disclaimer of FR-016 always visible and readable by TalkBack, dose rows with state by icon + text, day navigation (FR-013, FR-014, FR-016)
+- [X] T100 [P] [US2] Create `A/feature/wellness/medication/MedicationEditScreen.kt` and `MedicationEditViewModel.kt` (nome, horários, todo dia/dias da semana, início, término opcional, exclusão com confirmação) validating data-model.md MedicationEntity.name, MedicationScheduleEntity.days_mask, MedicationScheduleEntity.times, MedicationScheduleEntity.start_date, MedicationScheduleEntity.end_date (FR-010, FR-010a)
+- [X] T101 [US2] Review all medication texts in `app/src/main/res/values/strings_medication.xml` so nothing suggests drugs, doses, times or treatment changes (FR-017, Princípio X)
+- [X] T102 [US2] Write `AT/core/data/MedicationRepositoryTest.kt` (versões, histórico após exclusão, XP só hoje e uma vez) and `AT/feature/wellness/medication/MedicationsScreenTest.kt` (US2 cenários 1–7, aviso sempre presente)
 
 ### US6 — Registrar refeições (P3)
 
 **Goal**: registro com 5 tipos, histórico por dia.
 **Independent Test**: US6 cenários 1–4.
 
-- [ ] T103 [US6] Implement `A/core/data/MealRepository.kt` (history agrupado, save com XP `MEAL` em hoje, delete com `UndoToken` via MealEntity.deleted_at, undo) per contracts/repositories.md
-- [ ] T104 [US6] Create `A/feature/wellness/meals/MealsViewModel.kt` and `A/feature/wellness/meals/MealsScreen.kt` (agrupado por dia, ordem de horário, filtro por dia, `UndoBar`, `NightEmptyState`) (FR-032)
-- [ ] T105 [P] [US6] Create `A/feature/wellness/meals/MealEditScreen.kt` (descrição, seletor com exatamente café da manhã/almoço/lanche/jantar/ceia, data e hora atuais por padrão) validating data-model.md MealEntity.description and MealEntity.type (FR-030, FR-031)
-- [ ] T106 [US6] Write `AT/core/data/MealRepositoryTest.kt` (limite 5/dia, undo) and `AT/feature/wellness/meals/MealsScreenTest.kt` (US6 cenários 1–4)
+- [X] T103 [US6] Implement `A/core/data/MealRepository.kt` (history agrupado, save com XP `MEAL` em hoje, delete com `UndoToken` via MealEntity.deleted_at, undo) per contracts/repositories.md
+- [X] T104 [US6] Create `A/feature/wellness/meals/MealsViewModel.kt` and `A/feature/wellness/meals/MealsScreen.kt` (agrupado por dia, ordem de horário, filtro por dia, `UndoBar`, `NightEmptyState`) (FR-032)
+- [X] T105 [P] [US6] Create `A/feature/wellness/meals/MealEditScreen.kt` (descrição, seletor com exatamente café da manhã/almoço/lanche/jantar/ceia, data e hora atuais por padrão) validating data-model.md MealEntity.description and MealEntity.type (FR-030, FR-031)
+- [X] T106 [US6] Write `AT/core/data/MealRepositoryTest.kt` (limite 5/dia, undo) and `AT/feature/wellness/meals/MealsScreenTest.kt` (US6 cenários 1–4)
 
 ### US1 — parte B: tela inicial e resumo do dia
 
 **Independent Test**: US1 cenários 1, 2 e 4.
 
-- [ ] T107 [US1] Implement `A/core/data/HomeSummaryRepository.kt` combining doses de hoje, água de hoje, refeições de hoje, lembretes com `effective_date` de hoje (data-model.md DiaryEntryEntity.effective_date) and `SelfCareRepository.progress`
-- [ ] T108 [US1] Create `A/feature/home/HomeViewModel.kt` (data por extenso via `DateFormats.longPtBr`, virada do dia via `TodayProvider`)
-- [ ] T109 [US1] Create `A/feature/home/HomeScreen.kt` (cabeçalho assimétrico Cormorant, acesso a Configurações, resumo com no máximo 7 itens e "ver todos", itens que abrem Medicamentos/Água/Refeições) (FR-001–FR-003, FR-007)
-- [ ] T110 [P] [US1] Create `A/feature/home/PetSummaryCard.kt` (ilustração do bichinho ativo com roupas, nome, nível, XP no nível) (FR-004, RF02)
-- [ ] T111 [P] [US1] Create `A/feature/home/QuickActions.kt` (+200 ml sem sair da Início, escrever no diário, visitar a Casinha) (FR-006)
-- [ ] T112 [US1] Write `AT/feature/home/HomeScreenTest.kt` (US1 cenários 1, 2, 4; ≤ 7 itens; virada do dia com `Clock` controlado; SC-003: +200 ml em 1 toque e dose pendente marcada em até 2 toques a partir da Início)
+- [X] T107 [US1] Implement `A/core/data/HomeSummaryRepository.kt` combining doses de hoje, água de hoje, refeições de hoje, lembretes com `effective_date` de hoje (data-model.md DiaryEntryEntity.effective_date) and `SelfCareRepository.progress`
+- [X] T108 [US1] Create `A/feature/home/HomeViewModel.kt` (data por extenso via `DateFormats.longPtBr`, virada do dia via `TodayProvider`)
+- [X] T109 [US1] Create `A/feature/home/HomeScreen.kt` (cabeçalho assimétrico Cormorant, acesso a Configurações, resumo com no máximo 7 itens e "ver todos", itens que abrem Medicamentos/Água/Refeições) (FR-001–FR-003, FR-007)
+- [X] T110 [P] [US1] Create `A/feature/home/PetSummaryCard.kt` (ilustração do bichinho ativo com roupas, nome, nível, XP no nível) (FR-004, RF02)
+- [X] T111 [P] [US1] Create `A/feature/home/QuickActions.kt` (+200 ml sem sair da Início, escrever no diário, visitar a Casinha) (FR-006)
+- [X] T112 [US1] Write `AT/feature/home/HomeScreenTest.kt` (US1 cenários 1, 2, 4; ≤ 7 itens; virada do dia com `Clock` controlado; SC-003: +200 ml em 1 toque e dose pendente marcada em até 2 toques a partir da Início)
 
 **Checkpoint**: MVP — Início, navegação, tema, água, medicamentos e refeições funcionando offline.
 

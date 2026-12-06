@@ -1,0 +1,21 @@
+package com.diariojaque.navigation
+
+import kotlinx.serialization.Serializable
+
+/** Rotas tipadas (contracts/navigation.md). Datas vão como texto ISO. */
+@Serializable data object Home
+@Serializable data object Settings
+@Serializable data class Medications(val date: String? = null)
+@Serializable data class MedicationEdit(val id: Long? = null)
+@Serializable data class Water(val date: String? = null)
+@Serializable data object WaterHistory
+@Serializable data class Meals(val day: String? = null)
+@Serializable data class MealEdit(val id: Long? = null)
+@Serializable data object Media
+@Serializable data class MediaEdit(val id: Long? = null)
+@Serializable data class Diary(val day: String? = null, val filter: String? = null)
+@Serializable data class DiaryEntryEdit(val id: Long? = null, val type: String = "NOTE")
+@Serializable data object House
+@Serializable data object PetCollection
+@Serializable data object Wardrobe
+@Serializable data object Decorate

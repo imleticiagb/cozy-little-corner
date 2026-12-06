@@ -5,6 +5,10 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.diariojaque.core.data.CatalogSeeder
+import com.diariojaque.core.data.HomeSummaryRepository
+import com.diariojaque.core.data.MealRepository
+import com.diariojaque.core.data.MedicationRepository
+import com.diariojaque.core.data.WaterRepository
 import com.diariojaque.core.data.SelfCareRepository
 import com.diariojaque.core.database.AppDatabase
 import com.diariojaque.core.datastore.SettingsRepository
@@ -31,6 +35,7 @@ class MutableClock(var current: Instant, private val zoneId: ZoneId = ZoneOffset
 
 /** Banco em memória, DataStore temporário e relógio controlado. */
 class TestEnv(start: Instant = Instant.parse("2026-12-06T12:00:00Z")) {
+    val today: java.time.LocalDate get() = time.todayDate()
     val context: Context = ApplicationProvider.getApplicationContext()
     val clock = MutableClock(start)
     val time = TodayProvider { clock }
@@ -41,6 +46,10 @@ class TestEnv(start: Instant = Instant.parse("2026-12-06T12:00:00Z")) {
     )
     val selfCare = SelfCareRepository(db, settings, time)
     val seeder = CatalogSeeder(db, settings, selfCare, time)
+    val water = WaterRepository(db, settings, selfCare, time)
+    val medications = MedicationRepository(db, selfCare, time)
+    val meals = MealRepository(db, selfCare, time)
+    val homeSummary = HomeSummaryRepository(db, medications, water, meals, selfCare, time)
 
     fun advance(duration: Duration) {
         clock.advance(duration)

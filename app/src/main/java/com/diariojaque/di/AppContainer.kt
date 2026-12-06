@@ -3,6 +3,10 @@ package com.diariojaque.di
 import android.content.Context
 import com.diariojaque.core.data.CatalogSeeder
 import com.diariojaque.core.data.DeletionPurger
+import com.diariojaque.core.data.HomeSummaryRepository
+import com.diariojaque.core.data.MealRepository
+import com.diariojaque.core.data.MedicationRepository
+import com.diariojaque.core.data.WaterRepository
 import com.diariojaque.core.data.SelfCareRepository
 import com.diariojaque.core.database.AppDatabase
 import com.diariojaque.core.datastore.SettingsRepository
@@ -26,4 +30,8 @@ class AppContainer(
     val selfCare = SelfCareRepository(database, settings, time)
     val seeder = CatalogSeeder(database, settings, selfCare, time)
     val purger = DeletionPurger(context, database)
+    val water = WaterRepository(database, settings, selfCare, time)
+    val medications = MedicationRepository(database, selfCare, time)
+    val meals = MealRepository(database, selfCare, time)
+    val homeSummary = HomeSummaryRepository(database, medications, water, meals, selfCare, time)
 }

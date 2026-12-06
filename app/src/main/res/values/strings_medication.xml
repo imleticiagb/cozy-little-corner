@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Revisado contra FR-017 e o Princípio X: nenhum texto sugere medicamento, dose,
+         horário, intervalo ou mudança de tratamento. -->
+    <string name="medication_title">Medicamentos</string>
+    <string name="medication_disclaimer">O Diário Jaque é apenas um organizador pessoal. Ele não recomenda medicamentos, doses ou horários e não substitui a orientação de profissionais de saúde.</string>
+    <string name="medication_empty">Nenhum medicamento anotado para este dia.</string>
+    <string name="medication_add">Anotar medicamento</string>
+    <string name="medication_new_title">Novo medicamento</string>
+    <string name="medication_edit_title">Editar medicamento</string>
+    <string name="medication_name">Nome</string>
+    <string name="medication_times">Horários que você definiu</string>
+    <string name="medication_add_time">Adicionar horário</string>
+    <string name="medication_frequency">Em quais dias</string>
+    <string name="medication_every_day">Todo dia</string>
+    <string name="medication_start">Começa em</string>
+    <string name="medication_end">Termina em (opcional)</string>
+    <string name="medication_clear_end">Sem data de término</string>
+    <string name="medication_save">Salvar</string>
+    <string name="medication_delete">Excluir medicamento</string>
+    <string name="medication_delete_confirm">Excluir este medicamento? Ele deixa de aparecer de hoje em diante, e o histórico dos dias anteriores continua guardado.</string>
+    <string name="medication_taken">tomada</string>
+    <string name="medication_pending">pendente</string>
+    <string name="medication_planned">prevista</string>
+</resources>
