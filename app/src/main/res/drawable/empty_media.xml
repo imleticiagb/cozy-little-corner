@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estado vazio noturno (tingido com moonlight). Fonte: art/. Gerado por tools/art/build_art.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M88,14C80,16 75,24 77,32C79,40 87,45 95,43C92,48 85,50 79,48C70,45 65,35 68,26C71,18 79,13 88,14Z" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M22,14l2,5l5,1l-4,3l1,5l-4,-3l-4,3l1,-5l-4,-3l5,-1z" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20,54h64v40h-64z" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M46,66L60,74L46,82Z" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M40,104h24M52,94v10" />
+</vector>

@@ -40,67 +40,67 @@ estática de tokens, ícones e ilustrações-base em grafite.
 
 ### Projeto e build
 
-- [ ] T001 Create `settings.gradle.kts` including `:app`, `:domain`, `:lint-rules` and generate the Gradle Wrapper (`gradlew`, `gradle/wrapper/gradle-wrapper.properties`) with a fixed stable Gradle version
-- [ ] T002 Create `gradle/libs.versions.toml` with fixed stable versions for AGP, Kotlin 2.x, Compose BOM, Navigation Compose, Lifecycle, Room, KSP, DataStore, Coil 3 (`coil-compose`, `coil-network-okhttp`), kotlinx.serialization, Coroutines, JUnit 5, JUnit 4, Robolectric, Roborazzi, AndroidX Test, Lint API (research.md §R1); no `material`/`material3`/`material-icons` entries
-- [ ] T003 Create root `build.gradle.kts` declaring plugins with `apply false` and `.gitignore` entries for `build/`, `local.properties`, `keystore.properties`, `*.jks`
-- [ ] T004 [P] Create `domain/build.gradle.kts` (Kotlin/JVM, toolchain 17, JUnit 5) with no Android dependency
-- [ ] T005 Create `app/build.gradle.kts`: namespace/applicationId `com.diariojaque`, compileSdk 35, minSdk 26, targetSdk 35, Compose (ui/foundation/animation only), KSP + Room schema export to `app/schemas`, `implementation(project(":domain"))`, `lintChecks(project(":lint-rules"))`, `lint { warningsAsErrors = true; abortOnError = true }`, release `isMinifyEnabled = true`, `isShrinkResources = true`, signing from `keystore.properties` failing with a clear message when absent (research.md §R17)
-- [ ] T006 [P] Create `keystore.properties.example` and `app/proguard-rules.pro` keeping `@Serializable` navigation routes and enums persisted by name (research.md §R17)
-- [ ] T007 [P] Create `lint-rules/build.gradle.kts` (Kotlin/JVM, `lint-api`, `lint-checks`, `lint-tests`) and `lint-rules/src/main/kotlin/com/diariojaque/lint/DiarioJaqueIssueRegistry.kt`
-- [ ] T008 Create `app/src/main/AndroidManifest.xml` with `DiarioJaqueApp`, `MainActivity`, permissions `INTERNET`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `allowBackup="true"`, `dataExtractionRules`, `fullBackupContent`, `networkSecurityConfig`, deep link `diariojaque://diary/entry/{id}`
-- [ ] T009 [P] Create `AR/xml/data_extraction_rules.xml` (cloud-backup excludes all; device-transfer includes database, datastore, `files/covers`) and `AR/xml/backup_rules.xml` (`requireFlags="deviceToDeviceTransfer"`) per research.md §R10 (FR-000f)
-- [ ] T010 [P] Create `AR/xml/network_security_config.xml` permitting cleartext for cover images (plan.md Complexity Tracking, FR-035a)
-- [ ] T011 [P] Write ADRs `docs/adr/0001-toolchain.md`, `0002-ui-sem-material.md`, `0003-persistencia.md`, `0004-dominio-puro.md`, `0005-lembretes-alarmmanager.md`, `0006-capas.md`, `0007-backup.md`, `0008-release-r8-assinatura.md` from research.md (Princípio XIII)
+- [X] T001 Create `settings.gradle.kts` including `:app`, `:domain`, `:lint-rules` and generate the Gradle Wrapper (`gradlew`, `gradle/wrapper/gradle-wrapper.properties`) with a fixed stable Gradle version
+- [X] T002 Create `gradle/libs.versions.toml` with fixed stable versions for AGP, Kotlin 2.x, Compose BOM, Navigation Compose, Lifecycle, Room, KSP, DataStore, Coil 3 (`coil-compose`, `coil-network-okhttp`), kotlinx.serialization, Coroutines, JUnit 5, JUnit 4, Robolectric, Roborazzi, AndroidX Test, Lint API (research.md §R1); no `material`/`material3`/`material-icons` entries
+- [X] T003 Create root `build.gradle.kts` declaring plugins with `apply false` and `.gitignore` entries for `build/`, `local.properties`, `keystore.properties`, `*.jks`
+- [X] T004 [P] Create `domain/build.gradle.kts` (Kotlin/JVM, toolchain 17, JUnit 5) with no Android dependency
+- [X] T005 Create `app/build.gradle.kts`: namespace/applicationId `com.diariojaque`, compileSdk 35, minSdk 26, targetSdk 35, Compose (ui/foundation/animation only), KSP + Room schema export to `app/schemas`, `implementation(project(":domain"))`, `lintChecks(project(":lint-rules"))`, `lint { warningsAsErrors = true; abortOnError = true }`, release `isMinifyEnabled = true`, `isShrinkResources = true`, signing from `keystore.properties` failing with a clear message when absent (research.md §R17)
+- [X] T006 [P] Create `keystore.properties.example` and `app/proguard-rules.pro` keeping `@Serializable` navigation routes and enums persisted by name (research.md §R17)
+- [X] T007 [P] Create `lint-rules/build.gradle.kts` (Kotlin/JVM, `lint-api`, `lint-checks`, `lint-tests`) and `lint-rules/src/main/kotlin/com/diariojaque/lint/DiarioJaqueIssueRegistry.kt`
+- [X] T008 Create `app/src/main/AndroidManifest.xml` with `DiarioJaqueApp`, `MainActivity`, permissions `INTERNET`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `allowBackup="true"`, `dataExtractionRules`, `fullBackupContent`, `networkSecurityConfig`, deep link `diariojaque://diary/entry/{id}`
+- [X] T009 [P] Create `AR/xml/data_extraction_rules.xml` (cloud-backup excludes all; device-transfer includes database, datastore, `files/covers`) and `AR/xml/backup_rules.xml` (`requireFlags="deviceToDeviceTransfer"`) per research.md §R10 (FR-000f)
+- [X] T010 [P] Create `AR/xml/network_security_config.xml` permitting cleartext for cover images (plan.md Complexity Tracking, FR-035a)
+- [X] T011 [P] Write ADRs `docs/adr/0001-toolchain.md`, `0002-ui-sem-material.md`, `0003-persistencia.md`, `0004-dominio-puro.md`, `0005-lembretes-alarmmanager.md`, `0006-capas.md`, `0007-backup.md`, `0008-release-r8-assinatura.md` from research.md (Princípio XIII)
 
 ### Fontes e tokens
 
-- [ ] T012 [P] Create `tools/fonts/make_static_fonts.sh` (fonttools `varLib.instancer`) and generate `AR/font/cormorant_garamond_medium.ttf`, `cormorant_garamond_medium_italic.ttf`, `nunito_sans_regular.ttf`, `nunito_sans_semibold.ttf`, `caveat_regular.ttf` plus `app/src/main/assets/licenses/OFL.txt` (research.md §R3)
-- [ ] T013 [P] Create `A/core/theme/ColorTokens.kt` with the 15 exact hex tokens of the constitution's Sistema de Design (no `#000000`/`#FFFFFF`)
-- [ ] T014 Create `A/core/theme/PaperPalette.kt` with `LightPaperPalette` and `DarkPaperPalette` (fundo charcoal, superfícies moss, texto moonlight; sem coral como texto no escuro) per contracts/design-system.md (FR-009a)
-- [ ] T015 [P] Create `A/core/theme/SketchFonts.kt` and `A/core/theme/SketchTypography.kt` with the 13/16/20/25/31/39 sp scale, weights and line heights of the constitution
-- [ ] T016 [P] Create `A/core/theme/SketchShapes.kt` (card 16 dp, field 12 dp, irregular button 10 dp) and `A/core/theme/SketchSpacing.kt` (grade 8 dp, margens 24 dp, seções 32–48 dp)
-- [ ] T017 [P] Create `A/core/theme/PencilPath.kt` generating deterministic jittered outlines from a stable seed, amplitude 0,6–1,0 dp (research.md §R12)
-- [ ] T018 [P] Create `A/core/theme/ReducedMotion.kt` exposing `LocalReducedMotion` from `Settings.Global.ANIMATOR_DURATION_SCALE` with a content observer (research.md §R11)
-- [ ] T019 Create `A/core/theme/SketchMotion.kt` (screenEnter 450 ms ease-out with fade + 8 dp + blur on API 31+, press 250 ms, reveal 600 ms, loadingCycle 1600 ms, tabCrossfade 300 ms; `snap()` when reduced motion) depending on T018
-- [ ] T020 [P] Add `AR/drawable-nodpi/paper_grain.webp` (256×256 grayscale noise) and `A/core/theme/PaperGrain.kt` with `Modifier.paperGrainTexture(alpha = 0.04f)` enforcing 0.03–0.05 (research.md §R13)
-- [ ] T021 Create `A/core/theme/SketchbookTheme.kt` providing palette, typography, shapes, spacing, motion and reduced-motion `CompositionLocal`s for `ThemeMode` LIGHT/DARK/SYSTEM
-- [ ] T022 Create `A/core/theme/MoonlightHaloIndication.kt` (`IndicationNodeFactory`, halo moonlight 250 ms ease-in-out) replacing ripple
+- [X] T012 [P] Create `tools/fonts/make_static_fonts.sh` (fonttools `varLib.instancer`) and generate `AR/font/cormorant_garamond_medium.ttf`, `cormorant_garamond_medium_italic.ttf`, `nunito_sans_regular.ttf`, `nunito_sans_semibold.ttf`, `caveat_regular.ttf` plus `app/src/main/assets/licenses/OFL.txt` (research.md §R3)
+- [X] T013 [P] Create `A/core/theme/ColorTokens.kt` with the 15 exact hex tokens of the constitution's Sistema de Design (no `#000000`/`#FFFFFF`)
+- [X] T014 Create `A/core/theme/PaperPalette.kt` with `LightPaperPalette` and `DarkPaperPalette` (fundo charcoal, superfícies moss, texto moonlight; sem coral como texto no escuro) per contracts/design-system.md (FR-009a)
+- [X] T015 [P] Create `A/core/theme/SketchFonts.kt` and `A/core/theme/SketchTypography.kt` with the 13/16/20/25/31/39 sp scale, weights and line heights of the constitution
+- [X] T016 [P] Create `A/core/theme/SketchShapes.kt` (card 16 dp, field 12 dp, irregular button 10 dp) and `A/core/theme/SketchSpacing.kt` (grade 8 dp, margens 24 dp, seções 32–48 dp)
+- [X] T017 [P] Create `A/core/theme/PencilPath.kt` generating deterministic jittered outlines from a stable seed, amplitude 0,6–1,0 dp (research.md §R12)
+- [X] T018 [P] Create `A/core/theme/ReducedMotion.kt` exposing `LocalReducedMotion` from `Settings.Global.ANIMATOR_DURATION_SCALE` with a content observer (research.md §R11)
+- [X] T019 Create `A/core/theme/SketchMotion.kt` (screenEnter 450 ms ease-out with fade + 8 dp + blur on API 31+, press 250 ms, reveal 600 ms, loadingCycle 1600 ms, tabCrossfade 300 ms; `snap()` when reduced motion) depending on T018
+- [X] T020 [P] Add `AR/drawable-nodpi/paper_grain.webp` (256×256 grayscale noise) and `A/core/theme/PaperGrain.kt` with `Modifier.paperGrainTexture(alpha = 0.04f)` enforcing 0.03–0.05 (research.md §R13)
+- [X] T021 Create `A/core/theme/SketchbookTheme.kt` providing palette, typography, shapes, spacing, motion and reduced-motion `CompositionLocal`s for `ThemeMode` LIGHT/DARK/SYSTEM
+- [X] T022 Create `A/core/theme/MoonlightHaloIndication.kt` (`IndicationNodeFactory`, halo moonlight 250 ms ease-in-out) replacing ripple
 
 ### Componentes
 
-- [ ] T023 [P] Create `A/core/theme/components/PaperSurface.kt` and `A/core/theme/components/PencilStrokeCard.kt` (raio 16 dp, sombra 0/8/24 dp charcoal 10%, borda 1 dp, traço de lápis no destaque)
-- [ ] T024 [P] Create `A/core/theme/components/IrregularMossButton.kt` and `A/core/theme/components/QuietTextButton.kt` (alvo ≥ 48 dp, halo moonlight)
-- [ ] T025 [P] Create `A/core/theme/components/SketchTextField.kt`, `SketchTimeField.kt`, `SketchDateField.kt` (sem Material; limite moss-2 ≥ 3:1; erro com texto + ícone; valor anunciado ao TalkBack)
-- [ ] T026 [P] Create `A/core/theme/components/SketchCheckbox.kt` and `A/core/theme/components/FilterTag.kt` (estado por forma + texto, nunca pílula)
-- [ ] T027 [P] Create `A/core/theme/components/SketchBottomBar.kt` (4 destinos com ícone + rótulo, seleção por traço e peso)
-- [ ] T028 [P] Create `A/core/theme/components/SketchSheet.kt` (folha modal sobre `Dialog` + `AnchoredDraggable`), `A/core/theme/components/SketchCalendarSheet.kt` (grade mensal, navegação de mês, ponto blush + descrição acessível nos dias marcados, callback de toque no dia; recebe `markedDays` e não acessa dados) and `A/core/theme/components/UndoBar.kt` (desfazer ≥ 5 s) per contracts/design-system.md
-- [ ] T029 [P] Create `A/core/theme/components/SoftMeter.kt` (0–100 com número em texto) and `A/core/theme/components/WatercolorFill.kt` (preenchimento em aquarela suave, cheio acima de 100%)
-- [ ] T030 [P] Create `A/core/theme/components/VignetteImage.kt` (máscara radial `BlendMode.DstIn` em camada offscreen aplicada também ao fallback)
-- [ ] T031 [P] Create `A/core/theme/components/PencilCircleReveal.kt` (600 ms uma vez, traço circular e preenchimento coral com contorno coral-deep; sem animação com redução de movimento)
-- [ ] T032 [P] Create `A/core/theme/components/MoonRating.kt` (5 luas vazadas/preenchidas, tocar no valor atual limpa, semântica "avaliação N de 5") (FR-037)
-- [ ] T033 [P] Create `A/core/theme/components/NightEmptyState.kt` (fundo charcoal, ilustração moonlight, frase Caveat 20 sp)
-- [ ] T034 [P] Create stroke icons `AR/drawable/ic_home.xml`, `ic_series.xml`, `ic_diary.xml`, `ic_house.xml`, `ic_settings.xml`, `ic_calendar.xml`, `ic_plus.xml`, `ic_minus.xml`, `ic_water.xml`, `ic_pill.xml`, `ic_meal.xml`, `ic_moon.xml`, `ic_moon_filled.xml`, `ic_heart.xml`, `ic_heart_filled.xml`, `ic_edit.xml`, `ic_delete.xml`, `ic_back.xml`, `ic_check.xml` (traço 1,5 dp, terminais redondos, sem preenchimento exceto ativo) and `A/core/theme/components/SketchIcon.kt`
+- [X] T023 [P] Create `A/core/theme/components/PaperSurface.kt` and `A/core/theme/components/PencilStrokeCard.kt` (raio 16 dp, sombra 0/8/24 dp charcoal 10%, borda 1 dp, traço de lápis no destaque)
+- [X] T024 [P] Create `A/core/theme/components/IrregularMossButton.kt` and `A/core/theme/components/QuietTextButton.kt` (alvo ≥ 48 dp, halo moonlight)
+- [X] T025 [P] Create `A/core/theme/components/SketchTextField.kt`, `SketchTimeField.kt`, `SketchDateField.kt` (sem Material; limite moss-2 ≥ 3:1; erro com texto + ícone; valor anunciado ao TalkBack)
+- [X] T026 [P] Create `A/core/theme/components/SketchCheckbox.kt` and `A/core/theme/components/FilterTag.kt` (estado por forma + texto, nunca pílula)
+- [X] T027 [P] Create `A/core/theme/components/SketchBottomBar.kt` (4 destinos com ícone + rótulo, seleção por traço e peso)
+- [X] T028 [P] Create `A/core/theme/components/SketchSheet.kt` (folha modal sobre `Dialog` + `AnchoredDraggable`), `A/core/theme/components/SketchCalendarSheet.kt` (grade mensal, navegação de mês, ponto blush + descrição acessível nos dias marcados, callback de toque no dia; recebe `markedDays` e não acessa dados) and `A/core/theme/components/UndoBar.kt` (desfazer ≥ 5 s) per contracts/design-system.md
+- [X] T029 [P] Create `A/core/theme/components/SoftMeter.kt` (0–100 com número em texto) and `A/core/theme/components/WatercolorFill.kt` (preenchimento em aquarela suave, cheio acima de 100%)
+- [X] T030 [P] Create `A/core/theme/components/VignetteImage.kt` (máscara radial `BlendMode.DstIn` em camada offscreen aplicada também ao fallback)
+- [X] T031 [P] Create `A/core/theme/components/PencilCircleReveal.kt` (600 ms uma vez, traço circular e preenchimento coral com contorno coral-deep; sem animação com redução de movimento)
+- [X] T032 [P] Create `A/core/theme/components/MoonRating.kt` (5 luas vazadas/preenchidas, tocar no valor atual limpa, semântica "avaliação N de 5") (FR-037)
+- [X] T033 [P] Create `A/core/theme/components/NightEmptyState.kt` (fundo charcoal, ilustração moonlight, frase Caveat 20 sp)
+- [X] T034 [P] Create stroke icons `AR/drawable/ic_home.xml`, `ic_series.xml`, `ic_diary.xml`, `ic_house.xml`, `ic_settings.xml`, `ic_calendar.xml`, `ic_plus.xml`, `ic_minus.xml`, `ic_water.xml`, `ic_pill.xml`, `ic_meal.xml`, `ic_moon.xml`, `ic_moon_filled.xml`, `ic_heart.xml`, `ic_heart_filled.xml`, `ic_edit.xml`, `ic_delete.xml`, `ic_back.xml`, `ic_check.xml` (traço 1,5 dp, terminais redondos, sem preenchimento exceto ativo) and `A/core/theme/components/SketchIcon.kt`
 
 ### Ilustrações-base em grafite
 
-- [ ] T035 [P] Create `art/README.md` (pipeline SVG → VectorDrawable, checklist de revisão contra o Sistema de Design, âncoras `head`/`neck`/`body`) per research.md §R14
-- [ ] T036 [P] Draw `art/pets/pet_1_musgo.svg` and convert to `AR/drawable/pet_1_musgo.xml` (grafite + no máximo uma mancha de cor) with anchors in `A/core/theme/illustration/PetAnchors.kt`
-- [ ] T037 [P] Draw empty-state night scenes `art/empty/*.svg` → `AR/drawable/empty_diary.xml`, `empty_media.xml`, `empty_meals.xml`, `empty_medications.xml`, `empty_water_history.xml`
-- [ ] T038 [P] Draw `art/covers/cover_fallback.svg` → `AR/drawable/cover_fallback.xml` (substituta em grafite, FR-035a)
+- [X] T035 [P] Create `art/README.md` (pipeline SVG → VectorDrawable, checklist de revisão contra o Sistema de Design, âncoras `head`/`neck`/`body`) per research.md §R14
+- [X] T036 [P] Draw `art/pets/pet_1_musgo.svg` and convert to `AR/drawable/pet_1_musgo.xml` (grafite + no máximo uma mancha de cor) with anchors in `A/core/theme/illustration/PetAnchors.kt`
+- [X] T037 [P] Draw empty-state night scenes `art/empty/*.svg` → `AR/drawable/empty_diary.xml`, `empty_media.xml`, `empty_meals.xml`, `empty_medications.xml`, `empty_water_history.xml`
+- [X] T038 [P] Draw `art/covers/cover_fallback.svg` → `AR/drawable/cover_fallback.xml` (substituta em grafite, FR-035a)
 
 ### Verificação estática e testes do design system
 
-- [ ] T039 Implement `lint-rules/src/main/kotlin/com/diariojaque/lint/DesignTokenLiteralDetector.kt` (`Color(0x…)`, `Color.White/Black`, `FontFamily.Default`, literais `.dp`/`.sp` fora de `com.diariojaque.core.theme`)
-- [ ] T040 [P] Implement `lint-rules/src/main/kotlin/com/diariojaque/lint/MaterialImportDetector.kt` and `ForbiddenFontDetector.kt` (Roboto/Inter/Montserrat)
-- [ ] T041 Write `lint-rules/src/test/kotlin/com/diariojaque/lint/DetectorsTest.kt` covering allowed and forbidden cases of T039–T040
-- [ ] T042 [P] Write `AT/core/theme/ColorTokensTest.kt` (hex exatos; nenhum `#000000`/`#FFFFFF`) and `AT/core/theme/ContrastTest.kt` (todos os pares texto/fundo dos dois temas ≥ 4,5:1; ícones ≥ 3:1)
-- [ ] T043 [P] Write `AT/core/theme/PencilPathTest.kt` (mesmo seed → mesmo `Path`) and `AT/core/theme/ReducedMotionTest.kt` (specs viram `snap()`)
-- [ ] T044 Write `AT/core/theme/ComponentScreenshotTest.kt` (Roborazzi de cada componente em claro, escuro e fonte 2,0×) and `AT/core/theme/TouchTargetTest.kt` (componentes interativos ≥ 48 × 48 dp)
+- [X] T039 Implement `lint-rules/src/main/kotlin/com/diariojaque/lint/DesignTokenLiteralDetector.kt` (`Color(0x…)`, `Color.White/Black`, `FontFamily.Default`, literais `.dp`/`.sp` fora de `com.diariojaque.core.theme`)
+- [X] T040 [P] Implement `lint-rules/src/main/kotlin/com/diariojaque/lint/MaterialImportDetector.kt` and `ForbiddenFontDetector.kt` (Roboto/Inter/Montserrat)
+- [X] T041 Write `lint-rules/src/test/kotlin/com/diariojaque/lint/DetectorsTest.kt` covering allowed and forbidden cases of T039–T040
+- [X] T042 [P] Write `AT/core/theme/ColorTokensTest.kt` (hex exatos; nenhum `#000000`/`#FFFFFF`) and `AT/core/theme/ContrastTest.kt` (todos os pares texto/fundo dos dois temas ≥ 4,5:1; ícones ≥ 3:1)
+- [X] T043 [P] Write `AT/core/theme/PencilPathTest.kt` (mesmo seed → mesmo `Path`) and `AT/core/theme/ReducedMotionTest.kt` (specs viram `snap()`)
+- [X] T044 Write `AT/core/theme/ComponentScreenshotTest.kt` (Roborazzi de cada componente em claro, escuro e fonte 2,0×) and `AT/core/theme/TouchTargetTest.kt` (componentes interativos ≥ 48 × 48 dp)
 
 ### Esqueleto do app
 
-- [ ] T045 Create `A/DiarioJaqueApp.kt` and `A/di/AppContainer.kt` (DI manual, research.md §R15)
-- [ ] T046 Create `A/MainActivity.kt` with `enableEdgeToEdge()`, `SketchbookTheme` and an empty `PaperSurface`; verify `./gradlew assembleDebug check` passes
+- [X] T045 Create `A/DiarioJaqueApp.kt` and `A/di/AppContainer.kt` (DI manual, research.md §R15)
+- [X] T046 Create `A/MainActivity.kt` with `enableEdgeToEdge()`, `SketchbookTheme` and an empty `PaperSurface`; verify `./gradlew assembleDebug check` passes
 
 **Checkpoint**: APK de debug abre offline com o tema; lint e testes do design system verdes.
 

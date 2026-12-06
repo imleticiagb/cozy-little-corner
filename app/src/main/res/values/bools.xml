@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 26–27 não separam nuvem de transferência direta: sem backup (spec, edge case Android 8.0/8.1). -->
+    <bool name="allow_backup">false</bool>
+</resources>

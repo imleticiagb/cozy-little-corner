@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capa substituta em grafite (FR-035a). Fonte: art/. Gerado por tools/art/build_art.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="140dp"
+    android:viewportWidth="140"
+    android:viewportHeight="140">
+    <path
+        android:fillColor="#E9E4D8"
+        android:pathData="M0,0h100v140h-100z" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10,104L34,70L50,88L66,62L90,104Z" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M70,26C64,28 61,34 63,40C65,46 71,48 77,46C74,50 68,51 64,49C57,46 55,38 58,32C61,27 66,25 70,26Z" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M16,118C36,114 64,114 84,118" />
+</vector>

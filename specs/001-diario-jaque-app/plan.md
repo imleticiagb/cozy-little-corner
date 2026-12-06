@@ -36,8 +36,10 @@ Preferences (`settings`); arquivos privados em `filesDir/covers/`; cache de disc
 (capturas de tela) em testes locais de `:app`; AndroidX Test/Room `MigrationTestHelper` em
 testes instrumentados; `lint-tests` para as regras de lint próprias
 
-**Target Platform**: Android 8.0+ — `minSdk 26`, `compileSdk 35`, `targetSdk 35`; smartphones em
-retrato (SDK local já tem `platforms/android-35` e build-tools 35.0.0)
+**Target Platform**: Android 8.0+ — `minSdk 26`, `compileSdk 37.2`, `targetSdk 35`; smartphones
+em retrato. O `compileSdk` subiu de 35 para 37.2 porque as versões estáveis atuais de Core,
+Activity, Lifecycle e Compose exigem; o comportamento continua definido pelo `targetSdk 35`
+(ADR 0001)
 
 **Project Type**: mobile-app (Android nativo, multi-módulo Gradle: `:app`, `:domain`,
 `:lint-rules`)

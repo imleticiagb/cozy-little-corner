@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 28–30: inclui só em transferência direta. API 26–27 ignoram requireFlags e
+     incluem tudo, por isso @bool/allow_backup é false nessas versões (research.md §R10). -->
+<full-backup-content>
+    <include domain="database" path="." requireFlags="deviceToDeviceTransfer" />
+    <include domain="file" path="datastore/" requireFlags="deviceToDeviceTransfer" />
+    <include domain="file" path="covers/" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone de traço 1,5 dp, terminais arredondados (Sistema de Design). Tingido em código. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#003E463F"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.6,6.2h14.8v13.4h-14.8z" />
+    <path
+        android:fillColor="#003E463F"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.7,10h14.6" />
+    <path
+        android:fillColor="#003E463F"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8.4,4v3.6" />
+    <path
+        android:fillColor="#003E463F"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15.6,4v3.6" />
+</vector>

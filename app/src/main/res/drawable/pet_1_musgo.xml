@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Musgo: raposinha de orelhas pontudas, olhos fechados; uma mancha de cor (coral). Fonte: art/. Gerado por tools/art/build_art.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M50,172C80,175 130,170 172,173" />
+    <path
+        android:fillColor="#F1EDDD"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M138,160C168,158 182,132 170,110C164,124 154,136 140,140" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M168,118C166,128 160,134 152,138" />
+    <path
+        android:fillColor="#F1EDDD"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M70,170C62,140 70,111 95,101C120,93 141,110 142,140C144,158 138,170 130,172Z" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M88,122L92,131M98,124L100,135M108,122L106,131" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M84,171C84,164 92,162 94,171M104,171C104,164 112,162 114,171" />
+    <path
+        android:fillColor="#F1EDDD"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M66,72L58,30L86,56" />
+    <path
+        android:fillColor="#F1EDDD"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M130,72L140,30L112,56" />
+    <path
+        android:fillColor="#F1EDDD"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M60,90C58,68 74,52 98,52C122,52 138,68 136,90C134,108 118,118 98,118C78,118 62,108 60,90Z" />
+    <path
+        android:strokeColor="#938E86"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M66,62L62,41L77,55M130,62L135,41L120,55" />
+    <path
+        android:fillColor="#66EE8788"
+        android:pathData="M76,96a5,4 0 1,0 10,0a5,4 0 1,0 -10,0" />
+    <path
+        android:fillColor="#66EE8788"
+        android:pathData="M110,96a5,4 0 1,0 10,0a5,4 0 1,0 -10,0" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M78,86Q84,91 90,86M106,86Q112,91 118,86" />
+    <path
+        android:fillColor="#3E463F"
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M95,99Q98,102 101,99Q98,97 95,99Z" />
+    <path
+        android:strokeColor="#3E463F"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M98,101Q96,106 92,106M98,101Q100,106 104,106" />
+</vector>
