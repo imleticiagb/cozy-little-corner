@@ -1,8 +1,9 @@
 # Diário Jaque Constitution
 
 Diário Jaque é um aplicativo Android de organização pessoal, autocuidado, diário e gamificação
-com bichinhos virtuais. Esta constituição define as regras não negociáveis que guiam todas as
-etapas de especificação, planejamento, implementação e entrega.
+com bichinhos virtuais, entregue como APK offline-first em Kotlin e Jetpack Compose. Esta
+constituição define as regras não negociáveis que guiam todas as etapas de especificação,
+planejamento, implementação e entrega.
 
 ## Core Principles
 
@@ -41,10 +42,13 @@ novos módulos (diário, água, refeições, medicamentos, filmes, séries, bich
   cortes, sobreposições ou rolagem horizontal indevida.
 - Todas as funcionalidades principais MUST funcionar sem conexão com a internet, usando
   persistência local.
+- Fontes, texturas, ilustrações e ícones MUST ser empacotados no APK; fontes baixáveis
+  (Downloadable Fonts) ou recursos visuais carregados da rede MUST NOT ser usados.
 - Qualquer recurso que dependa de rede MUST ser opcional e degradar de forma explícita e
   amigável quando offline, sem bloquear as funcionalidades principais.
 
-**Justificativa**: o app é uma ferramenta pessoal de uso diário e precisa estar sempre disponível.
+**Justificativa**: o app é uma ferramenta pessoal de uso diário e precisa estar sempre disponível,
+com a mesma aparência na primeira abertura, com ou sem internet.
 
 ### IV. Persistência e Integridade dos Dados
 
@@ -76,42 +80,57 @@ perdidos por erro de software.
 
 ### VI. Acessibilidade
 
-- Combinações de texto e fundo MUST atender ao contraste WCAG 2.x nível AA (4,5:1 para texto
-  normal; 3:1 para texto grande e componentes gráficos essenciais).
-- Áreas de toque MUST ter no mínimo 44 × 44 dp (recomendado 48 × 48 dp, padrão Android).
-- Textos MUST ser legíveis e respeitar a escala de fonte do sistema sem quebrar o layout.
+- Texto MUST ter contraste mínimo de 4,5:1 com o fundo (WCAG 2.x AA), inclusive texto grande.
+- Ícones, limites de componentes essenciais (campos, seleções, botões sem fundo) e indicadores
+  de estado MUST ter contraste mínimo de 3:1 com o entorno.
+- Áreas de toque MUST ter no mínimo 48 × 48 dp, mesmo quando o elemento visível é menor.
+- Nenhuma informação MUST ser transmitida apenas por cor: estados como favorito, concluído,
+  selecionado e erro MUST combinar cor com forma, ícone, preenchimento ou texto.
+- Textos MUST respeitar a escala de fonte do sistema sem cortes nem sobreposições.
 - Telas MUST apresentar hierarquia visual clara (títulos, seções, ações primárias distinguíveis).
-- Elementos interativos e imagens informativas MUST ter descrições para leitores de tela
-  (TalkBack).
-- Animações MUST ser reduzidas ou desativadas quando a configuração de redução de movimento /
-  remoção de animações do sistema estiver ativa.
-- Em caso de conflito com a identidade visual (Princípio VII), a acessibilidade MUST prevalecer.
+- Elementos interativos e imagens informativas MUST ter `contentDescription` ou semântica
+  equivalente para TalkBack; ilustrações decorativas MUST ser ignoradas pelo leitor de tela.
+- Quando o sistema indicar redução de movimento (escala de animação do Android = 0 ou
+  configuração de remoção de animações), animações MUST ser substituídas por troca instantânea
+  ou crossfade curto, sem desfoque, deslocamento ou loops.
+- Em caso de conflito com a identidade visual (Princípios VII, VIII e XV), a acessibilidade MUST
+  prevalecer. As restrições de uso de tokens derivadas disso estão na seção "Sistema de Design".
 
 **Justificativa**: o autocuidado precisa ser acessível a todas as pessoas.
 
 ### VII. Identidade Visual "Caderno de Esboços"
 
-- A interface MUST seguir rigorosamente o documento de requisitos estéticos do Diário Jaque
-  (TODO(AESTHETIC_DOC): adicionar o documento ao repositório e referenciar o caminho aqui).
-- A identidade MUST evocar um caderno de esboços em grafite e aquarela, com atmosfera onírica,
-  delicada, artesanal e introspectiva.
-- Estilos que contradigam essa identidade (ex.: visual corporativo, flat genérico, neon) MUST NOT
-  ser introduzidos sem emenda ao documento estético.
-- Desvios do documento estético MUST ser justificados no plano da funcionalidade; o único motivo
-  aceito sem emenda é o cumprimento do Princípio VI.
+- A interface MUST evocar um caderno de esboços em grafite e aquarela: onírico, delicado,
+  melancólico-doce, artesanal e quieto.
+- Toda tela MUST obedecer aos cinco princípios de direção de arte:
+  1. **Papel e névoa**: superfícies sempre em tons de papel ou névoa; #FFFFFF é proibido.
+  2. **Grafite e carvão**: texto e ícones em cinza-carvão; #000000 é proibido.
+  3. **Uma cor de emoção**: no máximo um elemento de acento coral por tela, reservado ao que
+     mais importa naquele momento.
+  4. **Bordas que se dissolvem**: cantos suaves, sombras difusas e imagens com vinheta radial.
+  5. **Introspecção**: ritmo lento, de 30% a 50% de área vazia e brilho suave em vez de
+     contraste duro.
+- As especificações exatas de cor, tipografia, forma, iconografia, ilustração, layout e
+  movimento estão na seção "Sistema de Design (Normativo)" e MUST ser seguidas sem desvios,
+  exceto os exigidos pelo Princípio VI.
 
 **Justificativa**: a estética é parte central da proposta do produto, não um acabamento opcional.
 
 ### VIII. Consistência Visual por Tokens
 
-- Cores, tipografia, espaçamentos, raios, elevações/sombras e durações de animação MUST ser
-  definidos como tokens centralizados no design system do app.
-- Telas MUST usar componentes reutilizáveis do design system; valores visuais codificados
-  diretamente nas telas (hardcoded) MUST NOT ser usados.
-- Todas as telas e módulos MUST compartilhar a mesma identidade visual; novos componentes MUST
-  ser adicionados ao design system antes de serem usados em telas.
+- Cores, tipografia, espaçamentos, raios, sombras, bordas e durações/curvas de animação MUST ser
+  definidos como tokens Kotlin centralizados em um único módulo de design system, com os valores
+  exatos da seção "Sistema de Design".
+- Telas MUST usar apenas componentes e tokens do design system; valores visuais literais nas
+  telas (ex.: `Color(0xFF...)`, `Color.White`, `Color.Black`, `16.dp` solto, `FontFamily.Default`)
+  MUST NOT ser usados fora do módulo de design system.
+- O tema Material 3, se usado, MUST ter todas as cores, formas e estilos de texto sobrescritos
+  pelos tokens, para que nenhum valor padrão do Material (cores, Roboto, formato pílula) apareça.
+- Novos componentes MUST ser adicionados ao design system antes de serem usados em telas.
+- Todas as telas e módulos MUST compartilhar a mesma identidade visual.
 
-**Justificativa**: tokens e componentes únicos garantem coesão visual e facilitam ajustes globais.
+**Justificativa**: tokens e componentes únicos garantem coesão visual e permitem verificação
+automática.
 
 ### IX. Testes como Critério de Conclusão
 
@@ -121,6 +140,10 @@ perdidos por erro de software.
   sobrevivência a reabertura do app, incluindo migrações de esquema.
 - Filtros, buscas e ordenações MUST ter testes de resultado esperado.
 - Fluxos de navegação principais MUST ter testes de UI ou instrumentados.
+- O design system MUST ter testes automatizados que verifiquem: os valores exatos dos tokens;
+  o contraste de cada par texto/fundo permitido (≥ 4,5:1); e a ausência de #000000 e #FFFFFF.
+- O build MUST incluir uma verificação estática (regra de lint/detekt ou equivalente) que falhe
+  ao encontrar cores, fontes ou dimensões literais fora do módulo de design system.
 - Uma funcionalidade MUST NOT ser considerada concluída apenas porque sua interface foi
   implementada: ela só está concluída quando seus critérios de aceitação passam em testes e a
   suíte completa está verde.
@@ -149,9 +172,12 @@ perdidos por erro de software.
 - Bichinhos MUST NOT morrer, adoecer, fugir ou ficar permanentemente tristes por inatividade.
 - Mensagens e notificações MUST NOT usar linguagem de culpa, pressão ou urgência artificial;
   sequências (streaks), se existirem, MUST NOT gerar penalidade ao serem interrompidas.
+- Celebrações MUST seguir o movimento definido no Sistema de Design (traço de lápis de 600 ms,
+  uma única vez); confete, bounce e explosões de cor MUST NOT ser usados.
 - Progresso conquistado MUST ser permanente.
 
-**Justificativa**: o objetivo do app é bem-estar; mecânicas punitivas contradizem esse propósito.
+**Justificativa**: o objetivo do app é bem-estar; mecânicas punitivas ou eufóricas contradizem
+esse propósito e a atmosfera quieta do app.
 
 ### XII. Entregas Incrementais com Dados Reais
 
@@ -159,7 +185,7 @@ perdidos por erro de software.
   uma funcional de ponta a ponta (UI, domínio, persistência e testes).
 - Funcionalidades existentes MUST NOT ser substituídas por telas demonstrativas, mocks ou dados
   fictícios.
-- Dados fictícios MUST ser restritos a testes automatizados e previews de desenvolvimento e
+- Dados fictícios MUST ser restritos a testes automatizados e `@Preview` de desenvolvimento e
   MUST NOT aparecer em builds de produção.
 - Cada entrega MUST preservar o funcionamento e os dados dos módulos já entregues.
 
@@ -167,7 +193,7 @@ perdidos por erro de software.
 
 ### XIII. Documentação Viva
 
-- Decisões arquiteturais relevantes (escolha de stack, banco, estrutura de módulos, estratégia de
+- Decisões arquiteturais relevantes (versões de SDK, banco, estrutura de módulos, estratégia de
   migração, bibliotecas significativas) MUST ser registradas como ADRs em `docs/adr/`.
 - Os artefatos do Spec Kit (spec, plan, tasks e esta constituição) MUST ser atualizados quando a
   implementação divergir do que estava documentado.
@@ -178,33 +204,160 @@ perdidos por erro de software.
 ### XIV. Entrega via APK Instalável
 
 - O resultado de cada entrega MUST ser um aplicativo Android funcional, compilável a partir do
-  repositório com um comando documentado, e instalável por meio de APK.
+  repositório com um comando Gradle documentado, e instalável por meio de APK.
 - O build MUST ser reproduzível sem etapas manuais não documentadas.
 - Uma entrega MUST NOT ser considerada válida se o APK não compilar, não instalar ou falhar ao
   abrir em um dispositivo ou emulador Android suportado.
 
 **Justificativa**: o produto final é um app utilizável, não apenas código-fonte.
 
+### XV. Bloqueio de Estética Genérica
+
+- O app MUST NOT usar as fontes Inter, Roboto ou Montserrat, inclusive como fallback visível de
+  componentes do Material.
+- O app MUST NOT usar gradientes roxo/índigo, ícones de brilho (sparkles) ou varinha mágica,
+  selos ou badges de "IA", emojis coloridos em listas, nem pílulas/chips multicoloridos.
+- Fundos MUST NOT ser creme liso sem a textura de grão de papel.
+- O coral MUST permanecer #EE8788 (ou coral-deep #B4484D para texto); tons puxados para
+  terracota ou laranja MUST NOT ser usados.
+- Estrelas rabiscadas à mão em grafite MUST aparecer somente dentro de ilustrações, nunca como
+  ícone, avaliação ou decoração de interface.
+
+**Justificativa**: a identidade artesanal do Diário Jaque precisa ser inconfundível e não pode
+regredir para padrões visuais genéricos de apps e de produtos de IA.
+
+## Sistema de Design (Normativo)
+
+Esta seção é a fonte única dos valores visuais. Os tokens Kotlin MUST reproduzir estes valores
+exatamente.
+
+### Cores
+
+| Token | Hex | Uso |
+|---|---|---|
+| paper | #F8F3E3 | Fundo principal (claro) |
+| paper-2 | #F1EDDD | Cartões elevados |
+| paper-3 | #E9E4D8 | Divisores e fundo de campos |
+| mist | #E3E9EE | Fundo alternativo e telas de descanso |
+| mist-2 | #D4D9DD | Bordas decorativas e estados desativados |
+| graphite | #938E86 | Linhas, traços e ilustração (não é cor de texto) |
+| stone | #A6AAAE | Ícones e traços no escuro (não é cor de texto) |
+| charcoal | #3E463F | Texto principal no claro; fundo no escuro |
+| moss | #3C4A38 | Botões primários; superfícies no escuro |
+| moss-2 | #616A58 | Hover/pressionado, texto secundário e terciário no claro |
+| coral | #EE8788 | Acento único: favorito, destaque, notificação |
+| coral-deep | #B4484D | Texto e contorno de ícone em coral |
+| blush | #D1B1B0 | Fundos selecionados e tags |
+| bruise-blue | #9DB0C8 | Segundo acento frio: informação, links visitados |
+| moonlight | #F4F4F0 | Brilho, realces; texto principal e de apoio no escuro |
+
+Regras cromáticas:
+
+- #000000 e #FFFFFF MUST NOT aparecer em nenhum lugar da interface.
+- Coral MUST NOT ocupar blocos grandes (fundos de tela, cartões inteiros, barras) e MUST NOT
+  aparecer lado a lado com bruise-blue na mesma área.
+- Gradientes MUST ocorrer apenas entre tons vizinhos: paper ↔ mist e charcoal ↔ moss.
+
+Pares de texto permitidos (contraste WCAG calculado):
+
+| Texto | Fundo | Contraste |
+|---|---|---|
+| charcoal | paper / paper-2 / paper-3 / mist / blush | 8,79 / 8,31 / 7,69 / 7,97 / 4,94 |
+| moss-2 | paper / paper-2 | 5,10 / 4,82 |
+| coral-deep | paper / paper-2 | 4,76 / 4,50 |
+| moonlight | charcoal / moss | 8,85 / 8,55 |
+| paper | moss | 8,49 |
+
+Restrições derivadas do Princípio VI:
+
+- graphite (2,93:1 sobre paper), stone (4,17:1 sobre charcoal), coral (2,24:1 sobre paper) e
+  bruise-blue MUST NOT ser usados como cor de texto.
+- coral-deep MUST NOT ser usado sobre blush (2,67:1); texto MUST NOT ser colocado sobre
+  bruise-blue (charcoal sobre bruise-blue = 4,40:1).
+- Ícones em estado ativo preenchidos com coral MUST ter contorno coral-deep, e o estado MUST
+  também ser indicado pela forma (preenchido × vazado).
+- Bordas paper-3 e mist-2 são decorativas; campos e controles MUST ter um indicador de limite ou
+  foco com contraste ≥ 3:1 (ex.: linha inferior em moss-2).
+- Qualquer novo par texto/fundo MUST ser adicionado a esta tabela com contraste ≥ 4,5:1 antes do
+  uso.
+
+### Tipografia
+
+- Escala modular de razão 1,25: **13 / 16 / 20 / 25 / 31 / 39 sp**. Todo tamanho de texto MUST
+  ser um desses degraus.
+- **Títulos**: Cormorant Garamond, peso 500, 31 ou 39 sp (25 sp para subtítulos), entrelinha
+  1,15; itálico permitido para títulos poéticos. Peso 700 ou maior MUST NOT ser usado em títulos.
+- **Corpo**: Nunito Sans, peso 400, 16 sp, entrelinha 1,6. Texto corrido MUST NOT ficar abaixo
+  de 16 sp.
+- **Rótulos e botões**: Nunito Sans, peso 600, 13 sp, tracking +0,02em. Caixa alta apenas em
+  rótulos curtos (até 3 palavras), nunca em títulos.
+- **Anotações e estados vazios**: Caveat, peso 400, 20 sp.
+- As três famílias MUST ser incluídas em `res/font` (licença SIL OFL) e são as únicas permitidas.
+
+### Texturas, formas e iconografia
+
+- Todo fundo MUST receber textura de ruído de papel com opacidade entre 3% e 5%.
+- Sombras MUST ser difusas e quentes: deslocamento y 8 dp, desfoque 24 dp, cor charcoal a 10%
+  (rgba(62,70,63,0.10)). Sombras duras, glassmorphism e cartões aninhados MUST NOT ser usados.
+- Raios: cartões 16 dp; campos 12 dp; botões 10 dp com contorno levemente irregular desenhado
+  em vetor. Botões em formato pílula MUST NOT ser usados.
+- Bordas: 1 dp em paper-3 ou mist-2. Elementos em destaque recebem linha irregular de lápis
+  (`Path` com leve tremor). O tremor MUST ser determinístico (semente fixa por elemento) para
+  não mudar a cada recomposição e permitir testes de captura de tela.
+- Imagens, capas e avatares MUST usar máscara com borda esfumada (vinheta radial).
+- Ícones: traço de 1,5 dp, terminais arredondados, leve irregularidade manual, sem preenchimento
+  exceto no estado ativo (blush ou coral).
+- Ilustrações: grafite em escala de cinza com no máximo uma mancha de cor (coral ou
+  bruise-blue); personagens de fantasia suave (orelhas pontudas, galhadas, coroas de flores,
+  olhos fechados ou perfil).
+- Estados vazios: cena noturna com fundo charcoal, ilustração em moonlight e frase curta em
+  Caveat (moonlight sobre charcoal).
+
+### Layout
+
+- Grade base de 8 dp; margens laterais de 24 dp; 32 a 48 dp entre seções.
+- Composição assimétrica suave; texto corrido alinhado à esquerda.
+- Cada tela MUST manter de 30% a 50% de área vazia e mostrar no máximo 5 a 7 itens antes de
+  rolar.
+
+### Movimento
+
+| Evento | Duração | Curva | Efeito |
+|---|---|---|---|
+| Entrada de tela | 400–500 ms | ease-out | fade + subida de 8 dp + desfoque |
+| Toque em botão | 250 ms | ease-in-out | halo de moonlight |
+| Favoritar/concluir | 600 ms, uma vez | ease-in-out | traço de lápis circulando e preenchendo em coral |
+| Carregamento | ciclo de 1,6 s | linear/ease-in-out | traço de lápis ou névoa pulsando |
+| Troca de abas | 300 ms | ease-in-out | crossfade, sem deslizamento lateral |
+
+- Bounce, spring com overshoot perceptível e confete MUST NOT ser usados.
+- Em APIs sem suporte a desfoque, a entrada de tela MUST usar apenas fade + subida.
+- Com redução de movimento ativa, aplica-se o Princípio VI.
+
 ## Restrições Técnicas e de Produto
 
-- **Plataforma**: Android nativo. A linguagem, o framework de UI, a biblioteca de persistência e
-  as versões mínima/alvo de SDK MUST ser definidas no primeiro plano de implementação e
-  registradas em ADR (Princípio XIII).
+- **Plataforma e stack**: Android nativo em Kotlin com Jetpack Compose para toda a UI. Views XML
+  MUST NOT ser usadas para telas novas. Versões mínima e alvo de SDK, biblioteca de persistência
+  e injeção de dependências MUST ser definidas no primeiro plano e registradas em ADR
+  (TODO(MIN_SDK)).
+- **Build**: Gradle com Kotlin DSL; o APK MUST ser gerado por comando documentado
+  (Princípio XIV).
 - **Armazenamento**: banco de dados local no dispositivo, com migrações versionadas
   (Princípio IV).
 - **Rede**: nenhuma funcionalidade principal pode depender de internet (Princípio III).
 - **Módulos de produto**: diário, medicamentos, água, refeições, filmes, séries, progresso/XP e
   bichinhos virtuais. Cada módulo MUST respeitar os princípios II, IV, IX e XI.
 - **Hierarquia de precedência em conflitos**: Segurança funcional (X) e Privacidade (V) >
-  Integridade de dados (IV) > Acessibilidade (VI) > Identidade e consistência visual (VII, VIII)
-  > demais princípios.
+  Integridade de dados (IV) > Acessibilidade (VI) > Identidade e consistência visual
+  (VII, VIII, XV e Sistema de Design) > demais princípios.
 
 ## Fluxo de Desenvolvimento e Portões de Qualidade
 
 1. **Especificar** (`/speckit-specify`): requisitos com IDs e critérios de aceitação (Princípio I).
 2. **Clarificar** (`/speckit-clarify`) quando houver ambiguidade.
-3. **Planejar** (`/speckit-plan`): o "Constitution Check" MUST verificar todos os princípios;
-   violações MUST ser justificadas em "Complexity Tracking" ou o plano MUST ser revisto.
+3. **Planejar** (`/speckit-plan`): o "Constitution Check" MUST verificar todos os princípios e o
+   Sistema de Design; violações MUST ser justificadas em "Complexity Tracking" ou o plano MUST
+   ser revisto.
 4. **Gerar tarefas** (`/speckit-tasks`): tarefas de teste MUST constar para os itens do
    Princípio IX.
 5. **Implementar** (`/speckit-implement`) em fatias incrementais (Princípio XII).
@@ -212,10 +365,12 @@ perdidos por erro de software.
 Portões obrigatórios antes de considerar uma funcionalidade concluída:
 
 - [ ] Requisitos e critérios de aceitação rastreáveis até os testes.
-- [ ] Suíte de testes completa passando.
-- [ ] Checagem de acessibilidade: contraste AA, alvos ≥ 44 × 44 dp, escala de fonte, TalkBack,
-      redução de movimento.
-- [ ] Uso exclusivo de tokens e componentes do design system; aderência ao documento estético.
+- [ ] Suíte de testes completa passando, incluindo testes de tokens e contraste.
+- [ ] Verificação estática sem cores, fontes ou dimensões literais fora do design system.
+- [ ] Acessibilidade: contraste de texto ≥ 4,5:1, ícones/limites ≥ 3:1, alvos ≥ 48 × 48 dp,
+      escala de fonte, TalkBack, nada só por cor, redução de movimento.
+- [ ] Direção de arte: um único acento coral por tela, sem #000/#FFF, grão de papel em todos os
+      fundos, 30–50% de área vazia, nenhum item do Princípio XV.
 - [ ] Nenhum dado fictício no build de produção; dados existentes preservados.
 - [ ] APK compila, instala e abre sem falhas.
 - [ ] Documentação do Spec Kit e ADRs atualizados.
@@ -226,6 +381,8 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
   projeto.
 - **Emendas**: MUST ser propostas por escrito com justificativa, impacto nos artefatos existentes
   e plano de migração quando aplicável; MUST ser aplicadas via `/speckit-constitution`.
+  Alterações de tokens do Sistema de Design são emendas e MUST manter os pares de texto com
+  contraste ≥ 4,5:1.
 - **Versionamento** (SemVer):
   - MAJOR: remoção ou redefinição incompatível de princípios ou governança.
   - MINOR: novo princípio/seção ou expansão material de orientação.
@@ -236,4 +393,4 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - Complexidade ou exceções MUST ser justificadas e registradas; exceções não registradas são
   consideradas violações.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
+**Version**: 1.1.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
