@@ -42,8 +42,9 @@ novos módulos (diário, água, refeições, medicamentos, filmes, séries, bich
   cortes, sobreposições ou rolagem horizontal indevida.
 - Todas as funcionalidades principais MUST funcionar sem conexão com a internet, usando
   persistência local.
-- Fontes, texturas, ilustrações e ícones MUST ser empacotados no APK; fontes baixáveis
-  (Downloadable Fonts) ou recursos visuais carregados da rede MUST NOT ser usados.
+- Fontes, texturas, ilustrações, ícones, os desenhos de referência e as folhas de sprites do
+  bichinho MUST ser empacotados no APK; fontes baixáveis (Downloadable Fonts) ou recursos
+  visuais carregados da rede MUST NOT ser usados.
 - Qualquer recurso que dependa de rede MUST ser opcional e degradar de forma explícita e
   amigável quando offline, sem bloquear as funcionalidades principais.
 
@@ -92,7 +93,10 @@ perdidos por erro de software.
   equivalente para TalkBack; ilustrações decorativas MUST ser ignoradas pelo leitor de tela.
 - Quando o sistema indicar redução de movimento (escala de animação do Android = 0 ou
   configuração de remoção de animações), animações MUST ser substituídas por troca instantânea
-  ou crossfade curto, sem desfoque, deslocamento ou loops.
+  ou crossfade curto, sem desfoque, deslocamento ou loops. Para o bichinho, isso significa
+  mostrar um quadro parado que represente o estado atual.
+- O estado do bichinho (fome, energia, humor etc.) MUST ser informado em texto e número, não
+  apenas pela animação do sprite, e cada ação de cuidado MUST ter rótulo e `contentDescription`.
 - Em caso de conflito com a identidade visual (Princípios VII, VIII e XV), a acessibilidade MUST
   prevalecer. As restrições de uso de tokens derivadas disso estão na seção "Sistema de Design".
 
@@ -110,6 +114,12 @@ perdidos por erro de software.
   4. **Bordas que se dissolvem**: cantos suaves, sombras difusas e imagens com vinheta radial.
   5. **Introspecção**: ritmo lento, de 30% a 50% de área vazia e brilho suave em vez de
      contraste duro.
+- Os quatro desenhos de referência (seção "Desenhos de referência") são a fonte da estética:
+  em dúvida sobre cor, traço, textura ou atmosfera, vale o que eles mostram.
+- Telas de exemplo geradas por IA (como o mockup "archive." de seis telas) servem apenas como
+  ideia de organização de conteúdo; seu visual MUST NOT ser copiado (ver Princípio XV).
+- A folha de sprites do gato é o bichinho animado e MUST NOT ser usada como referência de
+  estética para o restante do app.
 - As especificações exatas de cor, tipografia, forma, iconografia, ilustração, layout e
   movimento estão na seção "Sistema de Design (Normativo)" e MUST ser seguidas sem desvios,
   exceto os exigidos pelo Princípio VI.
@@ -170,10 +180,13 @@ automática.
 - O app MUST NOT aplicar punições, perda de XP, perda de itens, regressão de nível ou
   consequências negativas por ausência de uso.
 - Bichinhos MUST NOT morrer, adoecer, fugir ou ficar permanentemente tristes por inatividade.
+  O ciclo de cuidados inspirado em tamagotchi (Princípio XVI) MUST respeitar esta regra:
+  necessidades baixas geram apenas um convite gentil, nunca dano permanente.
 - Mensagens e notificações MUST NOT usar linguagem de culpa, pressão ou urgência artificial;
   sequências (streaks), se existirem, MUST NOT gerar penalidade ao serem interrompidas.
 - Celebrações MUST seguir o movimento definido no Sistema de Design (traço de lápis de 600 ms,
-  uma única vez); confete, bounce e explosões de cor MUST NOT ser usados.
+  uma única vez, ou uma sequência curta do sprite do bichinho); confete, bounce de interface e
+  explosões de cor MUST NOT ser usados.
 - Progresso conquistado MUST ser permanente.
 
 **Justificativa**: o objetivo do app é bem-estar; mecânicas punitivas ou eufóricas contradizem
@@ -197,6 +210,10 @@ esse propósito e a atmosfera quieta do app.
   migração, bibliotecas significativas) MUST ser registradas como ADRs em `docs/adr/`.
 - Os artefatos do Spec Kit (spec, plan, tasks e esta constituição) MUST ser atualizados quando a
   implementação divergir do que estava documentado.
+- Toda arte que não foi gerada pelo código do projeto (desenhos de referência, sprites) MUST ter
+  origem, autoria e licença ou permissão de uso registradas em `art/README.md` antes de entrar
+  no APK. Quando a origem for desconhecida, o registro MUST dizer isso explicitamente, com o que
+  se sabe da busca, e a arte fica sujeita à restrição de distribuição do Princípio XIV.
 - Uma funcionalidade MUST NOT ser considerada concluída com documentação desatualizada.
 
 **Justificativa**: documentação alinhada ao código preserva o contexto das decisões.
@@ -208,6 +225,10 @@ esse propósito e a atmosfera quieta do app.
 - O build MUST ser reproduzível sem etapas manuais não documentadas.
 - Uma entrega MUST NOT ser considerada válida se o APK não compilar, não instalar ou falhar ao
   abrir em um dispositivo ou emulador Android suportado.
+- O APK é de uso pessoal. Enquanto contiver arte de origem desconhecida ou sem permissão
+  confirmada (hoje, os quatro desenhos de referência), ele MUST NOT ser distribuído
+  publicamente: nada de loja, link público, repositório público com os arquivos ou envio a
+  terceiros. Para distribuir, essa arte MUST ser removida ou ter a permissão confirmada antes.
 
 **Justificativa**: o produto final é um app utilizável, não apenas código-fonte.
 
@@ -222,9 +243,39 @@ esse propósito e a atmosfera quieta do app.
   terracota ou laranja MUST NOT ser usados.
 - Estrelas rabiscadas à mão em grafite MUST aparecer somente dentro de ilustrações, nunca como
   ícone, avaliação ou decoração de interface.
+- Texto em fonte serifada (Cormorant Garamond) MUST NOT ser itálico. Itálico também MUST NOT
+  ser usado para simular "voz poética" em subtítulos, citações ou saudações.
+- Os sinais de "cara de IA" do mockup de referência MUST NOT ser reproduzidos: ✦ ou ♡ ao lado
+  de títulos e dentro de frases; saudações genéricas ("olá, ♡", "que bom te ver aqui"); grade
+  uniforme de cartões-foto com ícone de contorno por cima; todo bloco como cartão translúcido
+  de cantos iguais; botão flutuante "+" circular; e imagens de pessoas reais como decoração.
 
 **Justificativa**: a identidade artesanal do Diário Jaque precisa ser inconfundível e não pode
 regredir para padrões visuais genéricos de apps e de produtos de IA.
+
+### XVI. Bichinho Virtual Estilo Tamagotchi
+
+- O bichinho MUST ser apresentado como um tamagotchi digital: um aparelho desenhado (casca em
+  forma de ovo com uma telinha) onde o bichinho vive e se move, com ações de cuidado ao redor.
+- A casca e os controles MUST seguir o Sistema de Design (papel, grafite, traço de lápis);
+  cascas de plástico colorido, brilho de plástico e botões amarelos MUST NOT ser usados.
+- O bichinho MUST ser animado quadro a quadro a partir de folhas de sprites empacotadas no APK.
+  O primeiro bichinho é o gato de `Cat Sprite Sheet.png`, "2D Pixel Art Cat Sprites" de
+  Elthen's Pixel Art Shop (https://elthen.itch.io/2d-pixel-art-cat-sprites), usado sem
+  redesenho nem recoloração.
+- A folha tem quadros de 32 × 32 px em 10 linhas: parado ×2, lambendo-se ×2, andando ×2,
+  dormindo, patinha, pulo e assustado. Só essas animações existem; estados e ações do bichinho
+  MUST usar uma delas, e o mapeamento estado → linha MUST ficar em um único lugar do código e
+  ser testado.
+- A animação "assustado" MUST NOT ser usada como reação a ausência ou a necessidades baixas
+  (Princípio XI).
+- As ações de cuidado MUST incluir, no mínimo, alimentar, brincar e pôr para dormir, e cada
+  ação MUST disparar uma animação da folha.
+- Novos bichinhos MUST vir com folha de sprites própria no mesmo formato; bichinhos sem sprites
+  MUST NOT ser oferecidos como colecionáveis animados.
+
+**Justificativa**: o cuidado diário com um bichinho que reage é o coração lúdico do app, e a
+referência de tamagotchi dá esse ritmo de cuidado sem quebrar a atmosfera quieta.
 
 ## Sistema de Design (Normativo)
 
@@ -286,13 +337,16 @@ Restrições derivadas do Princípio VI:
 - Escala modular de razão 1,25: **13 / 16 / 20 / 25 / 31 / 39 sp**. Todo tamanho de texto MUST
   ser um desses degraus.
 - **Títulos**: Cormorant Garamond, peso 500, 31 ou 39 sp (25 sp para subtítulos), entrelinha
-  1,15; itálico permitido para títulos poéticos. Peso 700 ou maior MUST NOT ser usado em títulos.
+  1,15; sempre em estilo normal, nunca itálico. Peso 700 ou maior MUST NOT ser usado em
+  títulos.
 - **Corpo**: Nunito Sans, peso 400, 16 sp, entrelinha 1,6. Texto corrido MUST NOT ficar abaixo
   de 16 sp.
 - **Rótulos e botões**: Nunito Sans, peso 600, 13 sp, tracking +0,02em. Caixa alta apenas em
   rótulos curtos (até 3 palavras), nunca em títulos.
 - **Anotações e estados vazios**: Caveat, peso 400, 20 sp.
 - As três famílias MUST ser incluídas em `res/font` (licença SIL OFL) e são as únicas permitidas.
+- Itálico MUST NOT ser usado em nenhuma família serifada; ênfase em títulos se faz por tamanho,
+  peso 500/600 ou espaço, não por inclinação.
 
 ### Texturas, formas e iconografia
 
@@ -313,6 +367,44 @@ Restrições derivadas do Princípio VI:
 - Estados vazios: cena noturna com fundo charcoal, ilustração em moonlight e frase curta em
   Caveat (moonlight sobre charcoal).
 
+### Desenhos de referência
+
+Quatro desenhos em grafite e pastel definem a estética e MUST ser empacotados no APK, guardados
+no repositório em `art/reference/` e copiados para `res/drawable-nodpi`.
+
+Origem: desconhecida. O primeiro desenho circula no Duitang como avatar, com crédito não
+confirmado a @conyang_316; a busca no perfil dessa artista não encontrou nenhum dos quatro, e
+há sinais de que possam ter sido gerados por IA. Por isso valem a restrição de distribuição do
+Princípio XIV e o registro em `art/README.md` do Princípio XIII.
+
+| Desenho | O que ensina |
+|---|---|
+| Rosto élfico de gola alta escura, mancha azul no rosto | névoa azul-clara, carvão esfumado, uma mancha fria (bruise-blue) |
+| Perfil de olhos fechados com galhadas e trança | papel creme, grafite suave, traço solto, quase sem cor |
+| Cabelo coral longo, mão no rosto, orelha pontuda | a única cor de emoção (coral) sobre cinza e branco-névoa |
+| Figura abraçando a lua sobre fundo escuro, estrelas rabiscadas | cena noturna dos estados vazios: charcoal com moonlight |
+
+- Os desenhos MUST aparecer em momentos de destaque (boas-vindas, estados vazios, cabeçalhos de
+  seção ou telas de descanso), com vinheta radial e sem recoloração, filtro ou redesenho.
+- Os desenhos MUST ser marcados como decorativos para o TalkBack, salvo quando transmitirem
+  informação.
+- Os tokens de cor da seção "Cores" já seguem a paleta desses desenhos; ilustrações novas MUST
+  imitar a técnica deles (grafite esfumado, bordas que se dissolvem, no máximo uma mancha de
+  cor) e MUST NOT parecer vetor liso.
+
+### Tela do bichinho (sprites)
+
+- **Aparelho**: casca em forma de ovo desenhada com traço de lápis (charcoal, 1,5 dp) sobre
+  preenchimento paper-2 com grão de papel; telinha em mist com borda moss-2 (≥ 3:1).
+- **Sprites**: desenhados com escala inteira (mínimo 4×, ou seja 128 dp para um quadro de 32 px)
+  e filtragem por vizinho mais próximo (`FilterQuality.None`); suavização, escala fracionária e
+  distorção MUST NOT ser usadas.
+- As cores dentro dos bitmaps de sprite são as originais da folha e não passam pela regra de
+  tokens; o restante da tela do bichinho segue os tokens normalmente.
+- **Ações**: botões do design system ao redor do aparelho, cada um com ícone e rótulo e alvo
+  ≥ 48 dp; os "botões físicos" do aparelho, se existirem, MUST repetir ações já rotuladas.
+- **Necessidades**: `SoftMeter` com rótulo e número, fora da telinha.
+
 ### Layout
 
 - Grade base de 8 dp; margens laterais de 24 dp; 32 a 48 dp entre seções.
@@ -329,8 +421,12 @@ Restrições derivadas do Princípio VI:
 | Favoritar/concluir | 600 ms, uma vez | ease-in-out | traço de lápis circulando e preenchendo em coral |
 | Carregamento | ciclo de 1,6 s | linear/ease-in-out | traço de lápis ou névoa pulsando |
 | Troca de abas | 300 ms | ease-in-out | crossfade, sem deslizamento lateral |
+| Animação do bichinho | 125 ms por quadro (8 qps) | degrau, sem interpolação | quadros da folha de sprites; parado em loop, ações uma vez |
 
-- Bounce, spring com overshoot perceptível e confete MUST NOT ser usados.
+- Bounce, spring com overshoot perceptível e confete MUST NOT ser usados na interface. Pulos e
+  quiques desenhados nos quadros do sprite são permitidos, porque fazem parte da animação do
+  bichinho, não da interface.
+- O loop do bichinho parado MUST pausar quando a tela não está visível.
 - Em APIs sem suporte a desfoque, a entrada de tela MUST usar apenas fade + subida.
 - Com redução de movimento ativa, aplica-se o Princípio VI.
 
@@ -348,8 +444,8 @@ Restrições derivadas do Princípio VI:
 - **Módulos de produto**: diário, medicamentos, água, refeições, filmes, séries, progresso/XP e
   bichinhos virtuais. Cada módulo MUST respeitar os princípios II, IV, IX e XI.
 - **Hierarquia de precedência em conflitos**: Segurança funcional (X) e Privacidade (V) >
-  Integridade de dados (IV) > Acessibilidade (VI) > Identidade e consistência visual
-  (VII, VIII, XV e Sistema de Design) > demais princípios.
+  Integridade de dados (IV) > Acessibilidade (VI) > Gamificação responsável (XI) > Identidade e
+  consistência visual (VII, VIII, XV, XVI e Sistema de Design) > demais princípios.
 
 ## Fluxo de Desenvolvimento e Portões de Qualidade
 
@@ -370,7 +466,10 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - [ ] Acessibilidade: contraste de texto ≥ 4,5:1, ícones/limites ≥ 3:1, alvos ≥ 48 × 48 dp,
       escala de fonte, TalkBack, nada só por cor, redução de movimento.
 - [ ] Direção de arte: um único acento coral por tela, sem #000/#FFF, grão de papel em todos os
-      fundos, 30–50% de área vazia, nenhum item do Princípio XV.
+      fundos, 30–50% de área vazia, nenhum item do Princípio XV, nenhum itálico em serifa.
+- [ ] Bichinho: animado por sprites em escala inteira e sem suavização, estado em texto e
+      número, quadro parado com redução de movimento.
+- [ ] Origem e licença de toda arte externa registradas em `art/README.md`.
 - [ ] Nenhum dado fictício no build de produção; dados existentes preservados.
 - [ ] APK compila, instala e abre sem falhas.
 - [ ] Documentação do Spec Kit e ADRs atualizados.
@@ -393,4 +492,4 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - Complexidade ou exceções MUST ser justificadas e registradas; exceções não registradas são
   consideradas violações.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
+**Version**: 1.2.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-07
