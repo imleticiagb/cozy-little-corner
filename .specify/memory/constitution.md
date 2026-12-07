@@ -120,6 +120,9 @@ perdidos por erro de software.
   ideia de organização de conteúdo; seu visual MUST NOT ser copiado (ver Princípio XV).
 - A folha de sprites do gato é o bichinho animado e MUST NOT ser usada como referência de
   estética para o restante do app.
+- A folha "cozy furniture" gerada pelo ChatGPT (móveis e plantas em pixel art rosa e vinho)
+  serve apenas como ideia do clima da casinha; ela MUST NOT ser empacotada no APK nem ter itens
+  recortados ou redesenhados a partir dela.
 - As especificações exatas de cor, tipografia, forma, iconografia, ilustração, layout e
   movimento estão na seção "Sistema de Design (Normativo)" e MUST ser seguidas sem desvios,
   exceto os exigidos pelo Princípio VI.
@@ -226,9 +229,11 @@ esse propósito e a atmosfera quieta do app.
 - Uma entrega MUST NOT ser considerada válida se o APK não compilar, não instalar ou falhar ao
   abrir em um dispositivo ou emulador Android suportado.
 - O APK é de uso pessoal. Enquanto contiver arte de origem desconhecida ou sem permissão
-  confirmada (hoje, os quatro desenhos de referência), ele MUST NOT ser distribuído
-  publicamente: nada de loja, link público, repositório público com os arquivos ou envio a
-  terceiros. Para distribuir, essa arte MUST ser removida ou ter a permissão confirmada antes.
+  confirmada (hoje, os quatro desenhos de referência), ou arte cuja licença proíbe uso
+  comercial ou redistribuição (hoje, as versões grátis dos packs da casinha), ele MUST NOT ser
+  distribuído publicamente: nada de loja, link público, repositório público com os arquivos ou
+  envio a terceiros. Para distribuir, essa arte MUST ser removida ou ter a licença adequada
+  antes.
 
 **Justificativa**: o produto final é um app utilizável, não apenas código-fonte.
 
@@ -273,6 +278,26 @@ regredir para padrões visuais genéricos de apps e de produtos de IA.
   ação MUST disparar uma animação da folha.
 - Novos bichinhos MUST vir com folha de sprites própria no mesmo formato; bichinhos sem sprites
   MUST NOT ser oferecidos como colecionáveis animados.
+- O cenário da telinha MUST ser um dos dois quartos em pixel art de `art/backgrounds/`
+  (`quarto-dia.png` e `quarto-noite.png`, 144 × 256 px), feitos pelo Claude a pedido da autora
+  do projeto. Esses dois arquivos são a única arte gerada por IA permitida no espaço do bichinho.
+- O quarto MUST seguir o relógio local do aparelho: versão dia das 06:00 às 17:59 e versão noite
+  das 18:00 às 05:59. A troca MUST acontecer também com o app aberto, sem precisar reabrir, e o
+  cálculo da faixa de horário MUST ser lógica pura e testada (incluindo 05:59, 06:00, 17:59 e
+  18:00).
+- Os demais itens do espaço do bichinho (telinha e casinha) MUST usar apenas estes packs de
+  pixel art, sem recoloração nem redesenho:
+  - **Cama, tigelas, brinquedos e acessórios**: "Pet Mobile Pixel Asset Pack", de ToffeeCraft
+    (https://toffeecraft.itch.io/pet-virtual-mobile-pixel-asset).
+  - **Móveis e decoração**: "Cozy Interior Asset Pack", de shubibubi
+    (https://shubibubi.itch.io/cozy-interior).
+  - **Plantas**: "Cozy Houseplants", de Kelano Studio
+    (https://kelano-studio.itch.io/cozy-houseplants).
+- Itens novos para a casinha MUST vir de um pack com licença registrada em `art/README.md`;
+  fora os dois quartos acima, itens desenhados ou gerados por IA MUST NOT ser misturados aos
+  packs.
+- Pixel art MUST aparecer apenas no espaço do bichinho; o restante do app segue o Sistema de
+  Design em grafite e papel.
 
 **Justificativa**: o cuidado diário com um bichinho que reage é o coração lúdico do app, e a
 referência de tamagotchi dá esse ritmo de cuidado sem quebrar a atmosfera quieta.
@@ -399,8 +424,17 @@ Princípio XIV e o registro em `art/README.md` do Princípio XIII.
 - **Sprites**: desenhados com escala inteira (mínimo 4×, ou seja 128 dp para um quadro de 32 px)
   e filtragem por vizinho mais próximo (`FilterQuality.None`); suavização, escala fracionária e
   distorção MUST NOT ser usadas.
-- As cores dentro dos bitmaps de sprite são as originais da folha e não passam pela regra de
-  tokens; o restante da tela do bichinho segue os tokens normalmente.
+- **Cenário**: o fundo da telinha é o quarto do dia ou da noite (Princípio XVI), preenchendo a
+  telinha em escala inteira; tigela e brinquedos da ToffeeCraft ficam sobre ele. O quarto já
+  tem cama própria, então a cama do pack MUST NOT ser posta por cima dela.
+- **Troca dia/noite**: crossfade de 300 ms (ou troca instantânea com redução de movimento),
+  sem animar o céu entre os dois estados.
+- **Escala única**: todos os bitmaps de pixel art de uma mesma cena (bichinho, cenário, móveis,
+  plantas) MUST usar o mesmo fator inteiro de escala, para que o "pixel" tenha o mesmo tamanho
+  na tela inteira.
+- As cores dentro dos bitmaps de pixel art são as originais de cada folha ou pack e não passam
+  pela regra de tokens nem pela proibição de #000000 e #FFFFFF; o restante da tela do bichinho
+  segue os tokens normalmente.
 - **Ações**: botões do design system ao redor do aparelho, cada um com ícone e rótulo e alvo
   ≥ 48 dp; os "botões físicos" do aparelho, se existirem, MUST repetir ações já rotuladas.
 - **Necessidades**: `SoftMeter` com rótulo e número, fora da telinha.
@@ -492,4 +526,4 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - Complexidade ou exceções MUST ser justificadas e registradas; exceções não registradas são
   consideradas violações.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-07
+**Version**: 1.3.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-07

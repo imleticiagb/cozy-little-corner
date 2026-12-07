@@ -43,6 +43,36 @@ entrar no APK.
   dormindo, patinha, pulo, assustado.
 - **Uso:** sem redesenho nem recoloração (Princípio XVI).
 
+### `backgrounds/` (cenário da telinha, Princípio XVI)
+
+| Arquivo | Uso |
+|---|---|
+| `quarto-dia.png` | das 06:00 às 17:59 (céu azul com nuvens) |
+| `quarto-noite.png` | das 18:00 às 05:59 (lua e estrelas na janela) |
+
+- **Origem:** pixel art de 144 × 256 px e 22 cores, feita pelo Claude a pedido da autora do
+  projeto (2026-12-07). Não foi verificado se algum trecho reaproveita peças dos packs abaixo.
+- **Permissão:** de uso livre pela autora; ainda assim o repositório segue privado pelos packs.
+- **Exceção registrada:** são a única arte gerada por IA permitida no espaço do bichinho.
+
+### `packs/` (espaço do bichinho, Princípio XVI)
+
+Versões grátis, baixadas em 2026-12-07. Licenças copiadas das páginas do itch.io nessa data.
+Todos proíbem redistribuir os arquivos; por isso o repositório não pode ser público
+(Princípio XIV).
+
+| Pasta | Pack | Autor e fonte | Licença (versão grátis) |
+|---|---|---|---|
+| `toffeecraft-pet-mobile/` | Pet Mobile Pixel Asset Pack: cama, tigelas, brinquedos, arranhador, casinha, gatos, cachorro, coelho | ToffeeCraft, https://toffeecraft.itch.io/pet-virtual-mobile-pixel-asset | Uso pessoal; pode editar; não redistribuir nem revender |
+| `shubibubi-cozy-interior/` | Cozy Interior Asset Pack (mesa, cadeira, papéis de parede, piso, tapete, prateleira, planta, TV, vela, quadro, pôsteres) | shubibubi, https://shubibubi.itch.io/cozy-interior | Só projetos não comerciais; pode modificar; não redistribuir nem revender; crédito apreciado |
+| `kelano-cozy-houseplants/` | Cozy Houseplants: 30 plantas em 32, 64 e 128 px e paleta de 16 cores | Kelano Studio, https://kelano-studio.itch.io/cozy-houseplants | Uso pessoal e comercial; crédito apreciado, não exigido; não revender nem redistribuir como pack |
+
+- A versão grátis da ToffeeCraft não traz os 20 cenários de quarto; eles vêm só no pack pago.
+- Os gatos, o cachorro e o coelho da ToffeeCraft não substituem o gato da Elthen como bichinho
+  sem uma mudança na spec.
+- A folha "cozy furniture" gerada pelo ChatGPT **não** está aqui de propósito: é só ideia de
+  clima (Princípio VII).
+
 ### `reference/*.jpg` (quatro desenhos de referência)
 
 | Arquivo | Desenho |
