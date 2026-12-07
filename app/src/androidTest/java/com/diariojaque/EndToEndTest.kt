@@ -8,7 +8,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.diariojaque.core.data.ScheduleInput
@@ -67,8 +68,11 @@ class EndToEndTest {
 
         // Cuidado na Casinha.
         tab("Casinha").performClick()
-        waitText("Alimentar")
-        compose.onNodeWithText("Alimentar").performScrollTo().performClick()
+        waitText("Casinha")
+        // Em telas baixas o botão fica abaixo da dobra e a lista só monta o que está visível.
+        compose.waitUntil(10_000) { compose.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(hasScrollToNodeAction())[0].performScrollToNode(hasText("Alimentar"))
+        compose.onNodeWithText("Alimentar").performClick()
         waitText("+10 XP")
 
         compose.waitUntil(10_000) { runBlocking { container.selfCare.progress.first().totalXp } == 50 }

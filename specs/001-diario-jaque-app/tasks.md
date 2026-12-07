@@ -310,7 +310,7 @@ estática de tokens, ícones e ilustrações-base em grafite.
 - [X] T146 [P] Write `AT/accessibility/AccessibilityAuditTest.kt` running Compose accessibility checks on every screen (alvos ≥ 48 × 48 dp, rótulos TalkBack, nada só por cor, no máximo 7 itens de conteúdo antes da rolagem no tamanho de fonte padrão — SC-009)
 - [X] T147 [P] Write `AT/accessibility/FontScaleScreenshotTest.kt` (todas as telas em fonte 2,0×, sem cortes)
 - [X] T148 [P] Write `AT/performance/LargeDataTest.kt` (500 obras e 2 anos de diário: SC-005 e SC-006)
-- [ ] T149 Run `./gradlew check connectedDebugAndroidTest` on API 26 and API 35+ emulators and fix failures
+- [X] T149 Run `./gradlew check connectedDebugAndroidTest` on API 26 and API 35+ emulators and fix failures
 - [ ] T150 Build `./gradlew assembleRelease` with a local keystore and run the R8 smoke test (abrir cada área, criar um registro por módulo) on the installed `app/build/outputs/apk/release/app-release.apk`
 - [ ] T151 Execute the 18-step manual validation of `specs/001-diario-jaque-app/quickstart.md` §5 and record results in `docs/validation/2026-release-1.md`
 - [X] T152 Update `specs/001-diario-jaque-app/plan.md`, `research.md` and `docs/adr/` with any divergence found during implementation (Princípio XIII)

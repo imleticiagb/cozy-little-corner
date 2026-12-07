@@ -10,11 +10,12 @@ diz como foi verificada: **automático** (teste no `check` ou no emulador), **ma
 |---|---|
 | `./gradlew check` (domínio, Robolectric, Compose UI, lint próprio, 50+ capturas de referência) | passou |
 | `./gradlew connectedDebugAndroidTest` no emulador API 37 (esquema, alarmes, ponta a ponta, persistência) | 4/4 passaram |
+| `./gradlew connectedDebugAndroidTest` no emulador API 26, Android 8.0 (`minSdk`) | 4/4 passaram |
 | Auditoria de acessibilidade em 11 telas, claro e escuro (alvos ≥ 48 dp, nomes, estados, ≤ 7 itens) | passou |
 | Fonte 2,0× em 11 telas (capturas `font2x_*`) | nada cortado; ver observação 1 |
 | 500 obras: busca reflete cada caractere em < 0,5 s (SC-005) | passou |
 | 2 anos de diário: calendário e filtro por dia em < 1 s (SC-006) | passou |
-| APK minificado (`assembleSmoke`, R8 + recursos encolhidos): 3.000 eventos aleatórios + link do lembrete | sem falhas; 2,6 MB; abertura a frio 1,5 s (emulador com GPU por software) |
+| APK minificado (`assembleSmoke`, R8 + recursos encolhidos): 3.000 eventos aleatórios + link do lembrete | sem falhas na API 37 (abertura a frio 1,5 s) e na API 26 (0,84 s); 2,6 MB; emuladores com GPU por software |
 
 ## Roteiro manual (quickstart §5)
 
@@ -41,11 +42,15 @@ diz como foi verificada: **automático** (teste no `check` ou no emulador), **ma
 
 ## Pendências para fechar a entrega
 
-1. **Emulador API 26** (minSdk): a imagem de sistema não está instalada; `connectedDebugAndroidTest`
-   rodou só na API 37.
-2. **APK de release assinado**: exige um keystore criado por você (a senha é sua). Depois:
+1. **APK de release assinado**: exige um keystore criado por você (a senha é sua). Depois:
    `./gradlew assembleRelease`.
-3. **Passos 8, 11, 12, 16 e 18** acima, num aparelho ou emulador com interação humana.
+2. **Passos 8, 11, 12, 16 e 18** acima, num aparelho ou emulador com interação humana.
+
+## Ajuste feito durante a validação
+
+- No Android 8.0 (Pixel 5, tela mais baixa) o teste de ponta a ponta não achava o botão
+  "Alimentar", que ficava abaixo da dobra da Casinha. O teste passou a rolar até ele; o app não
+  mudou.
 
 ## Observações
 
