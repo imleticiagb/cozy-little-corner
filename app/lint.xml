@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <lint>
-    <!-- Ícones e cenas vazias já desenhados na Fase 1 e usados pelas telas das Fases 3–5.
-         Remover estas exceções na revisão final (T152). -->
-    <issue id="UnusedResources">
-        <ignore regexp="R\.drawable\.(ic_|empty_)" />
-    </issue>
     <!-- O AGP 9.5 ignora "mipmap-anydpi" sem versão ao mesclar recursos; o ícone adaptativo
          precisa ficar em mipmap-anydpi-v26 mesmo com minSdk 26. -->
     <issue id="ObsoleteSdkInt">

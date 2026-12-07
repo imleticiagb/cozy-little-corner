@@ -37,8 +37,8 @@ fun WardrobeScreen(
         val p = progress ?: return@SketchScreen
         val pet = p.activePet ?: return@SketchScreen
         item {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x2)) {
-                PetIllustration(pet, Modifier.size(SketchTheme.sizes.illustrationMedium))
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                PetIllustration(pet, Modifier.size(SketchTheme.sizes.illustrationLarge))
                 SketchText("Vestindo ${pet.name}", style = SketchTheme.typography.title25)
             }
         }

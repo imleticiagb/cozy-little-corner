@@ -188,7 +188,10 @@ Todas as incertezas do Technical Context estão resolvidas abaixo. Cada decisão
     semântica, Roborazzi para capturas em tema claro/escuro e fonte 2,0×, teste de contraste dos
     pares de tokens (Princípio IX).
   - `androidTest`: `MigrationTestHelper`, agendamento de alarmes, persistência após
-    `ActivityScenario.recreate()` e após matar o processo, fluxo de ponta a ponta.
+    `ActivityScenario.recreate()` e reabertura do banco, fluxo de ponta a ponta. Rodam com o
+    Test Orchestrator (`clearPackageData`), para cada teste começar com o app limpo.
+  - Robolectric: `waitUntil` do Compose mede o relógio virtual; os testes usam espera em tempo
+    real (`awaitCondition`) para fluxos do Room e do DataStore.
   - `:lint-rules`: detectores `DesignTokenLiteral` (`Color(0x…)`, `Color.White/Black`,
     `FontFamily.Default`, literais `.dp`/`.sp` fora de `core/theme`), `MaterialImport`
     (imports `androidx.compose.material*`), `ForbiddenFont` (Roboto/Inter/Montserrat).
@@ -203,8 +206,10 @@ Todas as incertezas do Technical Context estão resolvidas abaixo. Cada decisão
   via `keystore.properties` (fora do git; modelo em `keystore.properties.example`); sem ele, o
   build de release falha com mensagem clara (nunca assina release com a chave de debug).
 - **Rationale**: Princípio XIV (APK instalável e reproduzível).
-- **Validação**: teste de fumaça do APK minificado (quickstart §5) para pegar regras R8
-  faltantes.
+- **Validação**: teste de fumaça do APK minificado para pegar regras R8 faltantes. Como a
+  chave de release é da pessoa dona do app, o teste usa o tipo de build `smoke` (cópia do
+  release, assinada com a chave de debug e com pacote `com.diariojaque.smoke`), que nunca é
+  distribuído.
 
 ## R18. Virada do dia e fuso
 

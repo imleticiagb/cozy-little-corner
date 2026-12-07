@@ -5,8 +5,8 @@ em [contracts/](contracts/).
 
 ## 1. Pré-requisitos
 
-- JDK 17+ (ambiente atual: OpenJDK 21) e Android SDK com `platforms/android-35` e
-  `build-tools 35.0.0` (já instalados em `~/Android/Sdk`).
+- JDK 17+ (ambiente atual: OpenJDK 21) e Android SDK com `platforms;android-37.2` (exigido
+  pelo `compileSdk`, ADR 0001) e build-tools 35+.
 - `local.properties` com `sdk.dir=/home/<usuário>/Android/Sdk` (gerado pelo Android Studio ou à
   mão; fora do git).
 - Emulador ou aparelho físico com depuração USB. Para cobrir o `minSdk`, crie também um AVD
@@ -26,6 +26,12 @@ em [contracts/](contracts/).
 
 Saídas: `app/build/outputs/apk/debug/app-debug.apk` e
 `app/build/outputs/apk/release/app-release.apk`.
+
+Teste de fumaça do R8 sem a chave de release (APK `com.diariojaque.smoke`, só local):
+
+```bash
+./gradlew assembleSmoke
+```
 
 ## 3. Testes e verificação (portões da constituição)
 

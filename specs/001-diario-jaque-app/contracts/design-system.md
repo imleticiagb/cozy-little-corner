@@ -44,7 +44,8 @@ val DarkPaperPalette: PaperPalette    // background = charcoal, surface = moss, 
 | `SketchBottomBar` | 4 destinos com ícone + rótulo; selecionado por traço + peso, não só cor |
 | `SketchCalendarSheet(month, markedDays)` | grade mensal, navegação de mês, ponto blush + descrição "tem registros" |
 | `VignetteImage(model, fallback)` | máscara radial em imagem e fallback |
-| `PencilCircleReveal(active)` | 600 ms, uma vez, traço circular + preenchimento coral; contorno coral-deep |
+| `PencilCircleReveal(active)` | 600 ms, uma vez, traço circular + preenchimento coral; em repouso não guarda coral (estado pela forma do conteúdo) |
+| `SketchScreen(title, …)` | cabeçalho, margens de 24 dp, entrada com fade/subida/desfoque; expõe `VisibleListItems` para a auditoria do SC-009 |
 | `MoonRating(value)` | 5 luas; vazada/preenchida; "avaliação N de 5" |
 | `WatercolorFill(fraction)` | mancha de aquarela que se preenche suavemente; cheia acima de 100% |
 | `SoftMeter(label, value)` | indicador 0–100 com número em texto |

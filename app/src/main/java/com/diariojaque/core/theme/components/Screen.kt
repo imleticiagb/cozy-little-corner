@@ -19,12 +19,16 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.diariojaque.R
@@ -77,11 +81,15 @@ fun SketchScreen(
             if (pinned != null) {
                 Box(Modifier.padding(horizontal = spacing.screenHorizontal, vertical = spacing.x2)) { pinned() }
             }
+            val visibleItems by remember(listState) {
+                derivedStateOf { listState.layoutInfo.visibleItemsInfo.count { it.size > 1 } }
+            }
             LazyColumn(
                 state = listState,
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .semantics { visibleListItems = visibleItems },
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(
                     start = spacing.screenHorizontal,
                     end = spacing.screenHorizontal,
@@ -97,6 +105,10 @@ fun SketchScreen(
         }
     }
 }
+
+/** Quantos itens de conteúdo a lista mostra antes da rolagem (verificado contra SC-009). */
+val VisibleListItems = SemanticsPropertyKey<Int>("VisibleListItems")
+var SemanticsPropertyReceiver.visibleListItems by VisibleListItems
 
 /** Espaço entre seções (32–48 dp). */
 fun LazyListScope.sectionGap() {

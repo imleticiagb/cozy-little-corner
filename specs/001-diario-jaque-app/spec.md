@@ -585,7 +585,9 @@ remover itens de decoração, reabrir o app e conferir.
 - **Registro de água do dia**: data, total em ml, meta vigente no dia.
 - **Preferências**: meta diária de água atual e tema escolhido (Claro, Escuro, Seguir o
   sistema).
-- **Estado do app**: momento da última abertura, usado para o decaimento dos indicadores.
+- **Âncora de decaimento** (por bichinho): momento até onde o decaimento já foi aplicado; avança
+  a cada abertura do app, preservando a fração de tempo que sobra (substitui "momento da última
+  abertura").
 - **Refeição**: descrição, tipo (uma das cinco categorias), data, horário.
 - **Obra**: título, categoria, status, capa (local ou URL com cópia local), temporada,
   episódio, observações, avaliação (1–5 ou vazia), favorito.

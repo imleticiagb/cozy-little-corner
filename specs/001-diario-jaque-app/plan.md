@@ -199,6 +199,17 @@ implementa a verificação estática exigida pelo Princípio IX.
 | 7. Guarda-roupa e decoração | Itens, vestir, posicionar | US8 | Cenários US8 passam |
 | 8. Acabamento | Resumo completo da Início, revisão de acessibilidade, R8, APK release | todas | Todos os portões da constituição |
 
+## Divergências registradas na implementação
+
+| Item | Plano original | Implementado | Registro |
+|---|---|---|---|
+| `compileSdk` | 35 | 37.2 (bibliotecas estáveis atuais exigem) | ADR 0001 |
+| Teste de fumaça do R8 | APK de release | tipo de build `smoke` = release + chave de debug + sufixo `.smoke`, só local | research.md §R17 |
+| Testes instrumentados | AndroidX Test | + Test Orchestrator com `clearPackageData` | research.md §R16 |
+| Favorito | coral fixo no estado ativo | coral só durante o traço de 600 ms; estado pela forma | docs/design-review.md |
+| Casinha inicial | itens guardados | 4 itens iniciais já posicionados na primeira abertura | `CatalogSeeder` |
+| SC-009 | contagem manual | `SketchScreen` expõe itens visíveis; auditoria automática | `AccessibilityAuditTest` |
+
 ## Complexity Tracking
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
