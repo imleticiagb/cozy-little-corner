@@ -33,7 +33,9 @@ import com.diariojaque.feature.house.HouseScreen
 import com.diariojaque.feature.house.PetCollectionScreen
 import com.diariojaque.feature.media.MediaEditScreen
 import com.diariojaque.feature.media.MediaScreen
+import com.diariojaque.feature.settings.CreditsScreen
 import com.diariojaque.feature.settings.SettingsScreen
+import com.diariojaque.feature.welcome.WelcomeScreen
 import com.diariojaque.feature.wellness.meals.MealEditScreen
 import com.diariojaque.feature.wellness.meals.MealsScreen
 import com.diariojaque.feature.wellness.medication.MedicationEditScreen
@@ -65,7 +67,15 @@ fun NavHostController.navigateTopLevel(route: Any) {
  * aparece nas quatro áreas principais.
  */
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController(), deepLinkEntryId: Long? = null, onDeepLinkHandled: () -> Unit = {}) {
+fun AppNavHost(
+    navController: NavHostController = rememberNavController(),
+    deepLinkEntryId: Long? = null,
+    onDeepLinkHandled: () -> Unit = {},
+    /** Primeiro uso: começa pelas boas-vindas (FR-131). */
+    startWithWelcome: Boolean = false,
+    /** Chamado no "Começar" das boas-vindas, para gravar que já foram vistas. */
+    onWelcomeDone: () -> Unit = {},
+) {
     val motion = SketchTheme.motion
     val backStack by navController.currentBackStackEntryAsState()
     val destination = backStack?.destination
@@ -91,12 +101,18 @@ fun AppNavHost(navController: NavHostController = rememberNavController(), deepL
         Box(Modifier.weight(1f)) {
             NavHost(
                 navController = navController,
-                startDestination = Home,
+                startDestination = if (startWithWelcome) Welcome else Home,
                 enterTransition = { fadeIn(motion.tabCrossfade()) },
                 exitTransition = { fadeOut(motion.tabCrossfade()) },
                 popEnterTransition = { fadeIn(motion.tabCrossfade()) },
                 popExitTransition = { fadeOut(motion.tabCrossfade()) },
             ) {
+                composable<Welcome> {
+                    WelcomeScreen(onStart = {
+                        onWelcomeDone()
+                        navController.navigate(Home) { popUpTo<Welcome> { inclusive = true } }
+                    })
+                }
                 composable<Home> {
                     HomeScreen(
                         HomeActions(
@@ -112,7 +128,10 @@ fun AppNavHost(navController: NavHostController = rememberNavController(), deepL
                         ),
                     )
                 }
-                composable<Settings> { SettingsScreen(onBack = navController::popBackStack) }
+                composable<Settings> {
+                    SettingsScreen(onBack = navController::popBackStack, onOpenCredits = { navController.navigate(Credits) })
+                }
+                composable<Credits> { CreditsScreen(onBack = navController::popBackStack) }
                 composable<Medications> { entry ->
                     val route = entry.toRoute<Medications>()
                     MedicationsScreen(

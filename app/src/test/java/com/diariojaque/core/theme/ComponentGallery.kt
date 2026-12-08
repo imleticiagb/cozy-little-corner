@@ -62,7 +62,7 @@ fun ComponentGallery() {
                 PencilCircleReveal(active = true) { SketchIcon(R.drawable.ic_heart_filled, null, tint = SketchTheme.palette.accent) }
             }
             MoonRating(value = 3, onValueChange = {})
-            NightEmptyState("Nada por aqui ainda.", R.drawable.empty_diary)
+            NightEmptyState("Nada por aqui ainda.")
             UndoBar("Refeição excluída", onUndo = {})
             SketchBottomBar(
                 items = listOf(

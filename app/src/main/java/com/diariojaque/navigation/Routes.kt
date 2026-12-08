@@ -3,8 +3,10 @@ package com.diariojaque.navigation
 import kotlinx.serialization.Serializable
 
 /** Rotas tipadas (contracts/navigation.md). Datas vão como texto ISO. */
+@Serializable data object Welcome
 @Serializable data object Home
 @Serializable data object Settings
+@Serializable data object Credits
 @Serializable data class Medications(val date: String? = null)
 @Serializable data class MedicationEdit(val id: Long? = null)
 @Serializable data class Water(val date: String? = null)

@@ -30,6 +30,7 @@ import com.diariojaque.core.theme.components.NightEmptyState
 import com.diariojaque.core.theme.components.PencilCircleReveal
 import com.diariojaque.core.theme.components.PencilStrokeCard
 import com.diariojaque.core.theme.components.QuietTextButton
+import com.diariojaque.core.theme.components.Reference
 import com.diariojaque.core.theme.components.SketchIcon
 import com.diariojaque.core.theme.components.SketchScreen
 import com.diariojaque.core.theme.components.SketchText
@@ -62,6 +63,7 @@ fun MediaScreen(
     val spacing = SketchTheme.spacing
     SketchScreen(
         title = "Séries",
+        headerArt = Reference.Coral,
         footer = {
             if (undo != null) UndoBar("Obra excluída", onUndo = viewModel::undoDelete)
             else IrregularMossButton("Adicionar obra", onClick = onAdd, leadingIcon = R.drawable.ic_plus)
@@ -89,7 +91,6 @@ fun MediaScreen(
             item {
                 NightEmptyState(
                     if (query.isEmpty) "Nenhuma história guardada ainda." else "Nada encontrado com esses filtros.",
-                    R.drawable.empty_media,
                 )
             }
         }

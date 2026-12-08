@@ -23,6 +23,11 @@ data class AppSettings(
     val activePetId: Int = 1,
     val catalogSeeded: Boolean = false,
     val exactAlarmHintShown: Boolean = false,
+    /**
+     * Boas-vindas já vistas (FR-131). Quem atualizou da versão 1 (catálogo já semeado, sem a
+     * chave) conta como visto; numa instalação nova a chave nasce falsa ao semear o catálogo.
+     */
+    val welcomeSeen: Boolean = false,
 )
 
 class SettingsRepository(private val dataStore: DataStore<Preferences>) {
@@ -33,6 +38,7 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
         val activePet = intPreferencesKey("active_pet_id")
         val seeded = booleanPreferencesKey("catalog_seeded")
         val exactAlarmHint = booleanPreferencesKey("exact_alarm_hint_shown")
+        val welcomeSeen = booleanPreferencesKey("welcome_seen")
     }
 
     val settings: Flow<AppSettings> = dataStore.data.map { p ->
@@ -42,6 +48,7 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
             activePetId = p[Keys.activePet] ?: 1,
             catalogSeeded = p[Keys.seeded] ?: false,
             exactAlarmHintShown = p[Keys.exactAlarmHint] ?: false,
+            welcomeSeen = p[Keys.welcomeSeen] ?: (p[Keys.seeded] == true),
         )
     }
 
@@ -65,8 +72,16 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { it[Keys.activePet] = id }
     }
 
+    /** Na primeira semeadura a chave das boas-vindas nasce falsa: a tela ainda vai aparecer. */
     suspend fun markCatalogSeeded() {
-        dataStore.edit { it[Keys.seeded] = true }
+        dataStore.edit {
+            it[Keys.seeded] = true
+            if (it[Keys.welcomeSeen] == null) it[Keys.welcomeSeen] = false
+        }
+    }
+
+    suspend fun markWelcomeSeen() {
+        dataStore.edit { it[Keys.welcomeSeen] = true }
     }
 
     suspend fun markExactAlarmHintShown() {

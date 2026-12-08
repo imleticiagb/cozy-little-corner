@@ -11,11 +11,10 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.diariojaque.R
 
-/** As três únicas famílias permitidas, empacotadas em res/font (research.md §R3). */
+/** As três únicas famílias permitidas, empacotadas em res/font (research.md §R3). Sem itálico (FR-132). */
 object SketchFonts {
     val Cormorant = FontFamily(
         Font(R.font.cormorant_garamond_medium, FontWeight.Medium, FontStyle.Normal),
-        Font(R.font.cormorant_garamond_medium_italic, FontWeight.Medium, FontStyle.Italic),
     )
     val NunitoSans = FontFamily(
         Font(R.font.nunito_sans_regular, FontWeight.Normal),

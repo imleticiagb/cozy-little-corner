@@ -16,7 +16,6 @@ instance() {
 
 mkdir -p "$OUT"
 instance "CormorantGaramond[wght].ttf" cormorant_garamond_medium.ttf wght=500
-instance "CormorantGaramond-Italic[wght].ttf" cormorant_garamond_medium_italic.ttf wght=500
 instance "NunitoSans[YTLC,opsz,wdth,wght].ttf" nunito_sans_regular.ttf wght=400 opsz=drop wdth=drop YTLC=drop
 instance "NunitoSans[YTLC,opsz,wdth,wght].ttf" nunito_sans_semibold.ttf wght=600 opsz=drop wdth=drop YTLC=drop
 instance "Caveat[wght].ttf" caveat_regular.ttf wght=400

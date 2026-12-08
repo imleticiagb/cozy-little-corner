@@ -37,7 +37,8 @@ import com.diariojaque.core.theme.SketchTheme
 /**
  * Estrutura comum das telas: fundo de papel, cabeçalho com título em Cormorant, voltar
  * opcional, ações à direita e conteúdo em lista com margens de 24 dp. Entrada com fade,
- * subida de 8 dp e desfoque (API 31+), tudo desligado com redução de movimento.
+ * subida de 8 dp e desfoque (API 31+), tudo desligado com redução de movimento. [headerArt]
+ * põe um desenho de referência com borda esfumada no topo da lista.
  */
 @Composable
 fun SketchScreen(
@@ -49,6 +50,8 @@ fun SketchScreen(
     pinned: @Composable (() -> Unit)? = null,
     footer: @Composable (() -> Unit)? = null,
     listState: LazyListState = rememberLazyListState(),
+    /** Desenho de referência no topo da lista (FR-130); rola junto com o conteúdo. */
+    headerArt: Reference? = null,
     content: LazyListScope.() -> Unit,
 ) {
     val spacing = SketchTheme.spacing
@@ -97,8 +100,14 @@ fun SketchScreen(
                     bottom = spacing.sectionMax,
                 ),
                 verticalArrangement = Arrangement.spacedBy(spacing.x2),
-                content = content,
-            )
+            ) {
+                if (headerArt != null) {
+                    item(key = "header-art") {
+                        ReferenceDrawing(headerArt, Modifier.fillMaxWidth().height(SketchTheme.sizes.illustrationMedium))
+                    }
+                }
+                content()
+            }
             if (footer != null) {
                 Box(Modifier.padding(horizontal = spacing.screenHorizontal, vertical = spacing.x1)) { footer() }
             }

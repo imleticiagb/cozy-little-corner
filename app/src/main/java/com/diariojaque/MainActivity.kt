@@ -13,6 +13,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -24,6 +26,7 @@ import com.diariojaque.core.theme.components.Reference
 import com.diariojaque.core.time.LocalDayPhase
 import com.diariojaque.feature.loading.LoadingScreen
 import com.diariojaque.navigation.AppNavHost
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -38,7 +41,11 @@ class MainActivity : ComponentActivity() {
         val showLoading = savedInstanceState == null && deepLinkEntry.value == null
         val container = (application as DiarioJaqueApp).container
         setContent {
-            val settings by container.settings.settings.collectAsStateWithLifecycle(AppSettings())
+            // Nulo até ler as preferências: o destino inicial (boas-vindas ou Início) depende delas.
+            val loaded by container.settings.settings.collectAsStateWithLifecycle(null)
+            val settings = loaded ?: AppSettings()
+            val startWithWelcome = remember(loaded != null) { loaded?.welcomeSeen == false }
+            val scope = rememberCoroutineScope()
             val entry by deepLinkEntry
             var loading by rememberSaveable { mutableStateOf(showLoading) }
             val drawing = rememberSaveable { Reference.entries.random() }
@@ -46,7 +53,14 @@ class MainActivity : ComponentActivity() {
             SketchbookTheme(themeMode = settings.themeMode) {
                 CompositionLocalProvider(LocalDayPhase provides phase) {
                     PaperSurface(Modifier.fillMaxSize()) {
-                        AppNavHost(deepLinkEntryId = entry, onDeepLinkHandled = { deepLinkEntry.value = null })
+                        if (loaded != null) {
+                            AppNavHost(
+                                deepLinkEntryId = entry,
+                                onDeepLinkHandled = { deepLinkEntry.value = null },
+                                startWithWelcome = startWithWelcome,
+                                onWelcomeDone = { scope.launch { container.settings.markWelcomeSeen() } },
+                            )
+                        }
                         AnimatedVisibility(visible = loading, enter = EnterTransition.None, exit = fadeOut(tween(400))) {
                             LoadingScreen(drawing, onFinished = { loading = false })
                         }

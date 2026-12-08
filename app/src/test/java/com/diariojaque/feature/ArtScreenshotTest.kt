@@ -19,6 +19,8 @@ import com.diariojaque.domain.gamification.RoomCatalog
 import com.diariojaque.domain.pixel.RoomArea
 import com.diariojaque.feature.house.HouseScene
 import com.diariojaque.feature.loading.LoadingScreen
+import com.diariojaque.feature.settings.CreditsScreen
+import com.diariojaque.feature.welcome.WelcomeScreen
 import com.diariojaque.feature.house.PetThumbnail
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Test
@@ -72,5 +74,17 @@ class ArtScreenshotTest {
     @Test
     fun loadingDark() = captureRoboImage("src/test/snapshots/art_loading_dark.png") {
         SketchbookTheme(themeMode = ThemeMode.DARK, reducedMotion = true) { LoadingScreen(Reference.Lua, onFinished = {}) }
+    }
+
+    /** Boas-vindas do primeiro uso (FR-131). */
+    @Test
+    fun welcome() = captureRoboImage("src/test/snapshots/art_welcome.png") {
+        SketchbookTheme(reducedMotion = true) { WelcomeScreen(onStart = {}) }
+    }
+
+    /** Créditos das artes (FR-140). */
+    @Test
+    fun credits() = captureRoboImage("src/test/snapshots/art_credits.png") {
+        SketchbookTheme(reducedMotion = true) { CreditsScreen(onBack = {}) }
     }
 }

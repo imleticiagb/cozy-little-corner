@@ -22,6 +22,7 @@ import com.diariojaque.core.theme.components.IrregularMossButton
 import com.diariojaque.core.theme.components.NightEmptyState
 import com.diariojaque.core.theme.components.PencilStrokeCard
 import com.diariojaque.core.theme.components.QuietTextButton
+import com.diariojaque.core.theme.components.Reference
 import com.diariojaque.core.theme.components.SketchCheckbox
 import com.diariojaque.core.theme.components.SketchIconButton
 import com.diariojaque.core.theme.components.SketchScreen
@@ -61,6 +62,7 @@ fun DiaryScreen(
     val spacing = SketchTheme.spacing
     SketchScreen(
         title = "Diário",
+        headerArt = Reference.Galhadas,
         actions = { SketchIconButton(R.drawable.ic_calendar, contentDescription = "Abrir calendário", onClick = viewModel::openCalendar) },
         footer = {
             if (undo != null) {
@@ -89,7 +91,7 @@ fun DiaryScreen(
         }
         item { RewardNote(message, onShown = viewModel::messageShown) }
         val list = entries ?: return@SketchScreen
-        if (list.isEmpty()) item { NightEmptyState("As páginas ainda estão em branco.", R.drawable.empty_diary) }
+        if (list.isEmpty()) item { NightEmptyState("As páginas ainda estão em branco.") }
         items(list, key = { it.entry.id }) { summary ->
             EntryCard(
                 summary = summary,

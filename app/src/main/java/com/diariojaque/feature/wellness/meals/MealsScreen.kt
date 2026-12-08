@@ -65,7 +65,7 @@ fun MealsScreen(
         if (day != null) item { QuietTextButton("Mostrar todos os dias", onClick = { viewModel.filterDay(null) }) }
         val list = groups ?: return@SketchScreen
         if (list.isEmpty()) {
-            item { NightEmptyState("Nenhuma refeição anotada por aqui.", R.drawable.empty_meals) }
+            item { NightEmptyState("Nenhuma refeição anotada por aqui.") }
         }
         list.forEach { group ->
             item(key = "day-${group.date}") { SectionTitle(DateFormats.longPtBr(group.date)) }

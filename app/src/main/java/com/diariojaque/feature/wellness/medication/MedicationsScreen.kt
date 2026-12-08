@@ -59,7 +59,7 @@ fun MedicationsScreen(
         item { RewardNote(message, onShown = viewModel::messageShown) }
         val list = doses ?: return@SketchScreen
         if (list.isEmpty()) {
-            item { NightEmptyState(stringResource(R.string.medication_empty), R.drawable.empty_medications) }
+            item { NightEmptyState(stringResource(R.string.medication_empty)) }
         }
         items(list, key = { "${it.medicationId}-${it.time}" }) { dose ->
             DoseRow(dose = dose, onToggle = { viewModel.toggle(dose) }, onEdit = { onEdit(dose.medicationId) })

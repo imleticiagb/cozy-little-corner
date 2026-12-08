@@ -158,15 +158,15 @@ e nenhum sinal de "cara de IA".
 **Independent Test**: instalação nova → boas-vindas; diário/séries vazios; percorrer as telas
 procurando itálico e os sinais proibidos.
 
-- [ ] T046 [P] [US4] Criar `A/core/theme/components/ReferenceDrawing.kt` (`Reference` Elfo/Galhadas/Coral/Lua; borda esfumada com `BlendMode.DstIn`; `clearAndSetSemantics {}`) conforme contracts/ui-and-navigation.md
-- [ ] T047 [US4] Alterar `NightEmptyState` em `A/core/theme/components/Imagery.kt` para usar sempre `Reference.Lua` (remover o parâmetro `illustration`); atualizar os usos em Medicamentos, Diário, Mídia, Refeições e Histórico de água; remover `AR/drawable/empty_*.xml` e `art/empty/`
-- [ ] T048 [US4] Adicionar o slot `headerArt` a `SketchScreen` em `A/core/theme/components/Screen.kt`; usar `Reference.Galhadas` em `A/feature/diary/DiaryScreen.kt` e `Reference.Coral` na área Séries de `A/feature/media/MediaScreen.kt`, sem outro coral em repouso na tela
-- [ ] T049 [US4] Adicionar data-model.md `DataStore.welcome_seen` a `A/core/datastore/SettingsRepository.kt` (`AppSettings.welcomeSeen`, `markWelcomeSeen()`)
-- [ ] T050 [US4] Criar `A/feature/welcome/WelcomeScreen.kt` (desenho do elfo, nome do app, um botão "Começar", sem saudação nem ícones) e a rota `Welcome` como destino inicial condicional em `A/navigation/AppNavHost.kt` (`!welcome_seen && !catalog_seeded`), limpando a pilha ao começar (FR-131)
-- [ ] T051 [US4] Remover `AR/font/cormorant_garamond_medium_italic.ttf` e a entrada `FontStyle.Italic` de `A/core/theme/SketchTypography.kt` (FR-132)
-- [ ] T052 [P] [US4] Criar `L/main/.../SerifItalicDetector.kt` (falha em `FontStyle.Italic` no `:app`), registrar no `IssueRegistry` e testar em `L/test/.../SerifItalicDetectorTest.kt`
-- [ ] T053 [US4] Auditar e corrigir `AR/values/strings.xml` e os composables contra FR-133 (✦/♡ em texto, saudações genéricas, FAB "+" circular, grade uniforme de cartões com foto e ícone, todo bloco como cartão translúcido, fotos de pessoas) e conferir que nenhuma tela fora de Casinha, Início (cartão), Coleção e Decorar usa `PixelScene` ou `px_*` (FR-134)
-- [ ] T054 [US4] Testes `AT/feature/welcome/WelcomeTest.kt` (aparece em instalação nova; não aparece depois de "Começar" nem quando `catalog_seeded` já é verdadeiro) e `AT/core/theme/ReferenceDrawingTest.kt` (sem nó de acessibilidade); capturas do Diário, Séries e estado vazio
+- [X] T046 [P] [US4] Criar `A/core/theme/components/ReferenceDrawing.kt` (`Reference` Elfo/Galhadas/Coral/Lua; borda esfumada com `BlendMode.DstIn`; `clearAndSetSemantics {}`) conforme contracts/ui-and-navigation.md
+- [X] T047 [US4] Alterar `NightEmptyState` em `A/core/theme/components/Imagery.kt` para usar sempre `Reference.Lua` (remover o parâmetro `illustration`); atualizar os usos em Medicamentos, Diário, Mídia, Refeições e Histórico de água; remover `AR/drawable/empty_*.xml` e `art/empty/`
+- [X] T048 [US4] Adicionar o slot `headerArt` a `SketchScreen` em `A/core/theme/components/Screen.kt`; usar `Reference.Galhadas` em `A/feature/diary/DiaryScreen.kt` e `Reference.Coral` na área Séries de `A/feature/media/MediaScreen.kt`, sem outro coral em repouso na tela
+- [X] T049 [US4] Adicionar data-model.md `DataStore.welcome_seen` a `A/core/datastore/SettingsRepository.kt` (`AppSettings.welcomeSeen`, `markWelcomeSeen()`)
+- [X] T050 [US4] Criar `A/feature/welcome/WelcomeScreen.kt` (desenho do elfo, nome do app, um botão "Começar", sem saudação nem ícones) e a rota `Welcome` como destino inicial condicional em `A/navigation/AppNavHost.kt` (`!welcome_seen && !catalog_seeded`), limpando a pilha ao começar (FR-131)
+- [X] T051 [US4] Remover `AR/font/cormorant_garamond_medium_italic.ttf` e a entrada `FontStyle.Italic` de `A/core/theme/SketchTypography.kt` (FR-132)
+- [X] T052 [P] [US4] Criar `L/main/.../SerifItalicDetector.kt` (falha em `FontStyle.Italic` no `:app`), registrar no `IssueRegistry` e testar em `L/test/.../SerifItalicDetectorTest.kt`
+- [X] T053 [US4] Auditar e corrigir `AR/values/strings.xml` e os composables contra FR-133 (✦/♡ em texto, saudações genéricas, FAB "+" circular, grade uniforme de cartões com foto e ícone, todo bloco como cartão translúcido, fotos de pessoas) e conferir que nenhuma tela fora de Casinha, Início (cartão), Coleção e Decorar usa `PixelScene` ou `px_*` (FR-134)
+- [X] T054 [US4] Testes `AT/feature/welcome/WelcomeTest.kt` (aparece em instalação nova; não aparece depois de "Começar" nem quando `catalog_seeded` já é verdadeiro) e `AT/core/theme/ReferenceDrawingTest.kt` (sem nó de acessibilidade); capturas do Diário, Séries e estado vazio
 
 **Checkpoint**: atmosfera nova em todo o app.
 
@@ -178,9 +178,9 @@ procurando itálico e os sinais proibidos.
 
 **Independent Test**: Configurações → Créditos das artes, em modo avião.
 
-- [ ] T055 [P] [US5] Criar `D/credits/ArtCredits.kt` com as entradas de data-model.md §3 "Créditos" e teste `DT/credits/ArtCreditsTest.kt` (todas com autor; IA e origem desconhecida marcadas)
-- [ ] T056 [US5] Criar `A/feature/settings/CreditsScreen.kt` (endereços como texto selecionável, sem abrir nada) e a rota `Credits` em `A/navigation/Routes.kt`/`A/navigation/AppNavHost.kt`, com a entrada "Créditos das artes" em `A/feature/settings/SettingsScreen.kt` (FR-140)
-- [ ] T057 [US5] Teste `AT/feature/settings/CreditsScreenTest.kt` (lista os 4 packs, a nota de IA e a de origem desconhecida; nenhuma `Intent` disparada)
+- [X] T055 [P] [US5] Criar `D/credits/ArtCredits.kt` com as entradas de data-model.md §3 "Créditos" e teste `DT/credits/ArtCreditsTest.kt` (todas com autor; IA e origem desconhecida marcadas)
+- [X] T056 [US5] Criar `A/feature/settings/CreditsScreen.kt` (endereços como texto selecionável, sem abrir nada) e a rota `Credits` em `A/navigation/Routes.kt`/`A/navigation/AppNavHost.kt`, com a entrada "Créditos das artes" em `A/feature/settings/SettingsScreen.kt` (FR-140)
+- [X] T057 [US5] Teste `AT/feature/settings/CreditsScreenTest.kt` (lista os 4 packs, a nota de IA e a de origem desconhecida; nenhuma `Intent` disparada)
 
 ---
 

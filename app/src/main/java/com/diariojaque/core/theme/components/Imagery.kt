@@ -184,11 +184,13 @@ fun MoonRating(
     }
 }
 
-/** Estado vazio em cena noturna: fundo charcoal, ilustração em moonlight, frase em Caveat. */
+/**
+ * Estado vazio em cena noturna (FR-130): fundo charcoal, o desenho da figura abraçando a lua com
+ * borda esfumada e a frase em Caveat. O desenho é decorativo; o leitor de tela lê só a frase.
+ */
 @Composable
 fun NightEmptyState(
     phrase: String,
-    illustration: Int,
     modifier: Modifier = Modifier,
 ) {
     val palette = SketchTheme.palette
@@ -204,12 +206,7 @@ fun NightEmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x2),
     ) {
-        SketchIllustration(
-            illustration,
-            contentDescription = null,
-            modifier = Modifier.size(SketchTheme.sizes.illustrationSmall),
-            tint = palette.nightInk,
-        )
+        ReferenceDrawing(Reference.Lua, Modifier.size(SketchTheme.sizes.illustrationMedium))
         SketchText(phrase, style = SketchTheme.typography.note20, color = palette.nightInk)
     }
 }

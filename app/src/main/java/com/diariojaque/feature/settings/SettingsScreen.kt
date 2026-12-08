@@ -13,6 +13,7 @@ import com.diariojaque.core.theme.SketchTheme
 import com.diariojaque.core.theme.ThemeMode
 import com.diariojaque.core.theme.components.FilterTag
 import com.diariojaque.core.theme.components.PencilStrokeCard
+import com.diariojaque.core.theme.components.QuietTextButton
 import com.diariojaque.core.theme.components.SectionTitle
 import com.diariojaque.core.theme.components.SketchScreen
 import com.diariojaque.core.theme.components.SketchText
@@ -24,11 +25,12 @@ private val themeLabels = listOf(
     ThemeMode.SYSTEM to "Seguir o sistema",
 )
 
-/** Configurações: tema (FR-009) e aviso sobre dados no aparelho (FR-000f). */
+/** Configurações: tema (FR-009), aviso sobre dados no aparelho (FR-000f) e créditos (FR-140). */
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
     viewModel: SettingsViewModel = appViewModel { SettingsViewModel(it.settings) },
+    onOpenCredits: () -> Unit = {},
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
     SketchScreen(title = "Configurações", onBack = onBack) {
@@ -68,5 +70,7 @@ fun SettingsScreen(
                 }
             }
         }
+        item { SectionTitle("Sobre") }
+        item { QuietTextButton("Créditos das artes", onClick = onOpenCredits) }
     }
 }

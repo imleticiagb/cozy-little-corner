@@ -39,7 +39,7 @@ fun WaterHistoryScreen(
     SketchScreen(title = "Histórico de água", onBack = onBack) {
         val list = days ?: return@SketchScreen
         if (list.isEmpty()) {
-            item { NightEmptyState("Nenhum gole registrado ainda.", R.drawable.empty_water_history) }
+            item { NightEmptyState("Nenhum gole registrado ainda.") }
         }
         items(list, key = { it.date.toString() }) { day ->
             PencilStrokeCard(
