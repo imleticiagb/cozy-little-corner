@@ -39,6 +39,25 @@ object SceneScale {
 | 432 | 3 |
 | 600 | 4 |
 
+## Camera (FR-105, FR-106; decisão de 2026-12-08)
+
+```kotlin
+object Camera {
+    const val SCALE = 4; const val MIN_WIDTH = 64
+    fun viewport(availableWidthDp: Int): Pair<Int, Int>   // largura = dp/4 (64..144), altura = 4/3 da largura (≤ 256)
+    fun follow(pet: ArtPoint, width: Int, height: Int, petHeight: Int = 32): ArtRect  // centrada no bichinho, dentro do quarto
+}
+```
+
+| Largura útil (dp) | Janela (px da arte) |
+|---|---|
+| 288 | 72 × 96 |
+| 336 | 84 × 112 |
+| 200 | 64 × 85 |
+| 800 | 144 × 192 |
+
+`SceneScale.fit` continua valendo onde o quarto aparece inteiro (tela Decorar).
+
 ## PetCatalog e RoomCatalog (FR-119, FR-121, FR-124)
 
 ```kotlin

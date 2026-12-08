@@ -11,7 +11,6 @@ import com.diariojaque.core.theme.ThemeMode
 import com.diariojaque.di.AppContainer
 import com.diariojaque.domain.diary.DiaryEntryType
 import com.diariojaque.domain.diary.DiaryQuery
-import com.diariojaque.domain.gamification.Slot
 import com.diariojaque.domain.medication.DaysMask
 import com.diariojaque.domain.meals.MealType
 import com.diariojaque.domain.media.MediaCategory
@@ -44,7 +43,7 @@ class PersistenceTest {
             c.meals.save(MealInput(description = "Sopa", type = MealType.DINNER, date = today, time = LocalTime.of(20, 0)))
             c.media.save(MediaInput(title = "Mushishi", category = MediaCategory.ANIME, rating = 5, favorite = true))
             c.diary.save(DiaryInput(type = DiaryEntryType.NOTE, title = "Sonho", notebook = "Sonhos"))
-            c.selfCare.equip(1, "wardrobe_flower_crown", Slot.HEAD)
+            c.selfCare.placeItem("room_lv_heart_frame", 0.5f, 0.2f)
             c.settings.setThemeMode(ThemeMode.DARK)
         }
 
@@ -62,7 +61,7 @@ class PersistenceTest {
             assertEquals("Sonhos", reopened.diary.entries(DiaryQuery()).first().single().entry.notebook)
             val progress = reopened.selfCare.progress.first()
             assertEquals(15 + 10 + 15 + 15, progress.totalXp)
-            assertEquals("wardrobe_flower_crown", progress.activePet?.equipped?.get(Slot.HEAD))
+            assertEquals(0.5f, progress.items.first { it.itemId == "room_lv_heart_frame" }.x)
             assertEquals(ThemeMode.DARK, reopened.settings.current().themeMode)
         }
     }

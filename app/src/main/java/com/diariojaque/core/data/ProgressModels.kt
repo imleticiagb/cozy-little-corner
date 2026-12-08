@@ -3,7 +3,6 @@ package com.diariojaque.core.data
 import com.diariojaque.domain.gamification.PetDef
 import com.diariojaque.domain.gamification.PetVitals
 import com.diariojaque.domain.gamification.RewardDecision
-import com.diariojaque.domain.gamification.Slot
 
 /** Resultado de uma escrita que pode conceder XP (contracts/repositories.md). */
 data class RewardOutcome(
@@ -21,10 +20,12 @@ data class PetState(
     val unlocked: Boolean,
     val unlockAnnounced: Boolean,
     val vitals: PetVitals,
-    val equipped: Map<Slot, String>,
 )
 
-data class PlacedDecor(val itemId: String, val x: Float?, val y: Float?)
+/** Item do quarto liberado; [x]/[y] em frações do quarto, `null` = guardado. */
+data class PlacedRoomItem(val itemId: String, val x: Float?, val y: Float?) {
+    val placed: Boolean get() = x != null && y != null
+}
 
 data class Progress(
     val totalXp: Int,
@@ -33,9 +34,8 @@ data class Progress(
     val xpForNextLevel: Int,
     val activePet: PetState?,
     val pets: List<PetState>,
-    val unlockedWardrobe: Set<String>,
-    val decor: List<PlacedDecor>,
+    val items: List<PlacedRoomItem>,
 ) {
     /** Bichinhos desbloqueados cuja mensagem de boas-vindas ainda não foi mostrada (FR-067). */
-    val pendingAnnouncements: List<PetState> get() = pets.filter { it.unlocked && !it.unlockAnnounced && it.def.id != 1 }
+    val pendingAnnouncements: List<PetState> get() = pets.filter { it.unlocked && !it.unlockAnnounced && it.def.xpRequired > 0 }
 }

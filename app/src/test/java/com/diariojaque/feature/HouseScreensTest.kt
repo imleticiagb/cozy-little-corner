@@ -7,13 +7,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.diariojaque.core.theme.SketchbookTheme
-import com.diariojaque.domain.gamification.Slot
 import com.diariojaque.domain.gamification.XpSource
 import com.diariojaque.feature.house.DecorateScreen
 import com.diariojaque.feature.house.HouseScreen
 import com.diariojaque.feature.house.HouseViewModel
 import com.diariojaque.feature.house.PetCollectionScreen
-import com.diariojaque.feature.house.WardrobeScreen
 import com.diariojaque.testing.TestEnv
 import com.diariojaque.testing.awaitCondition
 import com.diariojaque.testing.countText
@@ -30,7 +28,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.time.Duration
 
-/** US5 cenários 1–7 (T134) e US8 cenários 1–4 (T140). */
+/** Spec 002 US1 (T035) e US3 (decoração), com os cenários da Casinha da spec 001 que continuam. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], qualifiers = "w411dp-h3000dp")
 class HouseScreensTest {
@@ -66,9 +64,39 @@ class HouseScreensTest {
     fun feedingRaisesHungerWithGentleFeedback() {
         compose.setContent { SketchbookTheme(reducedMotion = true) { HouseScreen(viewModel = vm()) } }
         compose.waitForText("Alimentar")
+        compose.onNode(hasContentDescription("Musgo está parado")).assertExists()
         compose.onNodeWithText("Alimentar").performClick()
-        compose.awaitCondition { progress().activePet?.vitals?.hunger == 100 }
+        // SC-101: indicador e reação em menos de 1 s.
+        compose.waitUntil(timeoutMillis = 1_000) { progress().activePet?.vitals?.hunger == 100 && compose.countText("100") >= 1 }
         compose.waitForText("+10 XP")
+    }
+
+    @Test
+    fun secondCareWithinThirtyMinutesRaisesTheMeterWithoutXp() {
+        compose.setContent { SketchbookTheme(reducedMotion = true) { HouseScreen(viewModel = vm()) } }
+        compose.waitForText("Brincar")
+        compose.onNodeWithText("Brincar").performClick()
+        compose.awaitCondition { progress().activePet?.vitals?.mood == 95 }
+        compose.onNodeWithText("Brincar").performClick()
+        compose.awaitCondition { progress().activePet?.vitals?.mood == 100 }
+        assertEquals(10, progress().totalXp)
+    }
+
+    @Test
+    fun sleepHoldsUntilAnotherAction() {
+        compose.setContent { SketchbookTheme(reducedMotion = true) { HouseScreen(viewModel = vm()) } }
+        compose.waitForText("Colocar para dormir")
+        compose.onNodeWithText("Colocar para dormir").performClick()
+        compose.awaitCondition { compose.onAllNodes(hasContentDescription("Musgo está dormindo")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Fazer carinho").performClick()
+        compose.awaitCondition { compose.onAllNodes(hasContentDescription("Musgo está dormindo")).fetchSemanticsNodes().isEmpty() }
+        assertEquals(100, progress().activePet?.vitals?.rest?.coerceAtMost(100))
+    }
+
+    @Test
+    fun lowNeedShowsOnlyAGentleInvitation() {
+        assertEquals("Que tal um lanchinho?", HouseViewModel.nudge(com.diariojaque.domain.gamification.PetVitals(75, 50, 75, 75)))
+        assertEquals(null, HouseViewModel.nudge(com.diariojaque.domain.gamification.PetVitals.Initial))
     }
 
     @Test
@@ -91,34 +119,18 @@ class HouseScreensTest {
         compose.waitForText("Escolher")
         compose.onNodeWithText("Escolher").performClick()
         compose.awaitCondition { progress().activePet?.def?.id == 2 }
-        assertEquals(8, compose.countText("Ainda por chegar"))
+        assertEquals(11, compose.countText("Ainda por chegar"))
     }
 
     @Test
     fun thirtyDaysAwayKeepsEverythingAndStaysCalm() {
         grant(4)
-        runBlocking { env.selfCare.equip(1, "wardrobe_flower_crown", Slot.HEAD) }
         env.advance(Duration.ofDays(30))
         runBlocking { env.selfCare.applyDecay(env.time.now()) }
         val p = progress()
         assertEquals(60, p.totalXp)
-        assertEquals("wardrobe_flower_crown", p.activePet?.equipped?.get(Slot.HEAD))
         val v = p.activePet!!.vitals
         assertTrue(listOf(v.mood, v.hunger, v.affection, v.rest).all { it >= 50 })
-    }
-
-    @Test
-    fun wardrobeLockedItemsShowLevelAndWearingUpdatesIllustration() {
-        val vm = vm()
-        compose.setContent { SketchbookTheme(reducedMotion = true) { WardrobeScreen(onBack = {}, viewModel = vm) } }
-        compose.waitForText("Coroa de flores")
-        compose.onNodeWithText("Liberado no nível 2").assertIsDisplayed()
-        compose.onNodeWithText("Liberado no nível 11").assertIsDisplayed()
-        compose.onAllNodes(androidx.compose.ui.test.hasText("Vestir"))[0].performClick()
-        compose.awaitCondition { progress().activePet?.equipped?.get(Slot.HEAD) == "wardrobe_flower_crown" }
-        compose.awaitCondition {
-            compose.onAllNodes(hasContentDescription("vestindo coroa de flores", substring = true)).fetchSemanticsNodes().isNotEmpty()
-        }
     }
 
     @Test
@@ -126,19 +138,17 @@ class HouseScreensTest {
         grant(27) // 405 XP: marcos de 200 e 400.
         val vm = vm()
         compose.setContent { SketchbookTheme(reducedMotion = true) { DecorateScreen(onBack = {}, viewModel = vm) } }
-        compose.waitForText("Luminária de lua")
-        assertTrue(progress().totalXp >= 400)
-        val ids = progress().decor.map { it.itemId }
-        assertTrue("decor_patch_cushion" in ids && "decor_jar_shelf" in ids)
+        compose.waitForText("Velas")
+        val ids = progress().items.map { it.itemId }
+        assertTrue("room_xp_side_table" in ids && "room_xp_chair" in ids)
         compose.onNodeWithText("Chega com 600 XP").assertIsDisplayed()
         // Itens iniciais já vêm arrumados; os novos começam guardados.
-        assertEquals(0.14f, progress().decor.first { it.itemId == "decor_moon_lamp" }.x)
+        assertEquals(0.6f, progress().items.first { it.itemId == "room_xp_candles" }.x)
         compose.onAllNodes(androidx.compose.ui.test.hasText("Colocar"))[0].performClick()
-        compose.awaitCondition { progress().decor.first { it.itemId == "decor_patch_cushion" }.x != null }
-        compose.onNode(hasContentDescription("Mover Luminária de lua para a direita")).performClick()
-        compose.awaitCondition { progress().decor.first { it.itemId == "decor_moon_lamp" }.x == 0.19f }
+        compose.awaitCondition { progress().items.count { it.placed } == 5 }
+        compose.onNode(hasContentDescription("Mover Velas para a direita")).performClick()
+        compose.awaitCondition { progress().items.first { it.itemId == "room_xp_candles" }.x!! > 0.64f }
         compose.onAllNodes(androidx.compose.ui.test.hasText("Guardar"))[0].performClick()
-        compose.awaitCondition { progress().decor.count { it.x == null } == 2 }
-        assertEquals(6, progress().decor.size)
+        compose.awaitCondition { progress().items.count { it.placed } == 4 }
     }
 }

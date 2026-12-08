@@ -2,4 +2,6 @@
 <resources>
     <!-- Só para recursos XML (janela e ícone); o Compose usa core/theme/ColorTokens.kt. -->
     <color name="paper">#F8F3E3</color>
+    <!-- Fundo do ícone de noite, tirado da borda do desenho da lua. -->
+    <color name="icon_night">#404A41</color>
 </resources>

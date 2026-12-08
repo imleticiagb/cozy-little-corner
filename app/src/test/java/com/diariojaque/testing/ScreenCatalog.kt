@@ -20,7 +20,6 @@ import com.diariojaque.feature.house.DecorateScreen
 import com.diariojaque.feature.house.HouseScreen
 import com.diariojaque.feature.house.HouseViewModel
 import com.diariojaque.feature.house.PetCollectionScreen
-import com.diariojaque.feature.house.WardrobeScreen
 import com.diariojaque.feature.media.MediaScreen
 import com.diariojaque.feature.media.MediaViewModel
 import com.diariojaque.feature.settings.SettingsScreen
@@ -67,7 +66,6 @@ fun TestEnv.typicalDayScreens(): List<CatalogScreen> {
         CatalogScreen("Diário", { diaryVm.entries.value?.size == 3 }) { DiaryScreen({}, { _, _ -> }, viewModel = diaryVm) },
         CatalogScreen("Casinha", { house.progress.value?.activePet != null }) { HouseScreen(viewModel = house) },
         CatalogScreen("Coleção", { house.progress.value != null }) { PetCollectionScreen({}, house) },
-        CatalogScreen("Guarda-roupa", { house.progress.value != null }) { WardrobeScreen({}, house) },
         CatalogScreen("Decorar", { house.progress.value != null }) { DecorateScreen({}, house) },
         CatalogScreen("Configurações", { true }) { SettingsScreen({}, settingsVm) },
     )

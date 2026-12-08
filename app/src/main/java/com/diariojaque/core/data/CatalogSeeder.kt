@@ -4,11 +4,11 @@ import androidx.room.withTransaction
 import com.diariojaque.core.database.AppDatabase
 import com.diariojaque.core.datastore.SettingsRepository
 import com.diariojaque.core.time.TodayProvider
-import com.diariojaque.domain.gamification.UnlockCatalog
+import com.diariojaque.domain.gamification.PetCatalog
 
 /**
- * Semeia o catálogo real (não são dados fictícios): os 10 bichinhos, com o primeiro
- * desbloqueado e indicadores em 75, e os itens iniciais de guarda-roupa e decoração.
+ * Semeia o catálogo real (não são dados fictícios): os 13 bichinhos, com o primeiro
+ * desbloqueado e indicadores em 75, e os itens iniciais do quarto.
  * Idempotente: só cria o que falta e depois reconcilia desbloqueios com o XP atual.
  */
 class CatalogSeeder(
@@ -21,7 +21,7 @@ class CatalogSeeder(
         val dao = db.progressDao()
         db.withTransaction {
             val now = time.now()
-            UnlockCatalog.pets.forEach { def ->
+            PetCatalog.pets.forEach { def ->
                 if (dao.pet(def.id) == null) {
                     dao.upsertPet(SelfCareRepository.newPet(def.id, now, unlocked = def.xpRequired == 0, announced = true))
                 }
@@ -30,17 +30,18 @@ class CatalogSeeder(
         selfCare.reconcileUnlocks()
         if (!settings.current().catalogSeeded) {
             // Na primeira abertura, os itens iniciais já vêm arrumados; depois a pessoa muda à vontade.
-            INITIAL_LAYOUT.forEach { (id, position) -> dao.placeItem(id, position.first, position.second) }
+            INITIAL_LAYOUT.forEach { (id, position) -> selfCare.placeItem(id, position.first, position.second) }
             settings.markCatalogSeeded()
         }
     }
 
     companion object {
+        /** Posições iniciais em frações do quarto (centro da base de cada item). */
         val INITIAL_LAYOUT = mapOf(
-            "decor_moon_lamp" to (0.14f to 0.62f),
-            "decor_plant_pot" to (0.86f to 0.6f),
-            "decor_notebook_stack" to (0.8f to 0.86f),
-            "decor_woven_rug" to (0.5f to 0.9f),
+            "room_xp_shelf" to (0.62f to 0.57f),
+            "room_xp_candles" to (0.6f to 0.547f),
+            "room_xp_monstera" to (0.88f to 0.6f),
+            "room_xp_rug" to (0.3f to 0.97f),
         )
     }
 }

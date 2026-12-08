@@ -17,5 +17,4 @@ import kotlinx.serialization.Serializable
 @Serializable data class DiaryEntryEdit(val id: Long? = null, val type: String = "NOTE")
 @Serializable data object House
 @Serializable data object PetCollection
-@Serializable data object Wardrobe
 @Serializable data object Decorate

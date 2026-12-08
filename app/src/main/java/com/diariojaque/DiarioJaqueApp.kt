@@ -7,6 +7,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import com.diariojaque.core.icon.LauncherIcon
 import com.diariojaque.core.media.ImageLoaderFactory
 import com.diariojaque.di.AppContainer
 import kotlinx.coroutines.launch
@@ -38,6 +39,8 @@ class DiarioJaqueApp : Application(), SingletonImageLoader.Factory {
 
         override fun onStop(owner: LifecycleOwner) {
             container.time.stop(this@DiarioJaqueApp)
+            // Fora da tela é o momento seguro de trocar o ícone de dia/noite.
+            LauncherIcon.sync(this@DiarioJaqueApp)
         }
     }
 }

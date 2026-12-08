@@ -443,9 +443,11 @@ Princípio XIV e o registro em `art/README.md` do Princípio XIII.
   sem animar o céu entre os dois estados.
 - **Escala única**: todos os bitmaps de pixel art de uma mesma cena (bichinho, cenário, móveis,
   plantas) MUST usar o mesmo fator inteiro de escala, para que o "pixel" tenha o mesmo tamanho
-  na tela inteira. O fator é o maior inteiro em que o quarto (144 px de largura) cabe inteiro
-  na largura da telinha, com mínimo de 2× (um quadro de 32 px fica com 64 dp em 2× e 96 dp em
-  3×); a sobra vira margem de papel, sem esticar nem cortar.
+  na tela inteira. Na Casinha, a telinha usa 4× e mostra uma janela do quarto que acompanha o
+  bichinho (câmera), sempre dentro do quarto, para que o bichinho fique legível (um quadro de
+  32 px fica com 128 dp). Onde o quarto precisa aparecer inteiro (tela Decorar), o fator é o
+  maior inteiro em que ele cabe, com mínimo de 2×; a sobra vira margem de papel, sem esticar
+  nem cortar.
 - As cores dentro dos bitmaps de pixel art são as originais de cada folha ou pack e não passam
   pela regra de tokens nem pela proibição de #000000 e #FFFFFF; o restante da tela do bichinho
   segue os tokens normalmente.
@@ -541,4 +543,4 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - Complexidade ou exceções MUST ser justificadas e registradas; exceções não registradas são
   consideradas violações.
 
-**Version**: 1.4.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-08
+**Version**: 1.4.1 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-08

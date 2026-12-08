@@ -56,6 +56,11 @@ dúvidas de produto foram resolvidas no `/speckit-clarify` (spec, seção Clarif
 
 ## R4. Escala da cena (FR-104 a FR-106)
 
+> **Atualização 2026-12-08**: com o quarto inteiro a 2×, o gato da Elthen (desenho de ~12 px)
+> ficou pequeno demais. A Casinha passou a usar uma câmera a 4× que acompanha o bichinho
+> (`Camera`, contracts/domain-rules.md); o cartão da Início usa a mesma câmera numa faixa de
+> 44 px de altura. A regra abaixo continua valendo para a tela Decorar.
+
 - **Decisão**: função pura `SceneScale.fit(availableWidthDp: Int, roomWidthPx: Int = 144):
   Int = max(2, availableWidthDp / roomWidthPx)`. Se a largura disponível não comportar 2×
   (< 288 dp), a telinha rola na horizontal dentro do aparelho em vez de reduzir a escala;

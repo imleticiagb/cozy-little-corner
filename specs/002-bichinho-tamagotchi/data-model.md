@@ -68,8 +68,8 @@ novo" da migração não muda nenhum nome hoje; ela existe para o caso de a list
 |---|---|---|
 | Gato (Elthen) | 32 × 32 | IDLE 4, IDLE_ALT 4, GROOM 4, GROOM 4, WALK 8, WALK 8, SLEEP 4, PAW 6, JUMP 7, SCARED 8 |
 | 8 do pacote `bichinhos_sprites` | 32 × 32 | IDLE 4, WALK 6, SLEEP 4, HAPPY 4 |
-| ToffeeCraft gatos | 32 × 32 | IDLE 4, CRY 2, SLEEP 4 |
-| ToffeeCraft coelho | 32 × 32 | IDLE 8 |
+| ToffeeCraft gatos | 64 × 64 | IDLE 4, CRY 2, SLEEP 4 (a folha preta ganha 4 px transparentes no topo para alinhar à grade) |
+| ToffeeCraft coelho | 32 × 32 | WALK 8 (pulando; conferido na imagem) |
 | ToffeeCraft golden | 64 × 64 | WALK 10 |
 
 `SCARED` e `CRY` existem no modelo só para que o teste prove que nunca são escolhidos.

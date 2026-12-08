@@ -11,14 +11,16 @@ import com.diariojaque.core.time.TodayProvider
 import com.diariojaque.domain.gamification.CareAction
 import com.diariojaque.domain.gamification.CareRules
 import com.diariojaque.domain.gamification.LevelCalculator
+import com.diariojaque.domain.gamification.PetCatalog
 import com.diariojaque.domain.gamification.PetDecay
 import com.diariojaque.domain.gamification.PetVitals
 import com.diariojaque.domain.gamification.RewardDecision
-import com.diariojaque.domain.gamification.Slot
+import com.diariojaque.domain.gamification.RoomCatalog
 import com.diariojaque.domain.gamification.UnlockCatalog
 import com.diariojaque.domain.gamification.XpGrantRecord
 import com.diariojaque.domain.gamification.XpPolicy
 import com.diariojaque.domain.gamification.XpSource
+import com.diariojaque.domain.pixel.RoomBounds
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import java.time.Instant
@@ -51,8 +53,7 @@ class SelfCareRepository(
             xpForNextLevel = forNext,
             activePet = states.firstOrNull { it.def.id == prefs.activePetId && it.unlocked } ?: states.firstOrNull { it.unlocked },
             pets = states,
-            unlockedWardrobe = items.filter { it.kind == ItemKind.WARDROBE }.map { it.itemId }.toSet(),
-            decor = items.filter { it.kind == ItemKind.DECOR }.map { PlacedDecor(it.itemId, it.placedX, it.placedY) },
+            items = items.map { PlacedRoomItem(it.itemId, it.placedX, it.placedY) },
         )
     }
 
@@ -72,8 +73,8 @@ class SelfCareRepository(
                 dao.insertGrant(XpGrantEntity(source = source, sourceKey = key, localDate = today, amount = decision.amount, grantedAt = now))
                 val after = before + decision.amount
                 val unlocks = UnlockCatalog.newUnlocks(before, after)
-                applyUnlocks(unlocks.pets, unlocks.wardrobe, unlocks.decor, now)
-                RewardOutcome(decision, after, unlocks.pets, unlocks.wardrobe + unlocks.decor)
+                applyUnlocks(unlocks.pets, unlocks.items, now)
+                RewardOutcome(decision, after, unlocks.pets, unlocks.items)
             }
         }
     }
@@ -100,11 +101,9 @@ class SelfCareRepository(
     /** Garante que todo limiar já atingido está desbloqueado (seed e recuperação). */
     suspend fun reconcileUnlocks() = db.withTransaction {
         val total = dao.totalXp()
-        val level = LevelCalculator.level(total)
         applyUnlocks(
-            pets = UnlockCatalog.petsUnlockedAt(total).toList(),
-            wardrobe = UnlockCatalog.wardrobeUnlockedAt(level).toList(),
-            decor = UnlockCatalog.decorUnlockedAt(total).toList(),
+            pets = PetCatalog.unlockedAt(total).sorted(),
+            items = UnlockCatalog.itemsUnlockedAt(total).toList(),
             now = time.now(),
             announce = false,
         )
@@ -127,35 +126,20 @@ class SelfCareRepository(
         return Result.success(Unit)
     }
 
-    /** Veste ([itemId] não nulo) ou retira a peça da posição [slot] (FR-070). */
-    suspend fun equip(petId: Int, itemId: String?, slot: Slot): Result<Unit> = db.withTransaction {
-        val pet = dao.pet(petId)
-        if (pet?.unlockedAt == null) return@withTransaction Result.failure(IllegalStateException("Bichinho bloqueado."))
-        if (itemId != null) {
-            val def = UnlockCatalog.wardrobeItem(itemId)
-            val unlocked = dao.item(itemId)
-            if (def == null || unlocked == null || def.slot != slot) {
-                return@withTransaction Result.failure(IllegalArgumentException("Esta peça ainda não está disponível."))
-            }
-        }
-        dao.upsertPet(
-            when (slot) {
-                Slot.HEAD -> pet.copy(equippedHead = itemId)
-                Slot.NECK -> pet.copy(equippedNeck = itemId)
-                Slot.BODY -> pet.copy(equippedBody = itemId)
-            },
-        )
-        Result.success(Unit)
-    }
-
-    /** Posiciona (0..1) ou guarda (`null`) um item de decoração liberado (FR-072). */
-    suspend fun placeDecor(itemId: String, x: Float?, y: Float?): Result<Unit> {
-        val item = dao.item(itemId)
-        if (item == null || item.kind != ItemKind.DECOR) return Result.failure(IllegalArgumentException("Item não liberado."))
+    /**
+     * Coloca (frações 0..1 do quarto) ou guarda (`null`) um item liberado (FR-122). A posição é
+     * levada para dentro da área do item (chão ou parede) antes de gravar.
+     */
+    suspend fun placeItem(itemId: String, x: Float?, y: Float?): Result<Unit> {
+        val def = RoomCatalog.item(itemId)
+        if (def == null || dao.item(itemId) == null) return Result.failure(IllegalArgumentException("Item não liberado."))
         if ((x == null) != (y == null)) return Result.failure(IllegalArgumentException("Posição incompleta."))
-        dao.placeItem(itemId, x?.coerceIn(0f, 1f), y?.coerceIn(0f, 1f))
+        val position = if (x != null && y != null) RoomBounds.clamp(def.area, x, y) else null
+        dao.placeItem(itemId, position?.first, position?.second)
         return Result.success(Unit)
     }
+
+    suspend fun removeItem(itemId: String): Result<Unit> = placeItem(itemId, null, null)
 
     suspend fun markUnlockAnnounced(id: Int) {
         dao.pet(id)?.let { dao.upsertPet(it.copy(unlockAnnounced = true)) }
@@ -168,8 +152,7 @@ class SelfCareRepository(
 
     private suspend fun applyUnlocks(
         pets: List<Int>,
-        wardrobe: List<String>,
-        decor: List<String>,
+        items: List<String>,
         now: Instant,
         announce: Boolean = true,
     ) {
@@ -181,10 +164,7 @@ class SelfCareRepository(
                 dao.upsertPet(existing.copy(unlockedAt = now, decayAnchorAt = now, unlockAnnounced = !announce))
             }
         }
-        dao.insertItems(
-            wardrobe.map { UnlockedItemEntity(it, ItemKind.WARDROBE, now) } +
-                decor.map { UnlockedItemEntity(it, ItemKind.DECOR, now) },
-        )
+        dao.insertItems(items.map { UnlockedItemEntity(it, ItemKind.ROOM, now) })
     }
 
     companion object {
@@ -192,7 +172,7 @@ class SelfCareRepository(
 
         fun newPet(id: Int, now: Instant, unlocked: Boolean, announced: Boolean = true) = PetStateEntity(
             petId = id,
-            name = UnlockCatalog.pet(id).defaultName,
+            name = PetCatalog.pet(id).defaultName,
             unlockedAt = if (unlocked) now else null,
             unlockAnnounced = announced,
             mood = PetVitals.START,
@@ -209,14 +189,9 @@ private fun PetStateEntity.vitals() = PetVitals(mood, hunger, affection, rest)
 private fun PetStateEntity.withVitals(v: PetVitals) = copy(mood = v.mood, hunger = v.hunger, affection = v.affection, rest = v.rest)
 
 private fun PetStateEntity.toState() = PetState(
-    def = UnlockCatalog.pet(petId),
+    def = PetCatalog.pet(petId),
     name = name,
     unlocked = unlockedAt != null,
     unlockAnnounced = unlockAnnounced,
     vitals = vitals(),
-    equipped = buildMap {
-        equippedHead?.let { put(Slot.HEAD, it) }
-        equippedNeck?.let { put(Slot.NECK, it) }
-        equippedBody?.let { put(Slot.BODY, it) }
-    },
 )

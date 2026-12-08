@@ -25,7 +25,7 @@ import com.diariojaque.core.theme.components.SketchText
 import com.diariojaque.di.AppContainer
 import com.diariojaque.domain.gamification.DenyReason
 import com.diariojaque.domain.gamification.RewardDecision
-import com.diariojaque.domain.gamification.UnlockCatalog
+import com.diariojaque.domain.gamification.PetCatalog
 import com.diariojaque.domain.time.DateFormats
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -49,7 +49,7 @@ inline fun <reified VM : ViewModel> appViewModel(key: String? = null, crossinlin
  */
 fun rewardMessage(outcome: RewardOutcome?, zone: ZoneId = ZoneId.systemDefault()): String? {
     outcome ?: return null
-    val unlocked = outcome.newPets.firstOrNull()?.let { UnlockCatalog.pet(it).defaultName }
+    val unlocked = outcome.newPets.firstOrNull()?.let { PetCatalog.pet(it).defaultName }
     return when (val d = outcome.decision) {
         is RewardDecision.Grant ->
             if (unlocked != null) "+${d.amount} XP · $unlocked chegou para morar na Casinha" else "+${d.amount} XP"

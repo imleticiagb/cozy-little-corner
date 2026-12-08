@@ -41,6 +41,8 @@ data class PaperPalette(
     val scrim: Color,
     /** Cena noturna dos estados vazios: igual nos dois temas. */
     val nightBackground: Color,
+    /** Fundo da telinha do aparelho do bichinho (mist no claro; constituição "Tela do bichinho"). */
+    val deviceScreen: Color,
     val nightInk: Color,
     val grainAlpha: Float,
     val isDark: Boolean,
@@ -89,6 +91,7 @@ val LightPaperPalette = PaperPalette(
     pencil = SketchColors.Graphite,
     scrim = SketchColors.Charcoal.copy(alpha = 0.32f),
     nightBackground = SketchColors.Charcoal,
+    deviceScreen = SketchColors.Mist,
     nightInk = SketchColors.Moonlight,
     grainAlpha = 0.04f,
     isDark = false,
@@ -121,6 +124,7 @@ val DarkPaperPalette = PaperPalette(
     pencil = SketchColors.Stone,
     scrim = SketchColors.Charcoal.copy(alpha = 0.6f),
     nightBackground = SketchColors.Charcoal,
+    deviceScreen = SketchColors.Moss,
     nightInk = SketchColors.Moonlight,
     grainAlpha = 0.05f,
     isDark = true,

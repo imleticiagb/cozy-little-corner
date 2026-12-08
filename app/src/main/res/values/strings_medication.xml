@@ -3,7 +3,7 @@
     <!-- Revisado contra FR-017 e o Princípio X: nenhum texto sugere medicamento, dose,
          horário, intervalo ou mudança de tratamento. -->
     <string name="medication_title">Medicamentos</string>
-    <string name="medication_disclaimer">O Diário Jaque é apenas um organizador pessoal. Ele não recomenda medicamentos, doses ou horários e não substitui a orientação de profissionais de saúde.</string>
+    <string name="medication_disclaimer">O cozy little corner é apenas um organizador pessoal. Ele não recomenda medicamentos, doses ou horários e não substitui a orientação de profissionais de saúde.</string>
     <string name="medication_empty">Nenhum medicamento anotado para este dia.</string>
     <string name="medication_add">Anotar medicamento</string>
     <string name="medication_new_title">Novo medicamento</string>

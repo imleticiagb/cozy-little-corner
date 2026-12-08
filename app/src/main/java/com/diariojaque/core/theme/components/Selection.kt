@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextDecoration
 import com.diariojaque.R
 import com.diariojaque.core.theme.PencilPath
 import com.diariojaque.core.theme.SketchTheme
@@ -37,9 +38,12 @@ fun SketchCheckbox(
     modifier: Modifier = Modifier,
     seed: Int = label.hashCode(),
     enabled: Boolean = true,
+    /** Risca o texto quando marcado, como um to-do feito. */
+    strikeWhenChecked: Boolean = false,
 ) {
     val palette = SketchTheme.palette
     val stroke = SketchTheme.sizes.pencilStroke
+    val struck = strikeWhenChecked && checked
     Row(
         modifier = modifier
             .defaultMinSize(minHeight = SketchTheme.sizes.touchTarget)
@@ -62,7 +66,8 @@ fun SketchCheckbox(
         }
         SketchText(
             label,
-            color = palette.textPrimary,
+            style = if (struck) SketchTheme.typography.body16.copy(textDecoration = TextDecoration.LineThrough) else SketchTheme.typography.body16,
+            color = if (struck) palette.textSecondary else palette.textPrimary,
             modifier = Modifier.weight(1f, fill = false),
         )
     }

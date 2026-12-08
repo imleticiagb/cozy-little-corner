@@ -2,28 +2,9 @@ package com.diariojaque.domain.gamification
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.CsvSource
 import org.junit.jupiter.api.Test
 
 class LevelAndUnlockTest {
-
-    @ParameterizedTest
-    @CsvSource("0,1,1,2,4", "149,2,1,3,4", "150,2,2,3,4", "400,5,3,6,6", "1350,14,10,12,10", "1600,17,10,12,12")
-    fun contractTable(xp: Int, level: Int, pets: Int, wardrobe: Int, decor: Int) {
-        assertEquals(level, LevelCalculator.level(xp))
-        assertEquals(pets, UnlockCatalog.petsUnlockedAt(xp).size)
-        assertEquals(wardrobe, UnlockCatalog.wardrobeUnlockedAt(LevelCalculator.level(xp)).size)
-        assertEquals(decor, UnlockCatalog.decorUnlockedAt(xp).size)
-    }
-
-    @Test
-    fun catalogSizes() {
-        assertEquals(10, UnlockCatalog.pets.size)
-        assertEquals(12, UnlockCatalog.wardrobe.size)
-        assertEquals(12, UnlockCatalog.decor.size)
-        assertEquals((0..9).map { it * 150 }, UnlockCatalog.pets.map { it.xpRequired })
-    }
 
     @Test
     fun progressInLevel() {
@@ -34,14 +15,15 @@ class LevelAndUnlockTest {
     fun newUnlocksOnlyReportsCrossedThresholds() {
         val unlocks = UnlockCatalog.newUnlocks(140, 210)
         assertEquals(listOf(2), unlocks.pets)
-        // 140 XP já é nível 2 (suéter de musgo liberado); 210 XP é nível 3: só o gorro é novo.
-        assertEquals(listOf("wardrobe_wool_hat"), unlocks.wardrobe)
-        assertEquals(listOf("decor_patch_cushion"), unlocks.decor)
+        // 140 XP já é nível 2 (samambaia liberada); 210 XP é nível 3 e passa de 200 XP.
+        assertEquals(listOf("room_xp_side_table", "room_lv_mouse_toy"), unlocks.items)
         assertTrue(UnlockCatalog.newUnlocks(10, 20).isEmpty)
     }
 
     @Test
-    fun afterCollectionCompleteNoMorePets() {
-        assertTrue(UnlockCatalog.newUnlocks(1400, 1600).pets.isEmpty())
+    fun nothingUnlockedTwice() {
+        val all = (0..1900 step 10).zipWithNext().flatMap { (a, b) -> UnlockCatalog.newUnlocks(a, b).items }
+        assertEquals(all.size, all.toSet().size)
+        assertEquals(24 - 6, all.size) // 6 itens já liberados com 0 XP
     }
 }

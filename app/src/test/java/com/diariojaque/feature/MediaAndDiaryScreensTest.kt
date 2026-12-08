@@ -168,4 +168,22 @@ class MediaAndDiaryScreensTest {
         assertNull(updated.notebook)
         assertEquals(today.minusDays(5), updated.date)
     }
+
+    /** Lista como to-do: os itens aparecem no cartão e marcam direto dali. */
+    @Test
+    fun listItemsAreCheckableFromTheCard() {
+        runBlocking {
+            env.diary.save(DiaryInput(type = DiaryEntryType.LIST, title = "Mercado", items = listOf(ListItemInput(text = "Pão"), ListItemInput(text = "Mel"))))
+        }
+        val vm = DiaryViewModel(env.diary, env.time)
+        compose.setContent {
+            SketchbookTheme(reducedMotion = true) { DiaryScreen(onCreate = {}, onOpen = { _, _ -> }, viewModel = vm) }
+        }
+        compose.waitForText("Mel")
+        compose.waitForText("0 de 2 itens", substring = true)
+        compose.onNodeWithText("Pão").performClick()
+        compose.waitForText("1 de 2 itens", substring = true)
+        val items = runBlocking { env.diary.entries(DiaryQuery()).first().single().items }
+        assertEquals(listOf(true, false), items.map { it.done })
+    }
 }

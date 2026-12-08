@@ -11,6 +11,7 @@ import com.diariojaque.domain.diary.DiaryFilter
 import com.diariojaque.domain.diary.DiaryQuery
 import com.diariojaque.domain.gamification.XpSource
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 import java.time.LocalTime
@@ -33,6 +34,8 @@ data class DiaryEntrySummary(
     val entry: DiaryEntryEntity,
     val itemCount: Int,
     val doneCount: Int,
+    /** Itens da lista, em ordem (vazio para notas e lembretes). */
+    val items: List<DiaryChecklistItemEntity> = emptyList(),
 ) {
     val completed: Boolean get() = DiaryFilter.isCompleted(entry.type, entry.completed, itemCount, doneCount)
 }
@@ -51,10 +54,12 @@ class DiaryRepository(
 ) {
     private val dao = db.diaryDao()
 
-    fun entries(query: DiaryQuery): Flow<List<DiaryEntrySummary>> = dao.observeEntries(query.day).map { rows ->
-        rows.map { DiaryEntrySummary(it.entry, it.itemCount, it.doneCount) }
-            .filter { DiaryFilter.matches(query, it.entry.type, it.entry.effectiveDate, it.completed) }
-    }
+    fun entries(query: DiaryQuery): Flow<List<DiaryEntrySummary>> =
+        combine(dao.observeEntries(query.day), dao.observeVisibleItems()) { rows, items ->
+            val byEntry = items.groupBy { it.entryId }
+            rows.map { DiaryEntrySummary(it.entry, it.itemCount, it.doneCount, byEntry[it.entry.id].orEmpty()) }
+                .filter { DiaryFilter.matches(query, it.entry.type, it.entry.effectiveDate, it.completed) }
+        }
 
     fun daysWithEntries(month: YearMonth): Flow<Set<LocalDate>> =
         dao.observeDaysWithEntries(month.atDay(1), month.atEndOfMonth()).map { it.toSet() }

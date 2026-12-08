@@ -42,6 +42,15 @@ android {
         }
     }
 
+    // Cenários de teste usados tanto no Robolectric quanto no aparelho (ex.: migração 1 → 2).
+    sourceSets {
+        getByName("test").kotlin.directories.add("src/sharedTest/java")
+        getByName("androidTest").kotlin.directories.add("src/sharedTest/java")
+        // MigrationTestHelper no Robolectric lê os esquemas exportados dos assets do app; por isso
+        // eles entram só no build debug (nunca no release nem no smoke).
+        getByName("debug").assets.directories.add("$projectDir/schemas")
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true

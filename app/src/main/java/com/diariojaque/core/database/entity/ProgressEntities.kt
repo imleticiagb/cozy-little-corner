@@ -22,7 +22,7 @@ data class XpGrantEntity(
     @ColumnInfo(name = "granted_at") val grantedAt: Instant,
 )
 
-/** data-model.md §6 PetStateEntity. */
+/** data-model.md §6 PetStateEntity (spec 002: sem colunas de roupa; `pet_id` 1–13). */
 @Entity(tableName = "pet_state")
 data class PetStateEntity(
     @PrimaryKey @ColumnInfo(name = "pet_id") val petId: Int,
@@ -34,14 +34,15 @@ data class PetStateEntity(
     val affection: Int,
     val rest: Int,
     @ColumnInfo(name = "decay_anchor_at") val decayAnchorAt: Instant,
-    @ColumnInfo(name = "equipped_head") val equippedHead: String? = null,
-    @ColumnInfo(name = "equipped_neck") val equippedNeck: String? = null,
-    @ColumnInfo(name = "equipped_body") val equippedBody: String? = null,
 )
 
-enum class ItemKind { WARDROBE, DECOR }
+/** Todos os itens liberados são itens do quarto (spec 002, data-model.md `UnlockedItemEntity.kind`). */
+enum class ItemKind { ROOM }
 
-/** data-model.md §6 UnlockedItemEntity. */
+/**
+ * data-model.md §6 UnlockedItemEntity. `placed_x`/`placed_y` são frações 0..1 da largura e da
+ * altura do quarto (144 × 256 px), dentro da área do item; `null` = guardado.
+ */
 @Entity(tableName = "unlocked_item")
 data class UnlockedItemEntity(
     @PrimaryKey @ColumnInfo(name = "item_id") val itemId: String,

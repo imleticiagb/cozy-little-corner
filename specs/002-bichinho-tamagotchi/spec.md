@@ -22,7 +22,7 @@ substituído.
 ### Session 2026-12-07
 
 - Q: Quando o quarto e o gatinho não cabem juntos na telinha no tamanho mínimo, qual regra
-  cede? → A: Mesmo pixel na cena toda, no maior tamanho inteiro que couber (2× ou 3×); o mínimo
+  cede? (substituída em 2026-12-08, ver abaixo) → A: Mesmo pixel na cena toda, no maior tamanho inteiro que couber (2× ou 3×); o mínimo
   de 4× da constituição dá lugar a essa regra (requer emenda da constituição).
 - Q: O que acontece com a coleção de bichinhos liberados a cada 150 XP? → A: Coleção de 13
   bichinhos em pixel art: o gato da Elthen como primeiro, os 4 da ToffeeCraft (2 gatos, coelho,
@@ -33,6 +33,28 @@ substituído.
 - Q: O que acontece com o guarda-roupa e com as roupas já vestidas? → A: O guarda-roupa sai;
   cada nível passa a liberar um item de decoração ou brinquedo dos packs, e as roupas já
   ganhas viram itens equivalentes do quarto, sem perder nível nem XP.
+
+### Session 2026-12-08
+
+- Q: O gatinho cinza ficou pequeno demais com o quarto inteiro a 2×; como aumentar? → A: Câmera
+  que segue o bichinho: a telinha da Casinha mostra um pedaço do quarto ampliado 4× e desliza
+  acompanhando o bichinho; o quarto inteiro aparece na tela Decorar.
+- Q: A tigela ficou maior que o gatinho; como acertar? → A: Bichinhos e objetos ficam
+  proporcionais ao gato cinza (12 px de altura). Folhas desenhadas em outra escala (ToffeeCraft
+  e os 8 bichinhos de IA) entram reduzidas por um fator próprio; cada pixel da folha continua
+  um bloco duro, só que menor. A tigela passa a ser a pequena do pacote.
+- Q: A casca de ovo em volta da telinha deve ficar? → A: Não; a telinha aparece sozinha, com
+  borda fina.
+- Q: Onde entram os desenhos de referência? → A: Também numa tela de carregamento ao abrir o
+  app (um dos quatro, sorteado), além dos lugares de FR-130.
+- Q: Como ver as listas do Diário? → A: Como to-do: o cartão da lista mostra os itens com
+  caixa de marcar, e marcar ali conta como concluir o item.
+- Q: Os bichinhos podem ser maiores? → A: Sim, todos 1,25× (gato cinza com 15 px), mantendo a
+  proporção entre eles; tigela e brinquedo acompanham.
+- Q: Qual o nome do app? → A: "cozy little corner" (só o nome exibido; o pacote continua o mesmo
+  para não perder os dados).
+- Q: E o ícone? → A: Os desenhos de referência, trocando pelo relógio como o quarto: perfil com
+  galhadas das 06:00 às 17:59 e a figura abraçando a lua das 18:00 às 05:59.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -230,12 +252,13 @@ origem; é pequeno e não bloqueia nada.
 - **FR-104**: Toda a pixel art de uma cena (quarto, bichinho, tigela, brinquedos, decoração) MUST
   ser exibida com o mesmo tamanho de pixel na tela, ampliada por um número inteiro de vezes e sem
   borrão.
-- **FR-105**: O quarto MUST caber inteiro na largura disponível da telinha; o espaço que sobra
-  MUST ser margem de papel, sem esticar nem cortar o quarto. Exceção: se a largura útil for
-  menor que o quarto a 2×, a telinha rola na horizontal, sem cortar nem reduzir o quarto.
-- **FR-106**: A escala da cena MUST ser o maior número inteiro de vezes em que o quarto cabe
-  inteiro na largura da telinha, com mínimo de 2× (gatinho com 64 dp em 2×, 96 dp em 3×); o
-  gatinho, a tigela, os brinquedos e a decoração MUST usar a mesma escala do quarto.
+- **FR-105**: Na Casinha, a telinha MUST mostrar uma janela do quarto ampliada 4× que acompanha
+  o bichinho (câmera), sempre dentro dos limites do quarto e sem esticar nem borrar; na tela
+  Decorar e no cartão da Início, o quarto (ou o recorte do cartão) aparece na maior escala
+  inteira que cabe, com mínimo de 2×.
+- **FR-106**: Dentro de cada cena, o bichinho, a tigela, os brinquedos e a decoração MUST usar a
+  mesma escala do quarto. Na Casinha a escala é 4× (um quadro de 32 px fica com 128 dp); a
+  janela da câmera tem a largura útil da telinha dividida por 4, até o quarto inteiro.
 
 #### Bichinho e animações
 
@@ -410,7 +433,7 @@ origem; é pequeno e não bloqueia nada.
   português do Brasil e sem culpa ou pressão.
 - A constituição (Princípio XVI e "Tela do bichinho") ainda pede escala mínima de 4×, folhas de
   sprites no mesmo formato da do gato para novos bichinhos e nenhuma arte de IA além dos dois
-  quartos; ela precisa de emenda para FR-106, FR-119 e FR-119b antes da implementação.
+  quartos; ela foi emendada para FR-105, FR-106, FR-119 e FR-119b (v1.4.0 e v1.4.1).
 - Os 8 sprites do pacote "bichinhos_sprites" (32×32 px por quadro; linhas parado, andando,
   dormindo e feliz) entram em `art/` com o registro de origem em `art/README.md`.
 - O APK é só para uso pessoal (constituição, Princípio XIV), então a tela de créditos não

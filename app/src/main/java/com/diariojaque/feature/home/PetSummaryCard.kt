@@ -3,9 +3,7 @@ package com.diariojaque.feature.home
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,9 +13,15 @@ import com.diariojaque.core.theme.SketchTheme
 import com.diariojaque.core.theme.components.PencilStrokeCard
 import com.diariojaque.core.theme.components.SketchText
 import com.diariojaque.core.theme.components.SoftMeter
-import com.diariojaque.feature.house.PetIllustration
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.diariojaque.domain.pixel.Camera
+import com.diariojaque.domain.pixel.SceneScale
+import com.diariojaque.feature.house.HouseScene
 
-/** Cartão do bichinho ativo: ilustração, nome, nível e XP no nível (FR-004, RF02). */
+/** Altura, em pixels da arte, do recorte do quarto no cartão (FR-118). */
+private const val CARD_HEIGHT_PX = 44
+
+/** Cartão do bichinho ativo: o bichinho parado num recorte do quarto, nome, nível e XP (FR-118). */
 @Composable
 fun PetSummaryCard(progress: Progress, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val pet = progress.activePet ?: return
@@ -28,9 +32,18 @@ fun PetSummaryCard(progress: Progress, onOpen: () -> Unit, modifier: Modifier = 
             .semantics(mergeDescendants = true) {},
         seed = pet.def.id,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x2)) {
-            PetIllustration(pet = pet, modifier = Modifier.size(SketchTheme.sizes.illustrationSmall))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.half)) {
+        Column(verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x1)) {
+            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                // Recorte do quarto que acompanha o bichinho, na escala da Casinha (FR-118).
+                val width = ((maxWidth.value.toInt()) / Camera.SCALE).coerceAtMost(SceneScale.ROOM_WIDTH_PX)
+                HouseScene(
+                    pet = pet,
+                    items = progress.items,
+                    scale = Camera.SCALE,
+                    viewport = width to CARD_HEIGHT_PX,
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.half)) {
                 SketchText(pet.name, style = SketchTheme.typography.title25)
                 SketchText("Nível ${progress.level}", style = SketchTheme.typography.label13, color = SketchTheme.palette.textSecondary)
                 SoftMeter(

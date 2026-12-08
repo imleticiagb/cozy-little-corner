@@ -95,6 +95,7 @@ fun DiaryScreen(
                 summary = summary,
                 onOpen = { onOpen(summary.entry.id, summary.entry.type) },
                 onToggleReminder = { viewModel.toggleReminder(summary) },
+                onToggleItem = viewModel::toggleItem,
                 onDelete = { viewModel.delete(summary.entry.id) },
             )
         }
@@ -103,7 +104,13 @@ fun DiaryScreen(
 }
 
 @Composable
-private fun EntryCard(summary: DiaryEntrySummary, onOpen: () -> Unit, onToggleReminder: () -> Unit, onDelete: () -> Unit) {
+private fun EntryCard(
+    summary: DiaryEntrySummary,
+    onOpen: () -> Unit,
+    onToggleReminder: () -> Unit,
+    onToggleItem: (Long, Boolean) -> Unit,
+    onDelete: () -> Unit,
+) {
     val e = summary.entry
     val meta = buildList {
         add(e.type.label)
@@ -128,6 +135,17 @@ private fun EntryCard(summary: DiaryEntrySummary, onOpen: () -> Unit, onToggleRe
                     SketchText(e.title, style = SketchTheme.typography.title25)
                 }
                 e.body?.let { SketchText(it, maxLines = 3) }
+                // Lista como to-do: cada item marca e desmarca direto daqui.
+                summary.items.forEach { item ->
+                    SketchCheckbox(
+                        checked = item.done,
+                        onCheckedChange = { onToggleItem(item.id, it) },
+                        label = item.text,
+                        modifier = Modifier.fillMaxWidth(),
+                        seed = item.id.toInt(),
+                        strikeWhenChecked = true,
+                    )
+                }
             }
             SketchIconButton(R.drawable.ic_delete, contentDescription = "Excluir ${e.title}", onClick = onDelete)
         }

@@ -24,11 +24,11 @@ import com.diariojaque.core.database.entity.WaterLogEntity
 import com.diariojaque.core.database.entity.XpGrantEntity
 
 /**
- * Banco v1 (data-model.md). Toda mudança de esquema exige `Migration(n, n+1)` escrita à mão e
+ * Banco v2 (data-model.md; spec 002 data-model.md §1). Toda mudança de esquema exige `Migration(n, n+1)` escrita à mão e
  * teste com `MigrationTestHelper`; `fallbackToDestructiveMigration` é proibido (Princípio IV).
  */
 @Database(
-    version = 1,
+    version = 2,
     exportSchema = true,
     entities = [
         MedicationEntity::class, MedicationScheduleEntity::class, MedicationLogEntity::class,
@@ -50,6 +50,8 @@ abstract class AppDatabase : RoomDatabase() {
         const val NAME = "diario_jaque.db"
 
         fun build(context: Context): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, NAME).build()
+            Room.databaseBuilder(context, AppDatabase::class.java, NAME)
+                .addMigrations(MIGRATION_1_2)
+                .build()
     }
 }

@@ -81,6 +81,13 @@ class DiaryViewModel(
         }
     }
 
+    /** Marca ou desmarca um item direto do cartão da lista (to-do). */
+    fun toggleItem(itemId: Long, done: Boolean) {
+        viewModelScope.launch {
+            _message.value = rewardMessage(repository.setItemDone(itemId, done), time.zone())
+        }
+    }
+
     fun delete(id: Long) {
         viewModelScope.launch { _undo.value = repository.delete(id) }
     }

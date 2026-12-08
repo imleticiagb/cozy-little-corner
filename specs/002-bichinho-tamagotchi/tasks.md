@@ -38,10 +38,10 @@ fecha a verificação.
 
 **Purpose**: levar as artes de `art/` para o APK e registrar as decisões técnicas.
 
-- [ ] T001 Criar `tools/art/sync_pixel_art.py` (research.md §R2): copia quartos, folhas de bichinhos, folhas dos packs e plantas Kelano 32 px usadas para `AR/drawable-nodpi/px_*.png`; converte as 4 referências em `AR/drawable-nodpi/ref_*.webp` (qualidade 85, lado maior 720 px); gera `D/pixel/PixelSheetSizes.kt` com largura/altura de cada folha; falha se um arquivo de origem não tiver entrada em `art/README.md`; modo `--check` só compara
-- [ ] T002 Rodar `python3 tools/art/sync_pixel_art.py` e versionar `AR/drawable-nodpi/px_*.png`, `AR/drawable-nodpi/ref_*.webp` e `D/pixel/PixelSheetSizes.kt`; confirmar com `--check` sem diferenças
-- [ ] T003 [P] Escrever `docs/adr/0009-pixel-art-canvas.md` (research.md §R1–R4: um `Canvas`, `FilterQuality.None`, `drawable-nodpi`, escala inteira ≥ 2×)
-- [ ] T004 [P] Escrever `docs/adr/0010-migracao-colecao-pixel.md` (research.md §R7, §R8, §R12: migração 1→2, ids por posição, catálogo do quarto)
+- [X] T001 Criar `tools/art/sync_pixel_art.py` (research.md §R2): copia quartos, folhas de bichinhos, folhas dos packs e plantas Kelano 32 px usadas para `AR/drawable-nodpi/px_*.png`; converte as 4 referências em `AR/drawable-nodpi/ref_*.webp` (qualidade 85, lado maior 720 px); gera `D/pixel/PixelSheetSizes.kt` com largura/altura de cada folha; falha se um arquivo de origem não tiver entrada em `art/README.md`; modo `--check` só compara
+- [X] T002 Rodar `python3 tools/art/sync_pixel_art.py` e versionar `AR/drawable-nodpi/px_*.png`, `AR/drawable-nodpi/ref_*.webp` e `D/pixel/PixelSheetSizes.kt`; confirmar com `--check` sem diferenças
+- [X] T003 [P] Escrever `docs/adr/0009-pixel-art-canvas.md` (research.md §R1–R4: um `Canvas`, `FilterQuality.None`, `drawable-nodpi`, escala inteira ≥ 2×)
+- [X] T004 [P] Escrever `docs/adr/0010-migracao-colecao-pixel.md` (research.md §R7, §R8, §R12: migração 1→2, ids por posição, catálogo do quarto)
 
 ---
 
@@ -55,32 +55,32 @@ usadas por US1 e US3).
 
 ### Regras puras (`:domain`)
 
-- [ ] T005 [P] Criar `D/pixel/SpriteSheet.kt` com `ClipKind`, `SpriteClip`, `SpriteSheet`, `ArtPoint` e `ArtRect` (contracts/domain-rules.md, seção SpriteSheet)
-- [ ] T006 Criar `D/pixel/SpriteSheets.kt` com as 13 folhas e suas linhas conforme data-model.md §3 "Folhas de sprites" (gato Elthen 10 linhas; 8 do pacote `bichinhos_sprites`; gatos, coelho e golden da ToffeeCraft com seus tamanhos de quadro); conferir pela imagem os quadros do coelho e do golden e corrigir data-model.md §3 "Folhas de sprites" se forem diferentes
-- [ ] T007 [P] Criar `D/pixel/PixelAtlas.kt` com o recorte (`ArtRect`) de cada um dos 24 itens do quarto, da tigela com ração e do novelo nas folhas dos packs (data-model.md §3 "Quarto"; itens das ações)
-- [ ] T008 [P] Criar `D/pixel/SceneScale.kt` (`fit(availableWidthDp)`, mínimo 2×) conforme contracts/domain-rules.md, seção SceneScale
-- [ ] T009 [P] Criar `D/pixel/RoomLayout.kt` (chão, parede, cama, tigela, brinquedo em px da arte, research.md §R6), `RoomArea` e `D/pixel/RoomBounds.kt` (`clamp(area, x, y)`, `fromLegacySquare`) conforme contracts/domain-rules.md, seção RoomBounds
-- [ ] T010 Criar `D/gamification/PetCatalog.kt` com os 13 bichinhos na ordem, nomes padrão, folha e XP de data-model.md §3 "Bichinhos" (`pet_state.pet_id` 1–13, ver data-model.md `PetStateEntity.pet_id`) e `unlockedAt(totalXp)`
-- [ ] T011 Criar `D/gamification/RoomCatalog.kt` com os 24 itens (12 por XP, 12 por nível), cada um com sua `RoomArea` (coluna Área), ids `room_xp_*`/`room_lv_*`, `legacyIds` (24 entradas) e `unlockedAt(totalXp, level)` conforme data-model.md §3 "Quarto"
-- [ ] T012 Reduzir `D/gamification/UnlockCatalog.kt` a `Unlocks.newUnlocks(beforeXp, afterXp)` sobre `PetCatalog` e `RoomCatalog`; remover `wardrobe`, `decor`, `Slot`, `WardrobeDef` e `DecorDef`
-- [ ] T013 [P] Testes `DT/pixel/SpriteSheetsTest.kt`, `DT/pixel/PixelAtlasTest.kt` (todo recorte cabe em `PixelSheetSizes`), `DT/pixel/SceneScaleTest.kt` e `DT/pixel/RoomBoundsTest.kt` com as tabelas de contracts/domain-rules.md
-- [ ] T014 [P] Testes `DT/gamification/PetCatalogTest.kt` e `DT/gamification/RoomCatalogTest.kt` (tabela de limiares de contracts/domain-rules.md; `legacyIds` cobre todos os ids antigos de `UnlockCatalog` da versão 1) e ajuste de `DT/gamification/LevelAndUnlockTest.kt`
+- [X] T005 [P] Criar `D/pixel/SpriteSheet.kt` com `ClipKind`, `SpriteClip`, `SpriteSheet`, `ArtPoint` e `ArtRect` (contracts/domain-rules.md, seção SpriteSheet)
+- [X] T006 Criar `D/pixel/SpriteSheets.kt` com as 13 folhas e suas linhas conforme data-model.md §3 "Folhas de sprites" (gato Elthen 10 linhas; 8 do pacote `bichinhos_sprites`; gatos, coelho e golden da ToffeeCraft com seus tamanhos de quadro); conferir pela imagem os quadros do coelho e do golden e corrigir data-model.md §3 "Folhas de sprites" se forem diferentes
+- [X] T007 [P] Criar `D/pixel/PixelAtlas.kt` com o recorte (`ArtRect`) de cada um dos 24 itens do quarto, da tigela com ração e do novelo nas folhas dos packs (data-model.md §3 "Quarto"; itens das ações)
+- [X] T008 [P] Criar `D/pixel/SceneScale.kt` (`fit(availableWidthDp)`, mínimo 2×) conforme contracts/domain-rules.md, seção SceneScale
+- [X] T009 [P] Criar `D/pixel/RoomLayout.kt` (chão, parede, cama, tigela, brinquedo em px da arte, research.md §R6), `RoomArea` e `D/pixel/RoomBounds.kt` (`clamp(area, x, y)`, `fromLegacySquare`) conforme contracts/domain-rules.md, seção RoomBounds
+- [X] T010 Criar `D/gamification/PetCatalog.kt` com os 13 bichinhos na ordem, nomes padrão, folha e XP de data-model.md §3 "Bichinhos" (`pet_state.pet_id` 1–13, ver data-model.md `PetStateEntity.pet_id`) e `unlockedAt(totalXp)`
+- [X] T011 Criar `D/gamification/RoomCatalog.kt` com os 24 itens (12 por XP, 12 por nível), cada um com sua `RoomArea` (coluna Área), ids `room_xp_*`/`room_lv_*`, `legacyIds` (24 entradas) e `unlockedAt(totalXp, level)` conforme data-model.md §3 "Quarto"
+- [X] T012 Reduzir `D/gamification/UnlockCatalog.kt` a `Unlocks.newUnlocks(beforeXp, afterXp)` sobre `PetCatalog` e `RoomCatalog`; remover `wardrobe`, `decor`, `Slot`, `WardrobeDef` e `DecorDef`
+- [X] T013 [P] Testes `DT/pixel/SpriteSheetsTest.kt`, `DT/pixel/PixelAtlasTest.kt` (todo recorte cabe em `PixelSheetSizes`), `DT/pixel/SceneScaleTest.kt` e `DT/pixel/RoomBoundsTest.kt` com as tabelas de contracts/domain-rules.md
+- [X] T014 [P] Testes `DT/gamification/PetCatalogTest.kt` e `DT/gamification/RoomCatalogTest.kt` (tabela de limiares de contracts/domain-rules.md; `legacyIds` cobre todos os ids antigos de `UnlockCatalog` da versão 1) e ajuste de `DT/gamification/LevelAndUnlockTest.kt`
 
 ### Banco v2 e dados
 
-- [ ] T015 Alterar `A/core/database/entity/ProgressEntities.kt`: remover data-model.md `PetStateEntity.equipped_head`, `PetStateEntity.equipped_neck` e `PetStateEntity.equipped_body`; `ItemKind` passa a ter só `ROOM` (data-model.md `UnlockedItemEntity.kind`); documentar a nova referência de data-model.md `UnlockedItemEntity.placed_x` e `UnlockedItemEntity.placed_y` (frações do quarto); ajustar `A/core/database/dao/ProgressDao.kt`; `AppDatabase` em `A/core/database/AppDatabase.kt` vai para `version = 2`
-- [ ] T016 Criar `A/core/database/Migrations.kt` com `MIGRATION_1_2` (research.md §R7): recria `pet_state` sem as colunas de roupa preservando data-model.md `PetStateEntity.name` (nome padrão antigo → nome padrão novo; personalizado fica) e copiando sem alteração data-model.md `PetStateEntity.unlocked_at`, `PetStateEntity.unlock_announced` e `PetStateEntity.decay_anchor_at`, e insere as linhas 11–13 com data-model.md `PetStateEntity.mood`/`hunger`/`affection`/`rest` = 75; mantém data-model.md `UnlockedItemEntity.unlocked_at` com o valor original; troca data-model.md `UnlockedItemEntity.item_id` pelo SQL gerado de `RoomCatalog.legacyIds`, define `kind = 'ROOM'`, remapeia `placed_x`/`placed_y` da decoração com `RoomBounds.fromLegacySquare` (e `RoomBounds.clamp(WALL, …)` para itens novos de parede) e zera a posição dos itens vindos de roupas; registrar com `addMigrations` e exportar `app/schemas/com.diariojaque.core.database.AppDatabase/2.json`
-- [ ] T017 Teste instrumentado `AIT/core/database/Migration1To2Test.kt` com `MigrationTestHelper`: banco v1 com roupas vestidas, decoração colocada, nome padrão e nome personalizado, bichinhos 1–10 em vários estados → v2 com XP igual, mesmas linhas de `xp_grant`, itens equivalentes liberados, posições dentro da área de cada item, roupas guardadas, e datas de desbloqueio, aviso de desbloqueio e âncora do decaimento idênticos antes e depois (SC-103)
-- [ ] T018 [P] Teste Robolectric `AT/core/database/LegacyMappingTest.kt` da geração do SQL de equivalência e da conversão de posição
-- [ ] T019 Atualizar `A/core/data/SelfCareRepository.kt` (remover `equip`; `reconcileUnlocks`/`applyUnlocks` com `PetCatalog` e `RoomCatalog`, incluindo itens por nível; `placeDecor` vira `placeItem`/`removeItem` com `RoomBounds.clamp`), `A/core/data/ProgressModels.kt` (sem `equipped`/`unlockedWardrobe`; `PlacedRoomItem`; `pendingAnnouncements` sem id fixo) e `A/core/data/CatalogSeeder.kt` (13 bichinhos; `INITIAL_LAYOUT` dos 4 itens iniciais em coordenadas do quarto)
-- [ ] T020 Remover o guarda-roupa: `A/feature/house/WardrobeScreen.kt`, rota `Wardrobe` em `A/navigation/Routes.kt` e `A/navigation/AppNavHost.kt`, `equip` em `A/feature/house/HouseViewModel.kt`, `AR/drawable/wardrobe_*.xml`, `art/wardrobe/` e a geração correspondente em `tools/art/build_art.py`
-- [ ] T021 Atualizar `AT/core/data/SelfCareRepositoryTest.kt`, `AT/core/database/DaoTests.kt` e `AT/navigation/NavigationTest.kt` para o banco v2, o catálogo novo e a ausência de `Wardrobe`
+- [X] T015 Alterar `A/core/database/entity/ProgressEntities.kt`: remover data-model.md `PetStateEntity.equipped_head`, `PetStateEntity.equipped_neck` e `PetStateEntity.equipped_body`; `ItemKind` passa a ter só `ROOM` (data-model.md `UnlockedItemEntity.kind`); documentar a nova referência de data-model.md `UnlockedItemEntity.placed_x` e `UnlockedItemEntity.placed_y` (frações do quarto); ajustar `A/core/database/dao/ProgressDao.kt`; `AppDatabase` em `A/core/database/AppDatabase.kt` vai para `version = 2`
+- [X] T016 Criar `A/core/database/Migrations.kt` com `MIGRATION_1_2` (research.md §R7): recria `pet_state` sem as colunas de roupa preservando data-model.md `PetStateEntity.name` (nome padrão antigo → nome padrão novo; personalizado fica) e copiando sem alteração data-model.md `PetStateEntity.unlocked_at`, `PetStateEntity.unlock_announced` e `PetStateEntity.decay_anchor_at`, e insere as linhas 11–13 com data-model.md `PetStateEntity.mood`/`hunger`/`affection`/`rest` = 75; mantém data-model.md `UnlockedItemEntity.unlocked_at` com o valor original; troca data-model.md `UnlockedItemEntity.item_id` pelo SQL gerado de `RoomCatalog.legacyIds`, define `kind = 'ROOM'`, remapeia `placed_x`/`placed_y` da decoração com `RoomBounds.fromLegacySquare` (e `RoomBounds.clamp(WALL, …)` para itens novos de parede) e zera a posição dos itens vindos de roupas; registrar com `addMigrations` e exportar `app/schemas/com.diariojaque.core.database.AppDatabase/2.json`
+- [X] T017 Teste instrumentado `AIT/core/database/Migration1To2Test.kt` com `MigrationTestHelper`: banco v1 com roupas vestidas, decoração colocada, nome padrão e nome personalizado, bichinhos 1–10 em vários estados → v2 com XP igual, mesmas linhas de `xp_grant`, itens equivalentes liberados, posições dentro da área de cada item, roupas guardadas, e datas de desbloqueio, aviso de desbloqueio e âncora do decaimento idênticos antes e depois (SC-103)
+- [X] T018 [P] Teste Robolectric `AT/core/database/LegacyMappingTest.kt` da geração do SQL de equivalência e da conversão de posição
+- [X] T019 Atualizar `A/core/data/SelfCareRepository.kt` (remover `equip`; `reconcileUnlocks`/`applyUnlocks` com `PetCatalog` e `RoomCatalog`, incluindo itens por nível; `placeDecor` vira `placeItem`/`removeItem` com `RoomBounds.clamp`), `A/core/data/ProgressModels.kt` (sem `equipped`/`unlockedWardrobe`; `PlacedRoomItem`; `pendingAnnouncements` sem id fixo) e `A/core/data/CatalogSeeder.kt` (13 bichinhos; `INITIAL_LAYOUT` dos 4 itens iniciais em coordenadas do quarto)
+- [X] T020 Remover o guarda-roupa: `A/feature/house/WardrobeScreen.kt`, rota `Wardrobe` em `A/navigation/Routes.kt` e `A/navigation/AppNavHost.kt`, `equip` em `A/feature/house/HouseViewModel.kt`, `AR/drawable/wardrobe_*.xml`, `art/wardrobe/` e a geração correspondente em `tools/art/build_art.py`
+- [X] T021 Atualizar `AT/core/data/SelfCareRepositoryTest.kt`, `AT/core/database/DaoTests.kt` e `AT/navigation/NavigationTest.kt` para o banco v2, o catálogo novo e a ausência de `Wardrobe`
 
 ### Cena em pixel art
 
-- [ ] T022 Criar `A/core/theme/illustration/PixelArt.kt` ligando cada `SpriteSheet`, folha de pack e quarto ao seu `R.drawable.px_*`; carregar com `ImageBitmap.imageResource` (sem escala de densidade)
-- [ ] T023 Criar `A/core/theme/components/PixelScene.kt` conforme contracts/ui-and-navigation.md (`PixelLayer` Room/Item/Pet, `crop`, `flipX`): um único `Canvas`, `drawImage` com `FilterQuality.None`, destinos inteiros com `round(scale × density)` px por pixel da arte, sobra como margem de papel (FR-104, FR-105)
-- [ ] T024 Teste de captura `AT/core/theme/PixelSceneScreenshotTest.kt` (Roborazzi) em 2× e 3×, conferindo pixel duro e mesmo tamanho de pixel no quarto, bichinho e item (SC-102)
+- [X] T022 Criar `A/core/theme/illustration/PixelArt.kt` ligando cada `SpriteSheet`, folha de pack e quarto ao seu `R.drawable.px_*`; carregar com `ImageBitmap.imageResource` (sem escala de densidade)
+- [X] T023 Criar `A/core/theme/components/PixelScene.kt` conforme contracts/ui-and-navigation.md (`PixelLayer` Room/Item/Pet, `crop`, `flipX`): um único `Canvas`, `drawImage` com `FilterQuality.None`, destinos inteiros com `round(scale × density)` px por pixel da arte, sobra como margem de papel (FR-104, FR-105)
+- [X] T024 Teste de captura `AT/core/theme/PixelSceneScreenshotTest.kt` (Roborazzi) em 2× e 3×, conferindo pixel duro e mesmo tamanho de pixel no quarto, bichinho e item (SC-102)
 
 **Checkpoint**: `./gradlew :domain:test :app:testDebugUnitTest` verde; migração testada no aparelho/emulador.
 
@@ -96,20 +96,20 @@ ações e conferir animação, indicador e XP; repetir com "remover animações"
 
 ### Regras e testes (`:domain`)
 
-- [ ] T025 [P] [US1] Criar `D/pixel/ClipResolver.kt` (substituição HAPPY → IDLE → quadro parado; nunca SCARED/CRY) conforme contracts/domain-rules.md, seção ClipResolver
-- [ ] T026 [US1] Criar `D/pixel/PetChoreographer.kt` com `Trigger`, `Step`, `Prop`, `PetActivity`, `plan(...)`, `stillFrame(...)` e as variações ociosas a cada 6–12 s com `Random` injetado (contracts/domain-rules.md, seção PetChoreographer; FR-111, FR-119b)
-- [ ] T027 [P] [US1] Testes `DT/pixel/ClipResolverTest.kt` e `DT/pixel/PetChoreographerTest.kt`: tabelas do contrato e a propriedade 13 bichinhos × 5 gatilhos sem SCARED/CRY e com ao menos um `Play`/`Hold` (SC-108)
+- [X] T025 [P] [US1] Criar `D/pixel/ClipResolver.kt` (substituição HAPPY → IDLE → quadro parado; nunca SCARED/CRY) conforme contracts/domain-rules.md, seção ClipResolver
+- [X] T026 [US1] Criar `D/pixel/PetChoreographer.kt` com `Trigger`, `Step`, `Prop`, `PetActivity`, `plan(...)`, `stillFrame(...)` e as variações ociosas a cada 6–12 s com `Random` injetado (contracts/domain-rules.md, seção PetChoreographer; FR-111, FR-119b)
+- [X] T027 [P] [US1] Testes `DT/pixel/ClipResolverTest.kt` e `DT/pixel/PetChoreographerTest.kt`: tabelas do contrato e a propriedade 13 bichinhos × 5 gatilhos sem SCARED/CRY e com ao menos um `Play`/`Hold` (SC-108)
 
 ### Casinha
 
-- [ ] T028 [P] [US1] Criar `A/core/theme/components/TamagotchiDevice.kt`: casca de ovo em traço de lápis charcoal 1,5 dp sobre paper-2, telinha mist com borda moss-2, só tokens (FR-100, FR-101)
-- [ ] T029 [US1] Reescrever `A/feature/house/HouseViewModel.kt` com `HouseUi` de contracts/ui-and-navigation.md: `care` aplica efeitos e XP como hoje e pede `PetChoreographer.plan`; nova ação interrompe a anterior; dormir fica até outra ação; ao sair, volta a parado; `nudge` gentil quando alguma necessidade < 60 (FR-113); `Celebrate` ao subir de nível ou liberar item
-- [ ] T030 [US1] Reescrever `A/feature/house/HouseScene.kt` sobre `PixelScene`: quarto de dia (fixo até a US2), executor de passos (`WalkTo` interpolando posição por quadro, `ShowProp` com tigela/novelo de `PixelAtlas`), relógio de 125 ms dentro de `repeatOnLifecycle(STARTED)` (FR-115), quadro parado com `LocalReducedMotion` (FR-116), descrição "<nome> está <atividade>" (FR-117)
-- [ ] T031 [US1] Reescrever `A/feature/house/HouseScreen.kt` na ordem de contracts/ui-and-navigation.md (aparelho, 4 ações com ícone e rótulo ≥ 48 dp, 4 `SoftMeter` com número, convite, atalhos Coleção e Decorar), com escala de `SceneScale.fit` e rolagem vertical
-- [ ] T032 [US1] Atualizar `A/feature/house/PetCollectionScreen.kt` para os 13 bichinhos (miniatura = quadro parado em `PixelScene`; bloqueados com o XP em texto; escolher e renomear até 24 caracteres como data-model.md `PetStateEntity.name`)
-- [ ] T033 [US1] Atualizar `A/feature/home/PetSummaryCard.kt` para `PixelScene(crop = faixa do chão)` com o bichinho ativo parado, nome, nível e XP (FR-118)
-- [ ] T034 [US1] Remover `A/feature/house/PetIllustration.kt`, `PetAnchors` em `A/core/theme/illustration/PetAnchors.kt`, `AR/drawable/pet_*.xml`, `AR/drawable/house_scene.xml`, `art/pets/`, `art/house/` e a geração correspondente em `tools/art/build_art.py`
-- [ ] T035 [US1] Atualizar `AT/feature/house/HouseScreensTest.kt` (cada ação muda o indicador e mostra a animação; segunda ação em < 30 min sobe o indicador sem XP; dormir até outra ação; redução de movimento mostra quadro parado; descrições do leitor de tela; o primeiro quadro da animação e o novo valor do indicador aparecem em menos de 1 s depois do toque (SC-101); com redução de movimento, nem o cartão da tela inicial nem as miniaturas da coleção avançam quadros (SC-105)) e as capturas em `AT/feature/ArtScreenshotTest.kt`/`AT/feature/ScreensScreenshotTest.kt`
+- [X] T028 [P] [US1] Criar `A/core/theme/components/TamagotchiDevice.kt`: casca de ovo em traço de lápis charcoal 1,5 dp sobre paper-2, telinha mist com borda moss-2, só tokens (FR-100, FR-101)
+- [X] T029 [US1] Reescrever `A/feature/house/HouseViewModel.kt` com `HouseUi` de contracts/ui-and-navigation.md: `care` aplica efeitos e XP como hoje e pede `PetChoreographer.plan`; nova ação interrompe a anterior; dormir fica até outra ação; ao sair, volta a parado; `nudge` gentil quando alguma necessidade < 60 (FR-113); `Celebrate` ao subir de nível ou liberar item
+- [X] T030 [US1] Reescrever `A/feature/house/HouseScene.kt` sobre `PixelScene`: quarto de dia (fixo até a US2), executor de passos (`WalkTo` interpolando posição por quadro, `ShowProp` com tigela/novelo de `PixelAtlas`), relógio de 125 ms dentro de `repeatOnLifecycle(STARTED)` (FR-115), quadro parado com `LocalReducedMotion` (FR-116), descrição "<nome> está <atividade>" (FR-117)
+- [X] T031 [US1] Reescrever `A/feature/house/HouseScreen.kt` na ordem de contracts/ui-and-navigation.md (aparelho, 4 ações com ícone e rótulo ≥ 48 dp, 4 `SoftMeter` com número, convite, atalhos Coleção e Decorar), com escala de `SceneScale.fit` e rolagem vertical
+- [X] T032 [US1] Atualizar `A/feature/house/PetCollectionScreen.kt` para os 13 bichinhos (miniatura = quadro parado em `PixelScene`; bloqueados com o XP em texto; escolher e renomear até 24 caracteres como data-model.md `PetStateEntity.name`)
+- [X] T033 [US1] Atualizar `A/feature/home/PetSummaryCard.kt` para `PixelScene(crop = faixa do chão)` com o bichinho ativo parado, nome, nível e XP (FR-118)
+- [X] T034 [US1] Remover `A/feature/house/PetIllustration.kt`, `PetAnchors` em `A/core/theme/illustration/PetAnchors.kt`, `AR/drawable/pet_*.xml`, `AR/drawable/house_scene.xml`, `art/pets/`, `art/house/` e a geração correspondente em `tools/art/build_art.py`
+- [X] T035 [US1] Atualizar `AT/feature/house/HouseScreensTest.kt` (cada ação muda o indicador e mostra a animação; segunda ação em < 30 min sobe o indicador sem XP; dormir até outra ação; redução de movimento mostra quadro parado; descrições do leitor de tela; o primeiro quadro da animação e o novo valor do indicador aparecem em menos de 1 s depois do toque (SC-101); com redução de movimento, nem o cartão da tela inicial nem as miniaturas da coleção avançam quadros (SC-105)) e as capturas em `AT/feature/ArtScreenshotTest.kt`/`AT/feature/ScreensScreenshotTest.kt`
 
 **Checkpoint**: US1 funcional e testada sozinha (MVP).
 
@@ -140,11 +140,11 @@ persistem e valem para dia e noite.
 
 **Independent Test**: colocar uma planta e um quadro, mover um, retirar o outro, reabrir o app.
 
-- [ ] T041 [US3] Reescrever `A/feature/house/DecorateScreen.kt`: duas seções (por XP e por nível), miniaturas por recorte de `PixelAtlas`, bloqueados com XP ou nível em texto (FR-121, FR-124), colocar com um toque no item e outro no quarto (SC-106)
-- [ ] T042 [US3] Em `A/feature/house/HouseScene.kt`, desenhar e arrastar itens colocados na mesma escala do quarto; soltar fora da área do item (chão ou parede) leva ao ponto válido mais próximo (`RoomBounds.clamp(area, …)`); gravar data-model.md `UnlockedItemEntity.placed_x` e `UnlockedItemEntity.placed_y`; "Retirar" zera a posição
-- [ ] T043 [US3] Em `A/feature/house/HouseViewModel.kt`, expor `placeItem`, `moveItem` e `removeItem` via `SelfCareRepository`
+- [X] T041 [US3] Reescrever `A/feature/house/DecorateScreen.kt`: duas seções (por XP e por nível), miniaturas por recorte de `PixelAtlas`, bloqueados com XP ou nível em texto (FR-121, FR-124), colocar com um toque no item e outro no quarto (SC-106)
+- [X] T042 [US3] Em `A/feature/house/HouseScene.kt`, desenhar e arrastar itens colocados na mesma escala do quarto; soltar fora da área do item (chão ou parede) leva ao ponto válido mais próximo (`RoomBounds.clamp(area, …)`); gravar data-model.md `UnlockedItemEntity.placed_x` e `UnlockedItemEntity.placed_y`; "Retirar" zera a posição
+- [X] T043 [US3] Em `A/feature/house/HouseViewModel.kt`, expor `placeItem`, `moveItem` e `removeItem` via `SelfCareRepository`
 - [ ] T044 [US3] Testes `AT/feature/house/DecorateTest.kt`: colocar, mover, retirar, persistir após recriar o ViewModel; mesmas posições de dia e de noite; um quadro arrastado para o chão volta para a parede; colocar em ≤ 3 toques a partir da Casinha
-- [ ] T045 [US3] Remover `AR/drawable/decor_*.xml`, `ItemArt` em `A/core/theme/illustration/`, `art/decor/` e a geração correspondente em `tools/art/build_art.py`
+- [X] T045 [US3] Remover `AR/drawable/decor_*.xml`, `ItemArt` em `A/core/theme/illustration/`, `art/decor/` e a geração correspondente em `tools/art/build_art.py`
 
 **Checkpoint**: decoração completa sobre o banco migrado.
 

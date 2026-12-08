@@ -68,6 +68,13 @@ interface DiaryDao {
     @Query("SELECT * FROM diary_checklist_item WHERE entry_id = :entryId ORDER BY position")
     fun observeItems(entryId: Long): Flow<List<DiaryChecklistItemEntity>>
 
+    /** Itens de todas as listas não excluídas, para mostrar as listas como to-do no Diário. */
+    @Query(
+        "SELECT i.* FROM diary_checklist_item i JOIN diary_entry e ON e.id = i.entry_id " +
+            "WHERE e.deleted_at IS NULL ORDER BY i.entry_id, i.position",
+    )
+    fun observeVisibleItems(): Flow<List<DiaryChecklistItemEntity>>
+
     @Query("SELECT * FROM diary_checklist_item WHERE entry_id = :entryId ORDER BY position")
     suspend fun items(entryId: Long): List<DiaryChecklistItemEntity>
 

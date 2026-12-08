@@ -14,6 +14,7 @@ import androidx.core.net.toUri
 import com.diariojaque.DiarioJaqueApp
 import com.diariojaque.MainActivity
 import com.diariojaque.R
+import com.diariojaque.core.icon.LauncherIcon
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -62,6 +63,7 @@ class RescheduleReceiver : BroadcastReceiver() {
             try {
                 val now = container.time.now()
                 container.time.refresh()
+                LauncherIcon.sync(context)
                 container.database.diaryDao().pendingReminders(LocalDate.now(container.time.zone()).minusDays(1))
                     .forEach { container.reminders.sync(it, now) }
             } finally {

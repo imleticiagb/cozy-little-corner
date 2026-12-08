@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,15 +20,19 @@ import com.diariojaque.core.theme.SketchTheme
 import com.diariojaque.core.theme.components.IrregularMossButton
 import com.diariojaque.core.theme.components.PencilStrokeCard
 import com.diariojaque.core.theme.components.QuietTextButton
-import com.diariojaque.core.theme.components.SketchIllustration
 import com.diariojaque.core.theme.components.SketchScreen
 import com.diariojaque.core.theme.components.SketchSheet
 import com.diariojaque.core.theme.components.SketchText
 import com.diariojaque.core.theme.components.SketchTextField
-import com.diariojaque.core.theme.illustration.PetAnchors
+import com.diariojaque.core.theme.components.PixelLayer
+import com.diariojaque.core.theme.components.PixelScene
+import com.diariojaque.domain.pixel.ArtPoint
+import com.diariojaque.domain.pixel.ArtRect
+import com.diariojaque.domain.pixel.PetActivity
+import com.diariojaque.domain.pixel.PetChoreographer
 import com.diariojaque.feature.common.appViewModel
 
-/** Coleção dos 10 bichinhos: escolher o ativo e renomear (FR-067, FR-068). */
+/** Coleção dos 13 bichinhos em pixel art: escolher o ativo e renomear (FR-119). */
 @Composable
 fun PetCollectionScreen(
     onBack: () -> Unit,
@@ -44,18 +47,10 @@ fun PetCollectionScreen(
             val active = pet.def.id == p.activePet?.def?.id
             PencilStrokeCard(Modifier.fillMaxWidth(), highlighted = active, seed = pet.def.id) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x2)) {
-                    PetAnchors.forPet(pet.def.id)?.let { art ->
-                        SketchIllustration(
-                            art.drawable,
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(SketchTheme.sizes.illustrationSmall)
-                                .alpha(if (pet.unlocked) 1f else LOCKED_ALPHA),
-                        )
-                    }
+                    PetThumbnail(pet, Modifier.alpha(if (pet.unlocked) 1f else LOCKED_ALPHA))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.half)) {
                         SketchText(if (pet.unlocked) pet.name else "Ainda por chegar", style = SketchTheme.typography.title25)
-                        SketchText(pet.def.creature, style = SketchTheme.typography.label13, color = SketchTheme.palette.textSecondary)
+                        SketchText(pet.def.species, style = SketchTheme.typography.label13, color = SketchTheme.palette.textSecondary)
                         when {
                             !pet.unlocked -> SketchText("Chega com ${pet.def.xpRequired} XP", color = SketchTheme.palette.textSecondary)
                             active -> SketchText("Acompanhando você agora")
@@ -83,3 +78,19 @@ private fun RenameSheet(pet: PetState, onDismiss: () -> Unit, viewModel: HouseVi
         })
     }
 }
+
+/** Quadro parado do bichinho em pixel art, num quadrado de 128 dp (miniatura sem animação). */
+@Composable
+fun PetThumbnail(pet: PetState, modifier: Modifier = Modifier) {
+    val sheet = pet.def.sheet
+    val still = PetChoreographer.stillFrame(sheet, PetActivity.IDLE)
+    PixelScene(
+        scale = (THUMB_DP / sheet.frameWidth).coerceAtLeast(1),
+        layers = listOf(PixelLayer.Pet(sheet, still.row, still.frame, ArtPoint(sheet.frameWidth / 2, sheet.frameHeight), displayScale = 1f)),
+        description = null,
+        crop = ArtRect(0, 0, sheet.frameWidth, sheet.frameHeight),
+        modifier = modifier,
+    )
+}
+
+private const val THUMB_DP = 128
