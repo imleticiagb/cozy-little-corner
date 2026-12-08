@@ -268,19 +268,32 @@ regredir para padrões visuais genéricos de apps e de produtos de IA.
   O primeiro bichinho é o gato de `Cat Sprite Sheet.png`, "2D Pixel Art Cat Sprites" de
   Elthen's Pixel Art Shop (https://elthen.itch.io/2d-pixel-art-cat-sprites), usado sem
   redesenho nem recoloração.
-- A folha tem quadros de 32 × 32 px em 10 linhas: parado ×2, lambendo-se ×2, andando ×2,
-  dormindo, patinha, pulo e assustado. Só essas animações existem; estados e ações do bichinho
-  MUST usar uma delas, e o mapeamento estado → linha MUST ficar em um único lugar do código e
-  ser testado.
-- A animação "assustado" MUST NOT ser usada como reação a ausência ou a necessidades baixas
-  (Princípio XI).
+- A folha do gato tem quadros de 32 × 32 px em 10 linhas: parado ×2, lambendo-se ×2,
+  andando ×2, dormindo, patinha, pulo e assustado.
+- A coleção é formada por 13 bichinhos em pixel art: o gato da Elthen (o primeiro); os 2 gatos,
+  o coelho e o golden retriever do pack da ToffeeCraft; e os 8 bichinhos de
+  `art/sprites/bichinhos/` (hamster, ouriço, tartaruga, axolote, patinho, sapo, cobra e
+  peixinho; quadros de 32 × 32 px em 4 linhas: parado, andando, dormindo e feliz).
+- Cada bichinho MUST usar só as animações da própria folha. Quando falta a animação pedida, a
+  substituição MUST seguir a ordem feliz → parado → quadro parado. O mapeamento
+  bichinho × estado → linha MUST ficar em um único lugar do código e ser testado para todos os
+  bichinhos.
+- Animações tristes, chorosas ou assustadas (como "assustado" do gato e o choro dos gatos da
+  ToffeeCraft) MUST NOT ser usadas (Princípio XI).
 - As ações de cuidado MUST incluir, no mínimo, alimentar, brincar e pôr para dormir, e cada
-  ação MUST disparar uma animação da folha.
-- Novos bichinhos MUST vir com folha de sprites própria no mesmo formato; bichinhos sem sprites
-  MUST NOT ser oferecidos como colecionáveis animados.
+  ação MUST disparar uma animação da folha do bichinho ativo (com a substituição acima).
+- Novos bichinhos MUST vir com folha de sprites própria em quadros de tamanho inteiro, com pelo
+  menos uma animação de "parado", origem registrada em `art/README.md` e mapeamento testado;
+  bichinhos sem sprites, como as ilustrações a lápis da versão anterior, MUST NOT ser
+  oferecidos como colecionáveis.
+- Recompensas por nível MUST ser itens do quarto (decoração ou brinquedos dos packs); roupas e
+  acessórios vestidos MUST NOT existir, porque os sprites não podem ser redesenhados.
 - O cenário da telinha MUST ser um dos dois quartos em pixel art de `art/backgrounds/`
   (`quarto-dia.png` e `quarto-noite.png`, 144 × 256 px), feitos pelo Claude a pedido da autora
-  do projeto. Esses dois arquivos são a única arte gerada por IA permitida no espaço do bichinho.
+  do projeto.
+- A arte gerada por IA permitida no espaço do bichinho é só: os dois quartos acima e os 8
+  bichinhos de `art/sprites/bichinhos/`, todos feitos a pedido da autora do projeto e
+  registrados como tal em `art/README.md` e na tela de créditos.
 - O quarto MUST seguir o relógio local do aparelho: versão dia das 06:00 às 17:59 e versão noite
   das 18:00 às 05:59. A troca MUST acontecer também com o app aberto, sem precisar reabrir, e o
   cálculo da faixa de horário MUST ser lógica pura e testada (incluindo 05:59, 06:00, 17:59 e
@@ -294,7 +307,7 @@ regredir para padrões visuais genéricos de apps e de produtos de IA.
   - **Plantas**: "Cozy Houseplants", de Kelano Studio
     (https://kelano-studio.itch.io/cozy-houseplants).
 - Itens novos para a casinha MUST vir de um pack com licença registrada em `art/README.md`;
-  fora os dois quartos acima, itens desenhados ou gerados por IA MUST NOT ser misturados aos
+  fora as exceções de IA acima, itens desenhados ou gerados por IA MUST NOT ser misturados aos
   packs.
 - Pixel art MUST aparecer apenas no espaço do bichinho; o restante do app segue o Sistema de
   Design em grafite e papel.
@@ -421,8 +434,7 @@ Princípio XIV e o registro em `art/README.md` do Princípio XIII.
 
 - **Aparelho**: casca em forma de ovo desenhada com traço de lápis (charcoal, 1,5 dp) sobre
   preenchimento paper-2 com grão de papel; telinha em mist com borda moss-2 (≥ 3:1).
-- **Sprites**: desenhados com escala inteira (mínimo 4×, ou seja 128 dp para um quadro de 32 px)
-  e filtragem por vizinho mais próximo (`FilterQuality.None`); suavização, escala fracionária e
+- **Sprites**: desenhados com escala inteira e filtragem por vizinho mais próximo (`FilterQuality.None`); suavização, escala fracionária e
   distorção MUST NOT ser usadas.
 - **Cenário**: o fundo da telinha é o quarto do dia ou da noite (Princípio XVI), preenchendo a
   telinha em escala inteira; tigela e brinquedos da ToffeeCraft ficam sobre ele. O quarto já
@@ -431,7 +443,9 @@ Princípio XIV e o registro em `art/README.md` do Princípio XIII.
   sem animar o céu entre os dois estados.
 - **Escala única**: todos os bitmaps de pixel art de uma mesma cena (bichinho, cenário, móveis,
   plantas) MUST usar o mesmo fator inteiro de escala, para que o "pixel" tenha o mesmo tamanho
-  na tela inteira.
+  na tela inteira. O fator é o maior inteiro em que o quarto (144 px de largura) cabe inteiro
+  na largura da telinha, com mínimo de 2× (um quadro de 32 px fica com 64 dp em 2× e 96 dp em
+  3×); a sobra vira margem de papel, sem esticar nem cortar.
 - As cores dentro dos bitmaps de pixel art são as originais de cada folha ou pack e não passam
   pela regra de tokens nem pela proibição de #000000 e #FFFFFF; o restante da tela do bichinho
   segue os tokens normalmente.
@@ -502,7 +516,8 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - [ ] Direção de arte: um único acento coral por tela, sem #000/#FFF, grão de papel em todos os
       fundos, 30–50% de área vazia, nenhum item do Princípio XV, nenhum itálico em serifa.
 - [ ] Bichinho: animado por sprites em escala inteira e sem suavização, estado em texto e
-      número, quadro parado com redução de movimento.
+      número, quadro parado com redução de movimento; mapeamento de animações testado para os
+      13 bichinhos, sem nenhuma animação triste, chorosa ou assustada.
 - [ ] Origem e licença de toda arte externa registradas em `art/README.md`.
 - [ ] Nenhum dado fictício no build de produção; dados existentes preservados.
 - [ ] APK compila, instala e abre sem falhas.
@@ -526,4 +541,4 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - Complexidade ou exceções MUST ser justificadas e registradas; exceções não registradas são
   consideradas violações.
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-07
+**Version**: 1.4.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-08

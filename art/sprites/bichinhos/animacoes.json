@@ -1,0 +1,234 @@
+{
+  "hamster.png": {
+    "nome": "Hamster",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "andando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  },
+  "ourico.png": {
+    "nome": "Ouriço",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "andando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  },
+  "tartaruga.png": {
+    "nome": "Tartaruga",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "andando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  },
+  "axolote.png": {
+    "nome": "Axolote",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "andando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  },
+  "patinho.png": {
+    "nome": "Patinho",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "andando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  },
+  "sapo.png": {
+    "nome": "Sapo",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "pulando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  },
+  "cobra.png": {
+    "nome": "Cobra",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "rastejando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  },
+  "peixinho.png": {
+    "nome": "Peixinho",
+    "quadro_px": [
+      32,
+      32
+    ],
+    "linhas": [
+      {
+        "linha": 0,
+        "animacao": "parado",
+        "quadros": 4
+      },
+      {
+        "linha": 1,
+        "animacao": "nadando",
+        "quadros": 6
+      },
+      {
+        "linha": 2,
+        "animacao": "dormindo",
+        "quadros": 4
+      },
+      {
+        "linha": 3,
+        "animacao": "feliz",
+        "quadros": 4
+      }
+    ]
+  }
+}

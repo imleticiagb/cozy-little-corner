@@ -53,7 +53,30 @@ entrar no APK.
 - **Origem:** pixel art de 144 × 256 px e 22 cores, feita pelo Claude a pedido da autora do
   projeto (2026-12-07). Não foi verificado se algum trecho reaproveita peças dos packs abaixo.
 - **Permissão:** de uso livre pela autora; ainda assim o repositório segue privado pelos packs.
-- **Exceção registrada:** são a única arte gerada por IA permitida no espaço do bichinho.
+- **Exceção registrada:** junto com `sprites/bichinhos/`, é a única arte gerada por IA
+  permitida no espaço do bichinho (constituição v1.4.0).
+
+### `sprites/bichinhos/` (8 bichinhos da coleção, Princípio XVI)
+
+| Arquivo | Bichinho |
+|---|---|
+| `hamster.png` | Hamster |
+| `ourico.png` | Ouriço |
+| `tartaruga.png` | Tartaruga |
+| `axolote.png` | Axolote |
+| `patinho.png` | Patinho |
+| `sapo.png` | Sapo |
+| `cobra.png` | Cobra |
+| `peixinho.png` | Peixinho |
+
+- **Formato:** 256 × 128 px, quadros de 32 × 32 px, fundo transparente, 4 linhas: parado (4),
+  andando/nadando/pulando/rastejando (6), dormindo (4) e feliz (4). Detalhes em
+  `animacoes.json` e `LEIA-ME.md`, que vieram com o pacote.
+- **Origem:** gerados por IA a pedido da autora do projeto (pacote `bichinhos_sprites.zip`,
+  2026-12-08). As prévias em GIF e a folha de prévia do pacote não foram trazidas.
+- **Permissão:** de uso livre pela autora; aparecem na tela de créditos como gerados por IA.
+- **Uso:** sem redesenho nem recoloração; o coração e o brilho da linha "feliz" fazem parte do
+  sprite e não contam como ♡/✦ de texto (constituição, Princípio XV).
 
 ### `packs/` (espaço do bichinho, Princípio XVI)
 
