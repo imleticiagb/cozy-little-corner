@@ -203,8 +203,9 @@ origem; é pequeno e não bloqueia nada.
 - **Telas estreitas ou muito largas**: o quarto inteiro cabe na largura disponível, ampliado por
   um número inteiro de vezes; sobra de espaço vira margem de papel, nunca esticamento.
 - **Item de decoração arrastado para fora do quarto**: fica no ponto válido mais próximo.
-- **Item colocado em cima da cama ou da janela do quarto**: é permitido; o gatinho anda por cima
-  do chão sem colidir com os itens.
+- **Itens de parede e de chão**: item de parede (quadro, floreira, planta pendurada, macramê)
+  fica só na faixa da parede; item de chão fica só no chão e pode ficar em cima da cama. O
+  gatinho anda pelo chão sem colidir com os itens.
 - **Texto grande**: os rótulos das ações e os indicadores crescem com a fonte do sistema e
   continuam alcançáveis por rolagem; o quarto não diminui abaixo da escala 2×.
 - **Leitor de tela na Casinha**: anuncia o nome do bichinho, o que ele está fazendo ("dormindo",
@@ -230,7 +231,8 @@ origem; é pequeno e não bloqueia nada.
   ser exibida com o mesmo tamanho de pixel na tela, ampliada por um número inteiro de vezes e sem
   borrão.
 - **FR-105**: O quarto MUST caber inteiro na largura disponível da telinha; o espaço que sobra
-  MUST ser margem de papel, sem esticar nem cortar o quarto.
+  MUST ser margem de papel, sem esticar nem cortar o quarto. Exceção: se a largura útil for
+  menor que o quarto a 2×, a telinha rola na horizontal, sem cortar nem reduzir o quarto.
 - **FR-106**: A escala da cena MUST ser o maior número inteiro de vezes em que o quarto cabe
   inteiro na largura da telinha, com mínimo de 2× (gatinho com 64 dp em 2×, 96 dp em 3×); o
   gatinho, a tigela, os brinquedos e a decoração MUST usar a mesma escala do quarto.
@@ -298,7 +300,8 @@ origem; é pequeno e não bloqueia nada.
   200 XP acumulados, como na especificação 001; itens bloqueados MUST mostrar o XP necessário em
   texto.
 - **FR-122**: A pessoa MUST poder colocar, mover e retirar itens liberados no quarto; as posições
-  MUST persistir e valer para os dois quartos (dia e noite).
+  MUST persistir e valer para os dois quartos (dia e noite). Cada item tem uma área (chão ou
+  parede) e MUST ser colocado só nela.
 - **FR-123**: Na atualização, cada item de decoração da versão anterior MUST ser trocado por um
   item equivalente dos packs, mantendo o estado liberado e, quando houver, a posição; nenhum item
   liberado MUST ser perdido.
@@ -330,7 +333,7 @@ origem; é pequeno e não bloqueia nada.
   botão flutuante "+" circular; grade uniforme de cartões com foto e ícone por cima; todos os
   blocos como cartões translúcidos de cantos iguais; fotos de pessoas reais como decoração.
 - **FR-134**: A pixel art MUST aparecer só no espaço do bichinho (telinha da Casinha, cartão da
-  tela inicial e catálogo de decoração); o restante do app continua em grafite e papel.
+  tela inicial, coleção de bichinhos e catálogo de decoração); o restante do app continua em grafite e papel.
 
 #### Créditos
 
@@ -359,7 +362,7 @@ origem; é pequeno e não bloqueia nada.
 - **Bichinho**: espécie, folha de sprites, animações disponíveis, XP de desbloqueio, posição
   na coleção, nome dado pela pessoa, ativo ou não.
 - **Estado de animação do bichinho**: o que ele está fazendo agora (parado, comendo, brincando,
-  dormindo); não é guardado entre aberturas do app.
+  dormindo, celebrando); não é guardado entre aberturas do app.
 - **Item de decoração**: nome, pack de origem, XP ou nível necessário, colocado ou não, posição no quarto
   (relativa ao quarto, igual para dia e noite).
 - **Equivalência de decoração**: para cada item de decoração e cada roupa da versão anterior, o

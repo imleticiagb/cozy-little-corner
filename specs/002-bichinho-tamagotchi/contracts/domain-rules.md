@@ -118,15 +118,17 @@ um `Play` ou `Hold`.
 ## RoomBounds (FR-122, caso de borda)
 
 ```kotlin
-object RoomLayout { val floor: ArtRect; val bed: ArtPoint; val bowl: ArtPoint; val toy: ArtPoint }
+enum class RoomArea { FLOOR, WALL }
+object RoomLayout { val floor: ArtRect; val wall: ArtRect; val bed: ArtPoint; val bowl: ArtPoint; val toy: ArtPoint }
 object RoomBounds {
-    fun clamp(x: Float, y: Float): Pair<Float, Float>   // frações 0..1 do quarto, dentro do chão
+    fun clamp(area: RoomArea, x: Float, y: Float): Pair<Float, Float>   // frações 0..1 do quarto, dentro da área
     fun fromLegacySquare(x: Float, y: Float): Pair<Float, Float>  // migração 1→2
 }
 ```
 
-| Entrada | `clamp` |
-|---|---|
-| (0,5; 0,8) | igual (já no chão) |
-| (0,5; 0,1) | (0,5; 140/256) |
-| (1,4; 0,9) | (136/144; 0,9) |
+| Área | Entrada | `clamp` |
+|---|---|---|
+| FLOOR | (0,5; 0,8) | igual (já no chão) |
+| FLOOR | (0,5; 0,1) | (0,5; 140/256) |
+| FLOOR | (1,4; 0,9) | (136/144; 0,9) |
+| WALL | (0,5; 0,8) | (0,5; 124/256) |

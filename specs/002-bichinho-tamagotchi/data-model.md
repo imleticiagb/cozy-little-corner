@@ -22,11 +22,12 @@ igual. Banco: versão **1 → 2** (`MIGRATION_1_2`, research.md §R7).
 | item_id | TEXT PK | ids antigos `decor_*`/`wardrobe_*` → `room_xp_*`/`room_lv_*` (tabela §3) |
 | kind | TEXT enum `ItemKind` | `ROOM` (valores `WARDROBE` e `DECOR` deixam de existir) |
 | unlocked_at | INTEGER | sem mudança |
-| placed_x, placed_y | REAL? | fração 0..1 da largura (144 px) e da altura (256 px) do **quarto**; limitada ao chão (`RoomLayout.floor`); igual para dia e noite (FR-122). Decoração colocada antes: `y' = 140/256 + y × 108/256`, `x' = x`. Itens vindos de roupas: `NULL` (guardados) |
+| placed_x, placed_y | REAL? | fração 0..1 da largura (144 px) e da altura (256 px) do **quarto**; limitada à área do item (`RoomLayout.floor` ou `RoomLayout.wall`); igual para dia e noite (FR-122). Decoração colocada antes: `RoomBounds.fromLegacySquare` (`x' = x`, `y' = 140/256 + y × 108/256`) e, se o item novo for de parede, `RoomBounds.clamp(WALL, …)`. Itens vindos de roupas: `NULL` (guardados) |
 
 Regras de validação:
 - Um item só pode ter posição se estiver desbloqueado (linha existe).
-- Posição fora do chão é corrigida para o ponto válido mais próximo (`RoomBounds.clamp`) antes de
+- Posição fora da área do item é corrigida para o ponto válido mais próximo
+  (`RoomBounds.clamp(area, x, y)`) antes de
   gravar (caso de borda da spec).
 
 `xp_grant` não muda. Nenhum XP é criado, alterado ou apagado pela migração (FR-119a, FR-124a).
@@ -77,37 +78,37 @@ novo" da migração não muda nenhum nome hoje; ela existe para o caso de a list
 
 Por XP (4 iniciais e um a cada 200 XP):
 
-| XP | id | Item | Pack | Substitui |
-|---|---|---|---|---|
-| 0 | `room_xp_candles` | velas | shubibubi | `decor_moon_lamp` |
-| 0 | `room_xp_shelf` | prateleira baixa | shubibubi | `decor_notebook_stack` |
-| 0 | `room_xp_monstera` | monstera | Kelano 01 | `decor_plant_pot` |
-| 0 | `room_xp_rug` | tapete trançado | shubibubi | `decor_woven_rug` |
-| 200 | `room_xp_side_table` | mesinha | shubibubi | `decor_patch_cushion` |
-| 400 | `room_xp_chair` | cadeira | shubibubi | `decor_jar_shelf` |
-| 600 | `room_xp_rose_frame` | quadro de rosa | shubibubi | `decor_drawing_line` |
-| 800 | `room_xp_teacup_plant` | planta na xícara | Kelano 20 | `decor_steaming_cup` |
-| 1000 | `room_xp_pothos` | jiboia pendurada | Kelano 17 | `decor_leaf_mobile` |
-| 1200 | `room_xp_window_box` | floreira | Kelano 21 | `decor_rain_window` |
-| 1400 | `room_xp_yarn` | novelos | ToffeeCraft | `decor_yarn_basket` |
-| 1600 | `room_xp_macrame` | macramê | Kelano 18 | `decor_paper_lantern` |
+| XP | id | Item | Pack | Substitui | Área |
+|---|---|---|---|---|---|
+| 0 | `room_xp_candles` | velas | shubibubi | `decor_moon_lamp` | chão |
+| 0 | `room_xp_shelf` | prateleira baixa | shubibubi | `decor_notebook_stack` | chão |
+| 0 | `room_xp_monstera` | monstera | Kelano 01 | `decor_plant_pot` | chão |
+| 0 | `room_xp_rug` | tapete trançado | shubibubi | `decor_woven_rug` | chão |
+| 200 | `room_xp_side_table` | mesinha | shubibubi | `decor_patch_cushion` | chão |
+| 400 | `room_xp_chair` | cadeira | shubibubi | `decor_jar_shelf` | chão |
+| 600 | `room_xp_rose_frame` | quadro de rosa | shubibubi | `decor_drawing_line` | parede |
+| 800 | `room_xp_teacup_plant` | planta na xícara | Kelano 20 | `decor_steaming_cup` | chão |
+| 1000 | `room_xp_pothos` | jiboia pendurada | Kelano 17 | `decor_leaf_mobile` | parede |
+| 1200 | `room_xp_window_box` | floreira | Kelano 21 | `decor_rain_window` | parede |
+| 1400 | `room_xp_yarn` | novelos | ToffeeCraft | `decor_yarn_basket` | chão |
+| 1600 | `room_xp_macrame` | macramê | Kelano 18 | `decor_paper_lantern` | parede |
 
 Por nível (2 no nível 1 e um por nível do 2 ao 11):
 
-| Nível | id | Item | Pack | Substitui |
-|---|---|---|---|---|
-| 1 | `room_lv_ranunculus` | ranúnculos | Kelano 15 | `wardrobe_flower_crown` |
-| 1 | `room_lv_heart_frame` | quadrinho de coração | ToffeeCraft | `wardrobe_knit_scarf` |
-| 2 | `room_lv_fern` | samambaia | Kelano 06 | `wardrobe_moss_sweater` |
-| 3 | `room_lv_mouse_toy` | ratinho de brinquedo | ToffeeCraft | `wardrobe_wool_hat` |
-| 4 | `room_lv_violet` | violeta | Kelano 13 | `wardrobe_blush_bow` |
-| 5 | `room_lv_cat_frame` | quadrinho de gato | ToffeeCraft | `wardrobe_mist_cape` |
-| 6 | `room_lv_bonsai` | bonsai | Kelano 10 | `wardrobe_leaf_sprig` |
-| 7 | `room_lv_bone_toy` | ossinho | ToffeeCraft | `wardrobe_dotted_scarf` |
-| 8 | `room_lv_kennel` | casinha | ToffeeCraft | `wardrobe_patch_vest` |
-| 9 | `room_lv_peace_lily` | lírio-da-paz | Kelano 12 | `wardrobe_moon_crown` |
-| 10 | `room_lv_rope_toy` | corda de brinquedo | ToffeeCraft | `wardrobe_silver_bell` |
-| 11 | `room_lv_cat_tower` | arranhador | ToffeeCraft | `wardrobe_feather_mantle` |
+| Nível | id | Item | Pack | Substitui | Área |
+|---|---|---|---|---|---|
+| 1 | `room_lv_ranunculus` | ranúnculos | Kelano 15 | `wardrobe_flower_crown` | chão |
+| 1 | `room_lv_heart_frame` | quadrinho de coração | ToffeeCraft | `wardrobe_knit_scarf` | parede |
+| 2 | `room_lv_fern` | samambaia | Kelano 06 | `wardrobe_moss_sweater` | chão |
+| 3 | `room_lv_mouse_toy` | ratinho de brinquedo | ToffeeCraft | `wardrobe_wool_hat` | chão |
+| 4 | `room_lv_violet` | violeta | Kelano 13 | `wardrobe_blush_bow` | chão |
+| 5 | `room_lv_cat_frame` | quadrinho de gato | ToffeeCraft | `wardrobe_mist_cape` | parede |
+| 6 | `room_lv_bonsai` | bonsai | Kelano 10 | `wardrobe_leaf_sprig` | chão |
+| 7 | `room_lv_bone_toy` | ossinho | ToffeeCraft | `wardrobe_dotted_scarf` | chão |
+| 8 | `room_lv_kennel` | casinha | ToffeeCraft | `wardrobe_patch_vest` | chão |
+| 9 | `room_lv_peace_lily` | lírio-da-paz | Kelano 12 | `wardrobe_moon_crown` | chão |
+| 10 | `room_lv_rope_toy` | corda de brinquedo | ToffeeCraft | `wardrobe_silver_bell` | chão |
+| 11 | `room_lv_cat_tower` | arranhador | ToffeeCraft | `wardrobe_feather_mantle` | chão |
 
 Os ids da coluna "Substitui" são os de `UnlockCatalog.kt` (conferidos em 2026-12-08). A tabela
 de equivalência fica em `RoomCatalog.legacyIds` e gera o SQL da migração; um teste confere que

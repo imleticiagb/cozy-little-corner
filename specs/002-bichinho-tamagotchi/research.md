@@ -91,7 +91,7 @@ dúvidas de produto foram resolvidas no `/speckit-clarify` (spec, seção Clarif
 - **Ocioso**: a cada 6–12 s parado (sorteio com `Random` injetado), toca uma variação
   (lambendo-se ou andando) se a folha tiver.
 - **Pontos do quarto**: `RoomLayout` (constantes em px da arte): chão
-  `x 8..136, y 140..248`, cama `(36, 170)`, tigela `(104, 226)`, brinquedo `(92, 206)`.
+  `x 8..136, y 140..248`, parede `x 8..136, y 16..124`, cama `(36, 170)`, tigela `(104, 226)`, brinquedo `(92, 206)`.
 - **Teste**: tabela de `PetChoreographerTest` para as 13 espécies × 5 ações, verificando que
   nenhuma lista contém `SCARED`/`CRY` e que toda ação tem pelo menos um `Play` ou `Hold`
   (SC-108).
@@ -154,8 +154,8 @@ dúvidas de produto foram resolvidas no `/speckit-clarify` (spec, seção Clarif
   existir; `DECOR` é renomeado no banco pela migração). Itens com imagens de pessoas reais ou
   de marcas dos pôsteres do pack shubibubi ficam de fora (FR-133).
 - **Arraste**: o `HouseScene` atual já arrasta itens com posição normalizada; a posição passa a
-  ser relativa ao quarto (0..1 de 144 × 256) e é limitada ao chão (`RoomLayout.floor`) pelo
-  `RoomBounds.clamp` puro.
+  ser relativa ao quarto (0..1 de 144 × 256) e é limitada à área do item (chão ou parede) pelo
+  `RoomBounds.clamp(area, x, y)` puro.
 
 ## ADRs
 
