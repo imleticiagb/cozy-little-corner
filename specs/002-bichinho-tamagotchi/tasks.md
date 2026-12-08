@@ -123,11 +123,11 @@ cartão da Início.
 **Independent Test**: relógio em 17:59 com a Casinha aberta → vira noite em até 1 min;
 repetir 05:59 → 06:00.
 
-- [ ] T036 [P] [US2] Criar `D/time/DayPhases.kt` (`of`, `nextChange`) conforme contracts/domain-rules.md, seção DayPhase
-- [ ] T037 [P] [US2] Teste `DT/time/DayPhasesTest.kt` com 05:59:59, 06:00, 17:59:59, 18:00 e 00:00 (FR-102, SC-100)
-- [ ] T038 [US2] Criar `A/core/time/DayPhaseProvider.kt` (research.md §R5): `Flow<DayPhase>` sobre `TodayProvider`, espera até `nextChange` em passos de no máximo 60 s, reemite em `ACTION_TIME_CHANGED`/`ACTION_TIMEZONE_CHANGED`/`ACTION_TIME_TICK` com receiver só enquanto coletado; registrar em `A/di/AppContainer.kt`
-- [ ] T039 [US2] Ligar `DayPhaseProvider` a `HouseViewModel` e ao ViewModel da Início; em `PixelScene`, trocar a camada do quarto com `Crossfade` de 300 ms, ou de uma vez com `LocalReducedMotion` (FR-103)
-- [ ] T040 [US2] Testes `AT/core/time/DayPhaseProviderTest.kt` (`MutableClock` 17:59:50 → 18:00 emite NIGHT em ≤ 60 s; mudança de fuso) e captura noturna da Casinha e do cartão em `AT/feature/ScreensScreenshotTest.kt`
+- [X] T036 [P] [US2] Criar `D/time/DayPhases.kt` (`of`, `nextChange`) conforme contracts/domain-rules.md, seção DayPhase
+- [X] T037 [P] [US2] Teste `DT/time/DayPhasesTest.kt` com 05:59:59, 06:00, 17:59:59, 18:00 e 00:00 (FR-102, SC-100)
+- [X] T038 [US2] Criar `A/core/time/DayPhaseProvider.kt` (research.md §R5): `Flow<DayPhase>` sobre `TodayProvider`, espera até `nextChange` em passos de no máximo 60 s, reemite em `ACTION_TIME_CHANGED`/`ACTION_TIMEZONE_CHANGED`/`ACTION_TIME_TICK` com receiver só enquanto coletado; registrar em `A/di/AppContainer.kt`
+- [X] T039 [US2] Ligar `DayPhaseProvider` a `HouseViewModel` e ao ViewModel da Início; em `PixelScene`, trocar a camada do quarto com `Crossfade` de 300 ms, ou de uma vez com `LocalReducedMotion` (FR-103)
+- [X] T040 [US2] Testes `AT/core/time/DayPhaseProviderTest.kt` (`MutableClock` 17:59:50 → 18:00 emite NIGHT em ≤ 60 s; mudança de fuso) e captura noturna da Casinha e do cartão em `AT/feature/ScreensScreenshotTest.kt`
 
 **Checkpoint**: US1 + US2 = Casinha completa de dia e de noite.
 

@@ -1,6 +1,7 @@
 package com.diariojaque.feature
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -15,11 +16,13 @@ import com.diariojaque.core.data.MediaInput
 import com.diariojaque.core.data.ScheduleInput
 import com.diariojaque.core.theme.SketchbookTheme
 import com.diariojaque.core.theme.ThemeMode
+import com.diariojaque.core.time.LocalDayPhase
 import com.diariojaque.domain.diary.DiaryEntryType
-import com.diariojaque.domain.medication.DaysMask
 import com.diariojaque.domain.meals.MealType
 import com.diariojaque.domain.media.MediaCategory
 import com.diariojaque.domain.media.WatchStatus
+import com.diariojaque.domain.medication.DaysMask
+import com.diariojaque.domain.time.DayPhase
 import com.diariojaque.feature.diary.DiaryScreen
 import com.diariojaque.feature.diary.DiaryViewModel
 import com.diariojaque.feature.home.HomeActions
@@ -40,6 +43,8 @@ import com.diariojaque.feature.wellness.water.WaterViewModel
 import com.diariojaque.testing.TestEnv
 import com.diariojaque.testing.awaitCondition
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.time.Instant
+import java.time.LocalTime
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
@@ -47,8 +52,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.Instant
-import java.time.LocalTime
 
 /**
  * Referências visuais das telas (T141, T142): cada tela com dados reais de teste nos temas
@@ -79,8 +82,17 @@ class ScreensScreenshotTest {
         env.diary.save(DiaryInput(type = DiaryEntryType.REMINDER, title = "Ligar para a vó", date = env.today, time = LocalTime.of(18, 0)))
     }
 
-    private fun shoot(name: String, mode: ThemeMode, ready: () -> Boolean, content: @Composable () -> Unit) {
-        compose.setContent { SketchbookTheme(mode, reducedMotion = true) { content() } }
+    /** No tema escuro, Casinha e cartão aparecem com o quarto de noite (T040). */
+    private fun shoot(
+        name: String,
+        mode: ThemeMode,
+        ready: () -> Boolean,
+        phase: DayPhase = DayPhase.DAY,
+        content: @Composable () -> Unit,
+    ) {
+        compose.setContent {
+            SketchbookTheme(mode, reducedMotion = true) { CompositionLocalProvider(LocalDayPhase provides phase) { content() } }
+        }
         compose.awaitCondition(10_000, ready)
         compose.onRoot().captureRoboImage("src/test/snapshots/screen_${name}_${mode.name.lowercase()}.png")
     }
@@ -88,7 +100,8 @@ class ScreensScreenshotTest {
     private fun screens(mode: ThemeMode) {
         fill()
         val home = HomeViewModel(env.homeSummary, env.water, env.time)
-        shoot("home", mode, { home.summary.value != null }) { HomeScreen(HomeActions(), home) }
+        val phase = if (mode == ThemeMode.DARK) DayPhase.NIGHT else DayPhase.DAY
+        shoot("home", mode, { home.summary.value != null }, phase) { HomeScreen(HomeActions(), home) }
     }
 
     @Test fun homeLight() = screens(ThemeMode.LIGHT)
@@ -141,7 +154,7 @@ class ScreensScreenshotTest {
     fun houseDark() {
         fill()
         val vm = HouseViewModel(env.selfCare, env.time)
-        shoot("house", ThemeMode.DARK, { vm.progress.value?.activePet != null }) { HouseScreen(viewModel = vm) }
+        shoot("house", ThemeMode.DARK, { vm.progress.value?.activePet != null }, DayPhase.NIGHT) { HouseScreen(viewModel = vm) }
     }
 
     // --- Estados vazios noturnos (T141) ---

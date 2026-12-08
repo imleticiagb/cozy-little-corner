@@ -55,6 +55,9 @@ substituído.
   para não perder os dados).
 - Q: E o ícone? → A: Os desenhos de referência, trocando pelo relógio como o quarto: perfil com
   galhadas das 06:00 às 17:59 e a figura abraçando a lua das 18:00 às 05:59.
+- Q: A noite quase não aparecia no recorte da câmera; o que fazer? → A: O próprio quarto de
+  noite foi escurecido e azulado, menos a janela e a luz da lua no chão. Bichinhos e itens dos
+  packs seguem sem recoloração.
 
 ## User Scenarios & Testing *(mandatory)*
 

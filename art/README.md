@@ -52,6 +52,9 @@ entrar no APK.
 
 - **Origem:** pixel art de 144 × 256 px e 22 cores, feita pelo Claude a pedido da autora do
   projeto (2026-12-07). Não foi verificado se algum trecho reaproveita peças dos packs abaixo.
+- **Ajuste de 2026-12-08:** `quarto-noite.png` foi escurecido (cada cor × 0,58 / 0,62 / 0,82 em
+  R/G/B, ficando azulada) para a noite aparecer no recorte da câmera da Casinha. A janela, as
+  estrelas, a lua e a mancha de luz da lua no chão ficaram como estavam; agora são 32 cores.
 - **Permissão:** de uso livre pela autora; ainda assim o repositório segue privado pelos packs.
 - **Exceção registrada:** junto com `sprites/bichinhos/`, é a única arte gerada por IA
   permitida no espaço do bichinho (constituição v1.4.0).

@@ -15,6 +15,7 @@ import com.diariojaque.core.data.SelfCareRepository
 import com.diariojaque.core.database.AppDatabase
 import com.diariojaque.core.datastore.SettingsRepository
 import com.diariojaque.core.datastore.settingsDataStore
+import com.diariojaque.core.time.DayPhaseProvider
 import com.diariojaque.core.time.TodayProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +31,7 @@ class AppContainer(
     val time: TodayProvider = TodayProvider(),
 ) {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val dayPhase = DayPhaseProvider(time)
     val settings = SettingsRepository(context.settingsDataStore)
     val selfCare = SelfCareRepository(database, settings, time)
     val seeder = CatalogSeeder(database, settings, selfCare, time)

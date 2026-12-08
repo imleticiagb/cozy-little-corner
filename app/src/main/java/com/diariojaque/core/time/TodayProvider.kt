@@ -17,6 +17,7 @@ import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneId
 
 /**
@@ -37,6 +38,9 @@ class TodayProvider(private val clockSource: () -> Clock = { Clock.systemDefault
     fun zone(): ZoneId = clock.zone
 
     fun todayDate(): LocalDate = LocalDate.now(clock)
+
+    /** Data e hora locais agora, no fuso do relógio. */
+    fun nowLocal(): LocalDateTime = LocalDateTime.now(clock)
 
     fun localDateOf(instant: Instant): LocalDate = DayBoundary.localDate(instant, clock.zone)
 

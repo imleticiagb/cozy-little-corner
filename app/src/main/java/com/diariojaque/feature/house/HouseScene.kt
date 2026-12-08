@@ -1,5 +1,8 @@
 package com.diariojaque.feature.house
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
@@ -25,6 +28,7 @@ import com.diariojaque.core.theme.LocalReducedMotion
 import com.diariojaque.core.theme.components.PixelLayer
 import com.diariojaque.core.theme.components.PixelScene
 import com.diariojaque.core.theme.illustration.PixelArt
+import com.diariojaque.core.time.LocalDayPhase
 import com.diariojaque.domain.gamification.RoomCatalog
 import com.diariojaque.domain.pixel.ArtPoint
 import com.diariojaque.domain.pixel.ArtRect
@@ -41,10 +45,11 @@ import com.diariojaque.domain.pixel.RoomLayout
 import com.diariojaque.domain.pixel.SceneScale
 import com.diariojaque.domain.pixel.SpriteSheet
 import com.diariojaque.domain.pixel.Step
-import kotlinx.coroutines.delay
+import com.diariojaque.domain.time.DayPhase
 import kotlin.math.abs
 import kotlin.math.sign
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 
 /** 8 quadros por segundo, em degrau (constituição, tabela de movimento). */
 const val FRAME_MILLIS = 125L
@@ -81,7 +86,7 @@ fun HouseScene(
     items: List<PlacedRoomItem>,
     scale: Int,
     modifier: Modifier = Modifier,
-    room: String = PixelArt.ROOM_DAY,
+    phase: DayPhase = LocalDayPhase.current,
     reaction: Reaction? = null,
     activity: PetActivity = PetActivity.IDLE,
     onReactionFinished: (Long) -> Unit = {},
@@ -121,8 +126,8 @@ fun HouseScene(
         }
     }
 
+    // Camadas sem o quarto; o quarto de dia ou de noite entra na troca abaixo (FR-102, FR-103).
     val layers = buildList {
-        add(PixelLayer.Room(room))
         val placed = items.filter { it.placed }.mapNotNull { item ->
             val def = RoomCatalog.item(item.itemId) ?: return@mapNotNull null
             Triple(item, def, RoomBounds.toArtPoint(item.x!!, item.y!!))
@@ -147,13 +152,17 @@ fun HouseScene(
     val description = pet?.let { "${it.name} está ${activity.label}" }
     val density = LocalDensity.current.density
     val unit = kotlin.math.round(scale * density)
+    // Câmera (FR-105): janela do quarto que acompanha o bichinho.
+    val crop = viewport?.let { Camera.follow(state.position, it.first, it.second) }
     Box(modifier) {
-        if (viewport == null) {
-            PixelScene(scale = scale, layers = layers, description = description)
-        } else {
-            // Câmera (FR-105): janela do quarto que acompanha o bichinho.
-            val crop = Camera.follow(state.position, viewport.first, viewport.second)
-            PixelScene(scale = scale, layers = layers, description = description, crop = crop)
+        // Esmaece 300 ms entre dia e noite; com redução de movimento, troca de uma vez.
+        Crossfade(targetState = phase, animationSpec = if (reducedMotion) snap() else tween(DAY_NIGHT_FADE_MS), label = "dia-noite") { p ->
+            val room = PixelLayer.Room(if (p == DayPhase.DAY) PixelArt.ROOM_DAY else PixelArt.ROOM_NIGHT)
+            if (crop == null) {
+                PixelScene(scale = scale, layers = listOf(room) + layers, description = description)
+            } else {
+                PixelScene(scale = scale, layers = listOf(room) + layers, description = description, crop = crop)
+            }
         }
         if (onMoveItem != null && viewport == null) {
             items.filter { it.placed }.forEach { item ->
@@ -179,6 +188,7 @@ fun HouseScene(
 }
 
 private const val FLAT_ITEM = "room_xp_rug"
+private const val DAY_NIGHT_FADE_MS = 300
 
 @Composable
 private fun DragHandle(rect: ArtRect, unitPx: Float, onDrop: (Float, Float) -> Unit, key: Any) {
