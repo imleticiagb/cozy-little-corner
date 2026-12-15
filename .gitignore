@@ -24,3 +24,11 @@ Thumbs.db
 *.tmp
 *.log
 .env*
+
+# Firebase config (author-only, never commit)
+google-services.json
+
+# Testes das regras do Firestore (spec 004)
+firebase/node_modules/
+firebase/*-debug.log
+firebase/package-lock.json

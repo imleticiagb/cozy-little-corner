@@ -58,7 +58,8 @@ object MigrationChecks {
         assertEquals(listOf(11L, 12L, 13L, 14L, 15L), items.values.map { it[2] })
         val candles = items.getValue("room_xp_candles")
         assertEquals(0.14, candles[3] as Double, 1e-5)
-        assertEquals((140 + 0.62 * 108) / 256, candles[4] as Double, 1e-5)
+        // As velas ficam na parede (na prateleira), então vão para o pé da parede.
+        assertEquals(RoomLayout.wall.bottom / 256.0, candles[4] as Double, 1e-5)
         val rose = items.getValue("room_xp_rose_frame") // de parede: vai para a parede
         assertEquals(RoomLayout.wall.bottom / 256.0, rose[4] as Double, 1e-5)
         assertNull(items.getValue("room_xp_side_table")[3])

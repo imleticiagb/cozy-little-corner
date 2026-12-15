@@ -1,3 +1,21 @@
+<!--
+Sync Impact Report
+- Version change: 1.6.1 → 1.7.0 (MINOR: nova seção "Conta e amizades" e expansão material dos
+  Princípios V e XIV para a spec 004)
+- Modified principles:
+  - III. Experiência Android Offline-First: login e nuvem nunca são exigidos
+  - V. Privacidade Local por Padrão: sincronização opcional com o Firebase na conta da pessoa;
+    diário e medicamentos nunca saem do aparelho
+  - XIV. Entrega via APK Instalável: envio particular a uma única amiga da autora
+- Added sections: "Conta e amizades" em Restrições Técnicas e de Produto
+- Modified sections: "Rede" (Firebase Auth e Firestore), "Desenhos de referência" (origem
+  declarada pela autora: gerados por IA), "Módulos de produto"
+- Removed sections: nenhuma
+- Templates: nenhum template alterado (lidos em tempo de execução)
+- Follow-up TODOs: atualizar `art/README.md` (origem dos desenhos e decisão de licenças) e a
+  spec 001 FR-000f (backup na nuvem) dentro da spec 004
+-->
+
 # Diário Jaque Constitution
 
 Diário Jaque é um aplicativo Android de organização pessoal, autocuidado, diário e gamificação
@@ -47,6 +65,11 @@ novos módulos (diário, água, refeições, medicamentos, filmes, séries, bich
   visuais carregados da rede MUST NOT ser usados.
 - Qualquer recurso que dependa de rede MUST ser opcional e degradar de forma explícita e
   amigável quando offline, sem bloquear as funcionalidades principais.
+- Entrar com a conta Google é opcional: o app MUST funcionar por completo sem login, e sem
+  internet com ou sem login (as mudanças feitas offline sincronizam depois).
+- Capas de obras e álbuns informadas por link são conteúdo escolhido pela pessoa, não arte da
+  interface; podem ser carregadas da rede com cache e ilustração substituta. A proibição de
+  recursos visuais carregados da rede vale para a arte da interface.
 
 **Justificativa**: o app é uma ferramenta pessoal de uso diário e precisa estar sempre disponível,
 com a mesma aparência na primeira abertura, com ou sem internet.
@@ -76,6 +99,13 @@ perdidos por erro de software.
 - Permissões Android MUST ser limitadas ao mínimo necessário e solicitadas no momento de uso,
   com explicação do motivo.
 - Exportação ou backup de dados, se existir, MUST ser iniciado pela própria pessoa usuária.
+- Sincronização na nuvem: só depois de a pessoa entrar com a conta Google e ligar a
+  sincronização, vendo antes o que vai para a nuvem. Os dados vão para o Firebase (Firestore do
+  projeto `cozy-little-corner`, região `southamerica-east1`), guardados na conta da própria
+  pessoa e protegidos por regras de acesso que só deixam a dona ler e escrever o que é dela.
+- Diário e medicamentos MUST NOT sair do aparelho, nem para a nuvem nem para amigos.
+- A pessoa MUST poder desligar a sincronização, sair da conta e apagar da nuvem tudo o que é
+  dela (perfil, dados sincronizados e amizades), com confirmação; os dados do aparelho ficam.
 
 **Justificativa**: diário, saúde e hábitos são informações sensíveis.
 
@@ -228,12 +258,15 @@ esse propósito e a atmosfera quieta do app.
 - O build MUST ser reproduzível sem etapas manuais não documentadas.
 - Uma entrega MUST NOT ser considerada válida se o APK não compilar, não instalar ou falhar ao
   abrir em um dispositivo ou emulador Android suportado.
-- O APK é de uso pessoal. Enquanto contiver arte de origem desconhecida ou sem permissão
-  confirmada (hoje, os quatro desenhos de referência), ou arte cuja licença proíbe uso
-  comercial ou redistribuição (hoje, as versões grátis dos packs da casinha), ele MUST NOT ser
-  distribuído publicamente: nada de loja, link público, repositório público com os arquivos ou
-  envio a terceiros. Para distribuir, essa arte MUST ser removida ou ter a licença adequada
-  antes.
+- O APK é de uso pessoal e não comercial e MUST NOT ser distribuído publicamente: nada de
+  loja, link público ou repositório público com os arquivos.
+- Exceção decidida pela autora em 2026-12-09: o APK MAY ser enviado em particular, sem custo,
+  a uma única amiga dela, para as duas usarem as amizades. A autora considerou que isso cabe
+  nas licenças não comerciais dos packs da casinha (shubibubi, Kelano) e assumiu a ressalva da
+  versão grátis da ToffeeCraft, que diz "uso pessoal; não redistribuir". Enviar a qualquer
+  outra pessoa MUST ser uma nova emenda.
+- Para distribuir além disso, a arte com licença restrita MUST ser removida ou ter a licença
+  adequada antes.
 
 **Justificativa**: o produto final é um app utilizável, não apenas código-fonte.
 
@@ -410,10 +443,10 @@ Restrições derivadas do Princípio VI:
 Quatro desenhos em grafite e pastel definem a estética e MUST ser empacotados no APK, guardados
 no repositório em `art/reference/` e copiados para `res/drawable-nodpi`.
 
-Origem: desconhecida. O primeiro desenho circula no Duitang como avatar, com crédito não
-confirmado a @conyang_316; a busca no perfil dessa artista não encontrou nenhum dos quatro, e
-há sinais de que possam ter sido gerados por IA. Por isso valem a restrição de distribuição do
-Princípio XIV e o registro em `art/README.md` do Princípio XIII.
+Origem: gerados por IA, segundo a autora (declaração de 2026-12-09). Nota mantida da busca
+reversa de 2026-12-07: o primeiro desenho circula no Duitang como avatar, com crédito não
+confirmado a @conyang_316, cuja busca no perfil não encontrou nenhum dos quatro. Valem a regra
+de distribuição do Princípio XIV e o registro em `art/README.md` do Princípio XIII.
 
 | Desenho | O que ensina |
 |---|---|
@@ -490,9 +523,30 @@ Princípio XIV e o registro em `art/README.md` do Princípio XIII.
   (Princípio XIV).
 - **Armazenamento**: banco de dados local no dispositivo, com migrações versionadas
   (Princípio IV).
-- **Rede**: nenhuma funcionalidade principal pode depender de internet (Princípio III).
-- **Módulos de produto**: diário, medicamentos, água, refeições, filmes, séries, progresso/XP e
-  bichinhos virtuais. Cada módulo MUST respeitar os princípios II, IV, IX e XI.
+- **Rede**: nenhuma funcionalidade principal pode depender de internet (Princípio III). Os
+  serviços online opcionais permitidos são a busca de obras no TMDB e a busca de álbuns no
+  MusicBrainz (com capas do Cover Art Archive), só de leitura. Cada um MUST vir desligado
+  (inclusive em atualizações), ser ligado por consentimento próprio depois de a pessoa ver o que
+  é enviado e poder ser desligado a qualquer momento; só o texto buscado pode sair do aparelho.
+  As chaves de acesso MUST NOT ser gravadas no repositório. Além desses, o Firebase
+  Authentication (só login Google) e o Firestore MAY ser usados, só para a conta, a
+  sincronização e as amizades; Analytics, Crashlytics, publicidade ou qualquer outro SDK de
+  rastreamento do Firebase MUST NOT ser incluídos. O `google-services.json` MUST NOT ser
+  gravado no repositório.
+- **Histórico de músicas**: o app pode contar as músicas que tocam no aparelho lendo as sessões
+  de mídia, o que exige o "Acesso a notificações" do Android. Esse acesso MUST ser pedido só na
+  seção de histórico, com a explicação do que o Android avisa e do que o app realmente lê
+  (título, artista, álbum, duração e capa da música); o conteúdo das notificações MUST NOT ser lido
+  nem guardado. As escutas e as miniaturas das capas ficam só no aparelho, a contagem MUST poder ser pausada e o histórico
+  MUST poder ser apagado (com confirmação).
+- **Conta e amizades**: a amizade MUST nascer de um pedido aceito pela outra pessoa; qualquer
+  uma das duas MUST poder desfazer a amizade e bloquear, e quem bloqueia some para a outra
+  (sem aviso a ela). Amigos só veem o que a pessoa liberou, item por item, com um interruptor
+  para cada um: música, séries e filmes, álbuns e bichinho. Tudo começa escondido até a pessoa
+  liberar; diário e medicamentos nunca aparecem. A busca de amigos MUST exigir o código ou o
+  e-mail exato da pessoa (sem lista pública de perfis).
+- **Módulos de produto**: diário, medicamentos, água, refeições, filmes, séries, música
+  (álbuns), progresso/XP, bichinhos virtuais e conta e amizades (opcional). Cada módulo MUST respeitar os princípios II, IV, IX e XI.
 - **Hierarquia de precedência em conflitos**: Segurança funcional (X) e Privacidade (V) >
   Integridade de dados (IV) > Acessibilidade (VI) > Gamificação responsável (XI) > Identidade e
   consistência visual (VII, VIII, XV, XVI e Sistema de Design) > demais princípios.
@@ -543,4 +597,4 @@ Portões obrigatórios antes de considerar uma funcionalidade concluída:
 - Complexidade ou exceções MUST ser justificadas e registradas; exceções não registradas são
   consideradas violações.
 
-**Version**: 1.4.1 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-08
+**Version**: 1.7.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-09

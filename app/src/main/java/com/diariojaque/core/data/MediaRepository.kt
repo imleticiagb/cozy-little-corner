@@ -11,6 +11,7 @@ import com.diariojaque.domain.media.MediaFilter
 import com.diariojaque.domain.media.MediaQuery
 import com.diariojaque.domain.media.TextNormalizer
 import com.diariojaque.domain.media.WatchStatus
+import com.diariojaque.domain.online.OnlineText
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -33,6 +34,10 @@ data class MediaInput(
     val rating: Int? = null,
     val favorite: Boolean = false,
     val cover: CoverChange = CoverChange.Keep,
+    /** Sinopse (spec 003 FR-213). */
+    val synopsis: String? = null,
+    /** Referência do TMDB; `null` mantém a que a obra já tinha. */
+    val tmdbRef: String? = null,
 )
 
 data class MediaItem(
@@ -48,6 +53,8 @@ data class MediaItem(
     val notes: String?,
     val rating: Int?,
     val favorite: Boolean,
+    val synopsis: String? = null,
+    val tmdbRef: String? = null,
 )
 
 /** Catálogo de obras (FR-033 a FR-041; data-model.md MediaItemEntity). */
@@ -73,6 +80,7 @@ class MediaRepository(
             title.isEmpty() -> "Informe o título."
             title.length > MediaFilter.MAX_TITLE_LENGTH -> "Use até ${MediaFilter.MAX_TITLE_LENGTH} caracteres."
             (input.notes?.length ?: 0) > MediaFilter.MAX_NOTES_LENGTH -> "Observações com até ${MediaFilter.MAX_NOTES_LENGTH} caracteres."
+            (input.synopsis?.trim()?.length ?: 0) > OnlineText.MAX_SYNOPSIS -> "Sinopse com até ${OnlineText.MAX_SYNOPSIS} caracteres."
             input.rating != null && input.rating !in 1..5 -> "Avaliação de 1 a 5."
             (input.season ?: 1) < 1 || (input.episode ?: 1) < 1 -> "Temporada e episódio começam em 1."
             input.cover is CoverChange.Link && !MediaFilter.isValidCoverUrl(input.cover.url) -> "Use um link que comece com http:// ou https://."
@@ -112,6 +120,8 @@ class MediaRepository(
                     favorite = input.favorite,
                     createdAt = existing?.createdAt ?: now,
                     updatedAt = now,
+                    synopsis = input.synopsis?.trim()?.ifEmpty { null },
+                    tmdbRef = input.tmdbRef ?: existing?.tmdbRef,
                 )
                 if (existing == null) dao.insert(entity) else entity.id.also { dao.update(entity) }
             }
@@ -156,5 +166,10 @@ class MediaRepository(
         notes = notes,
         rating = rating,
         favorite = favorite,
+        synopsis = synopsis,
+        tmdbRef = tmdbRef,
     )
+
+    /** Obra já guardada a partir do mesmo resultado do TMDB (aviso de repetido). */
+    suspend fun findByTmdbRef(ref: String): MediaItem? = dao.findByTmdbRef(ref)?.toItem()
 }

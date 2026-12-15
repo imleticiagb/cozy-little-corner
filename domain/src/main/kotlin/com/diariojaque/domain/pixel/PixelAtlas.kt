@@ -23,8 +23,12 @@ object PixelAtlas {
      * 12 px. Os objetos dele entram reduzidos para a mesma proporção.
      */
     const val TOFFEE_SCALE = 0.3f
+    const val FRAME_SCALE = 0.5f
 
     private fun toffee(x: Int, y: Int, w: Int, h: Int) = AtlasRef(TOFFEE, ArtRect(x, y, w, h), TOFFEE_SCALE)
+
+    /** Quadrinhos de parede: com a redução dos brinquedos ficariam com 10 px, pequenos demais para a parede. */
+    private fun toffeeFrame(x: Int, y: Int, w: Int, h: Int) = AtlasRef(TOFFEE, ArtRect(x, y, w, h), FRAME_SCALE)
     private fun interior(x: Int, y: Int, w: Int, h: Int) = AtlasRef(INTERIOR, ArtRect(x, y, w, h))
     private fun plant(file: String, x: Int, y: Int, w: Int, h: Int) =
         AtlasRef("px_plant_$file", ArtRect(x, y, w, h))
@@ -43,11 +47,11 @@ object PixelAtlas {
         "room_xp_yarn" to toffee(98, 162, 45, 13),
         "room_xp_macrame" to plant("18_macrame_hanger", 6, 1, 20, 30),
         "room_lv_ranunculus" to plant("15_ranunculus", 6, 3, 20, 27),
-        "room_lv_heart_frame" to toffee(7, 224, 17, 32),
+        "room_lv_heart_frame" to toffeeFrame(7, 224, 17, 32),
         "room_lv_fern" to plant("06_fern_basket", 3, 4, 27, 27),
         "room_lv_mouse_toy" to toffee(35, 104, 27, 16),
         "room_lv_violet" to plant("13_african_violet", 7, 9, 18, 22),
-        "room_lv_cat_frame" to toffee(71, 224, 17, 32),
+        "room_lv_cat_frame" to toffeeFrame(71, 224, 17, 32),
         "room_lv_bonsai" to plant("10_bonsai", 3, 2, 26, 29),
         "room_lv_bone_toy" to toffee(101, 145, 23, 15),
         "room_lv_kennel" to toffee(145, 83, 62, 54),

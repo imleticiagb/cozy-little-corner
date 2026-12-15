@@ -21,6 +21,11 @@ import com.diariojaque.R
 import com.diariojaque.core.theme.SketchTheme
 import com.diariojaque.core.theme.components.BottomBarItem
 import com.diariojaque.core.theme.components.SketchBottomBar
+import com.diariojaque.core.theme.LocalPaperPalette
+import com.diariojaque.core.theme.ScreenMood
+import com.diariojaque.core.theme.withMood
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import com.diariojaque.domain.diary.DiaryEntryType
 import com.diariojaque.domain.diary.QuickFilter
 import com.diariojaque.feature.diary.DiaryEntryEditScreen
@@ -33,8 +38,10 @@ import com.diariojaque.feature.house.HouseScreen
 import com.diariojaque.feature.house.PetCollectionScreen
 import com.diariojaque.feature.media.MediaEditScreen
 import com.diariojaque.feature.media.MediaScreen
+import com.diariojaque.feature.music.MusicScreen
 import com.diariojaque.feature.settings.CreditsScreen
 import com.diariojaque.feature.settings.SettingsScreen
+import com.diariojaque.feature.friends.FriendsScreen
 import com.diariojaque.feature.welcome.WelcomeScreen
 import com.diariojaque.feature.wellness.meals.MealEditScreen
 import com.diariojaque.feature.wellness.meals.MealsScreen
@@ -49,11 +56,12 @@ private data class TopLevel(val route: Any, val item: BottomBarItem)
 private val topLevels = listOf(
     TopLevel(Home, BottomBarItem("Início", R.drawable.ic_home)),
     TopLevel(Media, BottomBarItem("Séries", R.drawable.ic_series)),
+    TopLevel(Music(), BottomBarItem("Música", R.drawable.ic_music)),
     TopLevel(Diary(), BottomBarItem("Diário", R.drawable.ic_diary)),
     TopLevel(House, BottomBarItem("Casinha", R.drawable.ic_house)),
 )
 
-/** Navega para uma das quatro áreas sem empilhar repetidos e restaurando o estado (contracts/navigation.md). */
+/** Navega para uma das cinco áreas sem empilhar repetidos e restaurando o estado (contracts/navigation.md). */
 fun NavHostController.navigateTopLevel(route: Any) {
     navigate(route) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
@@ -64,7 +72,7 @@ fun NavHostController.navigateTopLevel(route: Any) {
 
 /**
  * Grafo de navegação com crossfade de 300 ms e sem deslize lateral (FR-008). A barra inferior
- * aparece nas quatro áreas principais.
+ * aparece nas cinco áreas principais (spec 003: Música entre Séries e Diário).
  */
 @Composable
 fun AppNavHost(
@@ -83,8 +91,9 @@ fun AppNavHost(
         destination == null -> 0
         destination.hasRoute<Home>() -> 0
         destination.hasRoute<Media>() -> 1
-        destination.hasRoute<Diary>() -> 2
-        destination.hasRoute<House>() -> 3
+        destination.hasRoute<Music>() -> 2
+        destination.hasRoute<Diary>() -> 3
+        destination.hasRoute<House>() -> 4
         else -> -1
     }
 
@@ -125,12 +134,20 @@ fun AppNavHost(
                             },
                             openHouse = { navController.navigateTopLevel(House) },
                             write = { navController.navigate(DiaryEntryEdit(type = DiaryEntryType.NOTE.name)) },
+                            openFriends = { navController.navigate(Friends) },
+                            // A tela da amiga chega na US3; até lá, o cartão abre a lista de amizades.
+                            openFriend = { navController.navigate(Friends) },
                         ),
                     )
                 }
                 composable<Settings> {
-                    SettingsScreen(onBack = navController::popBackStack, onOpenCredits = { navController.navigate(Credits) })
+                    SettingsScreen(
+                        onBack = navController::popBackStack,
+                        onOpenCredits = { navController.navigate(Credits) },
+                        onOpenFriends = { navController.navigate(Friends) },
+                    )
                 }
+                composable<Friends> { FriendsScreen(onBack = navController::popBackStack) }
                 composable<Credits> { CreditsScreen(onBack = navController::popBackStack) }
                 composable<Medications> { entry ->
                     val route = entry.toRoute<Medications>()
@@ -172,8 +189,15 @@ fun AppNavHost(
                     MediaScreen(onAdd = { navController.navigate(MediaEdit()) }, onEdit = { navController.navigate(MediaEdit(it)) })
                 }
                 composable<MediaEdit> { entry ->
-                    MediaEditScreen(id = entry.toRoute<MediaEdit>().id, onDone = { navController.popBackStack() })
+                    MediaEditScreen(
+                        id = entry.toRoute<MediaEdit>().id,
+                        onDone = { navController.popBackStack() },
+                        onOpenExisting = { existing ->
+                            navController.navigate(MediaEdit(existing)) { popUpTo<MediaEdit> { inclusive = true } }
+                        },
+                    )
                 }
+                composable<Music> { MusicScreen() }
                 composable<Diary> { entry ->
                     val route = entry.toRoute<Diary>()
                     DiaryScreen(
@@ -204,11 +228,21 @@ fun AppNavHost(
             }
         }
         if (selected >= 0) {
-            SketchBottomBar(
-                items = topLevels.map { it.item },
-                selectedIndex = selected,
-                onSelect = { index -> navController.navigateTopLevel(topLevels[index].route) },
-            )
+            // A barra acompanha a cor da aba aberta (Séries rosa, Música azul, Diário grafite).
+            val mood = when (selected) {
+                1 -> ScreenMood.CORAL
+                2 -> ScreenMood.BLUE
+                3 -> ScreenMood.GRAPHITE
+                else -> null
+            }
+            val palette = SketchTheme.palette
+            CompositionLocalProvider(LocalPaperPalette provides remember(palette, mood) { palette.withMood(mood) }) {
+                SketchBottomBar(
+                    items = topLevels.map { it.item },
+                    selectedIndex = selected,
+                    onSelect = { index -> navController.navigateTopLevel(topLevels[index].route) },
+                )
+            }
         }
     }
 }

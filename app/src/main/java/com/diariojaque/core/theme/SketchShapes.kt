@@ -64,8 +64,19 @@ object SketchSizes {
     val illustrationSmall = 96.dp
     val illustrationMedium = 160.dp
     val illustrationLarge = 240.dp
+    /** Desenho redondo no topo de Séries, Música e Diário. */
+    val headerArt = 200.dp
     val coverWidth = 72.dp
     val coverHeight = 104.dp
+    /** Capa pequena nos resultados das buscas online (spec 003). */
+    val resultCoverWidth = 48.dp
+    val resultCoverHeight = 72.dp
+    /** Miniatura quadrada da capa no histórico de músicas (spec 003 FR-235). */
+    val listenArt = 48.dp
+    /** Altura mínima da barra de scrobbles nos rankings (FR-234). */
+    val rankBarHeight = 28.dp
+    /** Largura mínima dos menus suspensos, para todos terem o mesmo tamanho. */
+    val dropdownMinWidth = 136.dp
     val bottomBarHeight = 64.dp
     val riseOffset = 8.dp
     val blurRadius = 6.dp

@@ -1,0 +1,99 @@
+rules_version = '2';
+
+// Regras do Firestore do cozy little corner (spec 004, contracts/cloud.md §2).
+// Sem Cloud Functions: estas regras são a única barreira de acesso (ADR 0014).
+// Tudo o que não está liberado abaixo é negado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    // Caminhos com a coleção escrita por extenso: "$(x)" vira um segmento só, então uma barra dentro
+    // dele não separa coleção e documento.
+    function pair(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function requestExists(from, to) { return exists(/databases/$(database)/documents/requests/$(from + '_' + to)); }
+    function friendsWith(other) { return exists(/databases/$(database)/documents/friendships/$(pair(me(), other))); }
+    function requestBetween(other) { return requestExists(me(), other) || requestExists(other, me()); }
+    function blocked(who, whom) { return exists(/databases/$(database)/documents/blocks/$(who + '_' + whom)); }
+    // Ler ou apagar um documento que não existe não revela nada e não muda nada; sem isto, um lote
+    // que apaga "os dois pedidos" falharia quando só existe um.
+    function absent() { return resource == null; }
+    function nicknameOk(n) { return n is string && n.size() >= 1 && n.size() <= 30; }
+
+    // Dados só da dona (e-mail, data de entrada, sincronização ligada).
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    // Apelido e código: a dona, as amigas e quem tem pedido com ela (FR-304, FR-312).
+    match /profiles/{uid} {
+      allow read: if signedIn() && (me() == uid || friendsWith(uid) || requestBetween(uid));
+      allow create: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'code'])
+        && nicknameOk(request.resource.data.nickname)
+        && request.resource.data.code is string && request.resource.data.code.size() == 8;
+      allow update: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'code'])
+        && nicknameOk(request.resource.data.nickname)
+        && request.resource.data.code == resource.data.code;
+      allow delete: if signedIn() && me() == uid;
+    }
+
+    // Busca exata por código ou hash do e-mail: só por id, nunca listando (FR-310).
+    match /lookup/{key} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.uid == me()
+        && request.resource.data.keys().hasOnly(['uid']);
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.uid == me();
+    }
+
+    // Pedidos: id de-para; não sai se houver bloqueio de qualquer lado ou se já forem amigas.
+    match /requests/{id} {
+      allow read: if signedIn() && (absent() || resource.data.from == me() || resource.data.to == me());
+      allow create: if signedIn()
+        && request.resource.data.from == me()
+        && id == me() + '_' + request.resource.data.to
+        && request.resource.data.to != me()
+        && request.resource.data.keys().hasOnly(['from', 'to', 'fromNickname', 'createdAt'])
+        && nicknameOk(request.resource.data.fromNickname)
+        && !blocked(request.resource.data.to, me())
+        && !blocked(me(), request.resource.data.to)
+        && !friendsWith(request.resource.data.to);
+      allow update: if false;
+      allow delete: if signedIn() && (absent() || resource.data.from == me() || resource.data.to == me());
+    }
+
+    // Amizade: nasce só com o pedido da outra pessoa para mim (FR-313).
+    match /friendships/{id} {
+      allow read: if signedIn() && (absent() || me() in resource.data.members);
+      allow create: if signedIn()
+        && request.resource.data.members is list
+        && request.resource.data.members.size() == 2
+        && me() in request.resource.data.members
+        && id == pair(request.resource.data.members[0], request.resource.data.members[1])
+        && requestExists(request.resource.data.members[0] == me()
+              ? request.resource.data.members[1] : request.resource.data.members[0], me())
+        && !blocked(request.resource.data.members[0], request.resource.data.members[1])
+        && !blocked(request.resource.data.members[1], request.resource.data.members[0]);
+      allow update: if false;
+      allow delete: if signedIn() && (absent() || me() in resource.data.members);
+    }
+
+    // Bloqueio: só quem bloqueou vê e desfaz; a bloqueada nunca sabe (FR-315).
+    match /blocks/{id} {
+      // Só ids que começam com o meu uid: assim a bloqueada não consegue sondar (ler ou apagar)
+      // o bloqueio de outra pessoa para descobrir que ele existe.
+      allow get, delete: if signedIn() && id.matches('^' + me() + '_.+');
+      // A lista de bloqueadas só sai filtrando por "by == eu" (provado pelo filtro da consulta).
+      allow list: if signedIn() && resource.data.by == me();
+      allow create: if signedIn()
+        && request.resource.data.by == me()
+        && request.resource.data.blocked != me()
+        && id == me() + '_' + request.resource.data.blocked
+        && nicknameOk(request.resource.data.nickname);
+      allow update: if false;
+    }
+  }
+}

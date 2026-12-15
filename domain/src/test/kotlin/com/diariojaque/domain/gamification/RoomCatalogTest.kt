@@ -24,7 +24,8 @@ class RoomCatalogTest {
         assertEquals(24, RoomCatalog.items.map { it.id }.toSet().size)
         assertEquals(12, RoomCatalog.items.count { it.unlock is RoomUnlock.ByXp })
         assertEquals(12, RoomCatalog.items.count { it.unlock is RoomUnlock.ByLevel })
-        assertEquals(6, RoomCatalog.items.count { it.area == RoomArea.WALL })
+        // Quadros, plantas penduradas, floreira, prateleira e velas.
+        assertEquals(8, RoomCatalog.items.count { it.area == RoomArea.WALL })
     }
 
     @Test

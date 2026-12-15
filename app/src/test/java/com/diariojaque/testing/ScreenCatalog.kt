@@ -56,7 +56,23 @@ fun TestEnv.typicalDayScreens(): List<CatalogScreen> {
     val mediaVm = MediaViewModel(media)
     val diaryVm = DiaryViewModel(diary, time)
     val house = HouseViewModel(selfCare, time)
-    val settingsVm = SettingsViewModel(settings)
+    val settingsVm = SettingsViewModel(settings) { true }
+    // Spec 003: cadastro de obra com resultados do TMDB (rede falsa, serviço ligado).
+    runBlocking { settings.setOnline(com.diariojaque.core.online.OnlineService.TMDB, true) }
+    val tmdb = FakeHttp { 200 to fixture("tmdb_multi_mushishi.json") }
+    val editVm = com.diariojaque.feature.media.MediaEditViewModel(
+        media, null, com.diariojaque.core.online.OnlineServices(settings, tmdb.client, "token-falso"), settings,
+    )
+    editVm.search?.onQueryChange("mushishi")
+    // Spec 003: aba Música, histórico local (músicas por dia e rankings).
+    seedListens()
+    val historyVm = com.diariojaque.feature.music.HistoryViewModel(
+        listening, settings, kotlinx.coroutines.flow.MutableStateFlow(playingIvy), time,
+    ) { true }
+    val rankingVm = com.diariojaque.feature.music.HistoryViewModel(
+        listening, settings, kotlinx.coroutines.flow.MutableStateFlow(null), time,
+    ) { true }.also { it.setView(com.diariojaque.feature.music.MusicView.TRACKS) }
+    val accountVm = com.diariojaque.feature.account.AccountViewModel(FakeAccountGateway(), FakeCloudStore(FakeCloudBackend()), settings)
     return listOf(
         CatalogScreen("Início", { home.summary.value != null }) { HomeScreen(HomeActions(), home) },
         CatalogScreen("Água", { waterVm.day.value.totalMl > 0 }) { WaterScreen({}, {}, viewModel = waterVm) },
@@ -67,6 +83,18 @@ fun TestEnv.typicalDayScreens(): List<CatalogScreen> {
         CatalogScreen("Casinha", { house.progress.value?.activePet != null }) { HouseScreen(viewModel = house) },
         CatalogScreen("Coleção", { house.progress.value != null }) { PetCollectionScreen({}, house) },
         CatalogScreen("Decorar", { house.progress.value != null }) { DecorateScreen({}, house) },
-        CatalogScreen("Configurações", { true }) { SettingsScreen({}, settingsVm) },
+        CatalogScreen("Configurações", { true }) {
+            // Conta falsa e desconectada: não depende de o google-services.json existir.
+            SettingsScreen({}, settingsVm, accountViewModel = accountVm)
+        },
+        CatalogScreen("Música", { historyVm.days.value?.isNotEmpty() == true }) {
+            com.diariojaque.feature.music.MusicScreen(viewModel = historyVm)
+        },
+        CatalogScreen("Mais ouvidas", { rankingVm.topTracks.value.isNotEmpty() }) {
+            com.diariojaque.feature.music.MusicScreen(viewModel = rankingVm)
+        },
+        CatalogScreen("Nova obra", { editVm.search?.ui?.value?.results?.isNotEmpty() == true }) {
+            com.diariojaque.feature.media.MediaEditScreen(id = null, onDone = {}, viewModel = editVm)
+        },
     )
 }

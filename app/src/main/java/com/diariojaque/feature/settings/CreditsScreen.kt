@@ -29,8 +29,23 @@ fun CreditsScreen(onBack: () -> Unit) {
         items(packs, key = { it.work }) { CreditCard(it) }
         item { SectionTitle("Outras artes") }
         items(others, key = { it.work }) { CreditCard(it) }
+        item { SectionTitle("Dados e capas") }
+        item {
+            PencilStrokeCard(Modifier.fillMaxWidth(), seed = 31) {
+                SelectionContainer {
+                    Column(verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x1)) {
+                        SketchText(TMDB_NOTICE)
+                        SketchText(MUSIC_NOTICE)
+                    }
+                }
+            }
+        }
     }
 }
+
+/** Atribuições pedidas pelos termos dos serviços (spec 003, research.md R10); só texto. */
+internal const val TMDB_NOTICE = "Este app usa a API do TMDB, mas não é endossado nem certificado pelo TMDB."
+internal const val MUSIC_NOTICE = "Dados de álbuns do MusicBrainz (MetaBrainz Foundation); capas do Cover Art Archive."
 
 @Composable
 private fun CreditCard(credit: ArtCredit) {

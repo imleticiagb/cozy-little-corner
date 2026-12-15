@@ -43,7 +43,8 @@ class TestEnv(start: Instant = Instant.parse("2026-12-06T12:00:00Z")) {
     val context: Context = ApplicationProvider.getApplicationContext()
     val clock = MutableClock(start)
     val time = TodayProvider { clock }
-    val db: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
+    val db: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+        .addCallback(com.diariojaque.core.database.SyncTriggers.callback).allowMainThreadQueries().build()
     private val file = File.createTempFile("settings", ".preferences_pb", context.cacheDir).also { it.delete() }
     val settings = SettingsRepository(
         PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)) { file },
@@ -56,6 +57,9 @@ class TestEnv(start: Instant = Instant.parse("2026-12-06T12:00:00Z")) {
     val homeSummary = HomeSummaryRepository(db, medications, water, meals, selfCare, time)
     val covers = CoverStorage(context)
     val media = MediaRepository(db, covers, time)
+    val albums = com.diariojaque.core.data.AlbumRepository(db, covers, time)
+    val listeningArtDir = File(context.cacheDir, "listen_art_test_${System.nanoTime()}")
+    val listening = com.diariojaque.core.listening.ListeningRepository(db, time, com.diariojaque.core.listening.ListeningArt(listeningArtDir))
     val reminders = ReminderScheduler(context, time::zone)
     val diary = DiaryRepository(db, selfCare, reminders, time)
 
@@ -67,5 +71,6 @@ class TestEnv(start: Instant = Instant.parse("2026-12-06T12:00:00Z")) {
     fun close() {
         db.close()
         file.delete()
+        listeningArtDir.deleteRecursively()
     }
 }

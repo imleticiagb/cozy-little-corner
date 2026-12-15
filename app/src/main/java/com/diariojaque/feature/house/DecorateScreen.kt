@@ -121,10 +121,11 @@ private fun lockedText(def: RoomItemDef): String = when (val u = def.unlock) {
     is RoomUnlock.ByLevel -> "Chega no nível ${u.level}"
 }
 
-/** Ponto inicial ao colocar: meio do chão ou meio da parede. */
+/** Ponto inicial ao colocar: meio do chão, ou na parte de baixo da parede, que a Casinha mostra. */
 private fun defaultSpot(area: RoomArea): Pair<Float, Float> {
     val r = RoomLayout.rect(area)
-    return (r.x + r.width / 2f) / SceneScale.ROOM_WIDTH_PX to (r.y + r.height * 0.7f) / SceneScale.ROOM_HEIGHT_PX
+    val depth = if (area == RoomArea.WALL) 0.85f else 0.7f
+    return (r.x + r.width / 2f) / SceneScale.ROOM_WIDTH_PX to (r.y + r.height * depth) / SceneScale.ROOM_HEIGHT_PX
 }
 
 @Composable

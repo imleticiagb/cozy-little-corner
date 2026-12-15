@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -32,7 +33,11 @@ import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.diariojaque.R
+import com.diariojaque.core.theme.LocalPaperPalette
+import com.diariojaque.core.theme.ScreenMood
 import com.diariojaque.core.theme.SketchTheme
+import com.diariojaque.core.theme.withMood
+import androidx.compose.runtime.CompositionLocalProvider
 
 /**
  * Estrutura comum das telas: fundo de papel, cabeçalho com título em Cormorant, voltar
@@ -52,10 +57,34 @@ fun SketchScreen(
     listState: LazyListState = rememberLazyListState(),
     /** Desenho de referência no topo da lista (FR-130); rola junto com o conteúdo. */
     headerArt: Reference? = null,
+    /** Tons da tela; por padrão, os do desenho do topo. */
+    mood: ScreenMood? = headerArt?.mood,
+    content: LazyListScope.() -> Unit,
+) {
+    val palette = SketchTheme.palette
+    CompositionLocalProvider(LocalPaperPalette provides remember(palette, mood) { palette.withMood(mood) }) {
+        ScreenBody(title, modifier, subtitle, onBack, actions, pinned, footer, listState, headerArt, mood, content)
+    }
+}
+
+@Composable
+private fun ScreenBody(
+    title: String,
+    modifier: Modifier,
+    subtitle: String?,
+    onBack: (() -> Unit)?,
+    actions: @Composable () -> Unit,
+    pinned: @Composable (() -> Unit)?,
+    footer: @Composable (() -> Unit)?,
+    listState: LazyListState,
+    headerArt: Reference?,
+    mood: ScreenMood?,
     content: LazyListScope.() -> Unit,
 ) {
     val spacing = SketchTheme.spacing
     PaperSurface(modifier.fillMaxSize()) {
+        // Névoa com as cores do desenho da tela (ou do quarto), atrás de tudo.
+        BlurredBackdrop(headerArt ?: mood?.reference)
         Column(
             Modifier
                 .fillMaxSize()
@@ -103,13 +132,20 @@ fun SketchScreen(
             ) {
                 if (headerArt != null) {
                     item(key = "header-art") {
-                        ReferenceDrawing(headerArt, Modifier.fillMaxWidth().height(SketchTheme.sizes.illustrationMedium))
+                        // Redondo e esfumado, como na tela de entrada, centralizado.
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            ReferenceDrawing(headerArt, Modifier.size(SketchTheme.sizes.headerArt))
+                        }
                     }
                 }
                 content()
             }
             if (footer != null) {
-                Box(Modifier.padding(horizontal = spacing.screenHorizontal, vertical = spacing.x1)) { footer() }
+                // Botão do rodapé sempre na largura toda: o mesmo tamanho em todas as telas.
+                Box(
+                    Modifier.fillMaxWidth().padding(horizontal = spacing.screenHorizontal, vertical = spacing.x1),
+                    propagateMinConstraints = true,
+                ) { footer() }
             }
         }
     }

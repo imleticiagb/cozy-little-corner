@@ -40,6 +40,7 @@ import com.diariojaque.domain.pixel.PetChoreographer
 import com.diariojaque.domain.pixel.PixelAtlas
 import com.diariojaque.domain.pixel.Prop
 import com.diariojaque.domain.pixel.Resolved
+import com.diariojaque.domain.pixel.RoomArea
 import com.diariojaque.domain.pixel.RoomBounds
 import com.diariojaque.domain.pixel.RoomLayout
 import com.diariojaque.domain.pixel.SceneScale
@@ -130,7 +131,7 @@ fun HouseScene(
     val layers = buildList {
         val placed = items.filter { it.placed }.mapNotNull { item ->
             val def = RoomCatalog.item(item.itemId) ?: return@mapNotNull null
-            Triple(item, def, RoomBounds.toArtPoint(item.x!!, item.y!!))
+            Triple(item, def, placedPoint(def.area, item.x!!, item.y!!))
         }
         // Tapete sempre no chão, embaixo de tudo; o resto por profundidade (base mais baixa na frente).
         val (flat, standing) = placed.partition { it.first.itemId == FLAT_ITEM }
@@ -168,7 +169,7 @@ fun HouseScene(
             items.filter { it.placed }.forEach { item ->
                 val def = RoomCatalog.item(item.itemId) ?: return@forEach
                 val ref = PixelAtlas.item(item.itemId)
-                val at = RoomBounds.toArtPoint(item.x!!, item.y!!)
+                val at = placedPoint(def.area, item.x!!, item.y!!)
                 DragHandle(
                     rect = ArtRect(at.x - ref.displayWidth / 2, at.y - ref.displayHeight, ref.displayWidth, ref.displayHeight),
                     unitPx = unit,
@@ -186,6 +187,10 @@ fun HouseScene(
         }
     }
 }
+
+/** Onde o item aparece: sempre dentro da sua área (chão ou parede). */
+private fun placedPoint(area: RoomArea, x: Float, y: Float): ArtPoint =
+    RoomBounds.clamp(area, x, y).let { (cx, cy) -> RoomBounds.toArtPoint(cx, cy) }
 
 private const val FLAT_ITEM = "room_xp_rug"
 private const val DAY_NIGHT_FADE_MS = 300

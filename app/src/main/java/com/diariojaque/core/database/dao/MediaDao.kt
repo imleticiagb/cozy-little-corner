@@ -59,4 +59,8 @@ interface MediaDao {
 
     @Query("SELECT cover_local_path FROM media_item WHERE cover_local_path IS NOT NULL")
     suspend fun allLocalCovers(): List<String>
+
+    /** Obra não excluída com a mesma referência do TMDB (aviso de repetido, spec 003). */
+    @Query("SELECT * FROM media_item WHERE deleted_at IS NULL AND tmdb_ref = :ref LIMIT 1")
+    suspend fun findByTmdbRef(ref: String): MediaItemEntity?
 }

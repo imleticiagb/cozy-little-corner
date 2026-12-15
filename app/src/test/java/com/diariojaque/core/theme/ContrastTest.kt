@@ -25,6 +25,24 @@ class ContrastTest {
         }
     }
 
+    /** As telas com as cores dos desenhos (Séries, Música, Diário) seguem as mesmas regras. */
+    @Test
+    fun moodPalettesKeepContrast() {
+        ScreenMood.entries.forEach { mood ->
+            listOf("claro" to LightPaperPalette, "escuro" to DarkPaperPalette).forEach { (name, base) ->
+                val palette = base.withMood(mood)
+                palette.textPairs.forEach { (text, background) ->
+                    val ratio = contrastRatio(text, background)
+                    assertTrue("$mood $name: texto $text sobre $background = $ratio", ratio >= 4.5)
+                }
+                palette.graphicPairs.forEach { (graphic, background) ->
+                    val ratio = contrastRatio(graphic, background)
+                    assertTrue("$mood $name: gráfico $graphic sobre $background = $ratio", ratio >= 3.0)
+                }
+            }
+        }
+    }
+
     @Test
     fun constitutionTableValues() {
         // Tabela "Pares de texto permitidos" da constituição.

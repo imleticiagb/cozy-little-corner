@@ -2,7 +2,13 @@ package com.diariojaque.core.theme.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -40,6 +46,8 @@ fun SketchCheckbox(
     enabled: Boolean = true,
     /** Risca o texto quando marcado, como um to-do feito. */
     strikeWhenChecked: Boolean = false,
+    /** Estado anunciado ao TalkBack (marcado, desmarcado); ex.: "ligado"/"desligado" para serviços. */
+    stateLabels: Pair<String, String> = "concluído" to "pendente",
 ) {
     val palette = SketchTheme.palette
     val stroke = SketchTheme.sizes.pencilStroke
@@ -48,7 +56,7 @@ fun SketchCheckbox(
         modifier = modifier
             .defaultMinSize(minHeight = SketchTheme.sizes.touchTarget)
             .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
-            .semantics { stateDescription = if (checked) "concluído" else "pendente" },
+            .semantics { stateDescription = if (checked) stateLabels.first else stateLabels.second },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x2),
     ) {
@@ -98,6 +106,47 @@ fun FilterTag(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SketchTheme.spacing.half)) {
             if (selected) SketchIcon(R.drawable.ic_check, contentDescription = null, tint = content)
             SketchText(text, style = SketchTheme.typography.label13, color = content)
+        }
+    }
+}
+
+/**
+ * Abas só de texto, todas numa linha e do mesmo tamanho. A selecionada ganha uma bordinha de
+ * 1 dp e texto em negrito: o estado aparece pela forma, não só por cor.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun <T> SketchTabRow(
+    tabs: List<T>,
+    selected: T,
+    labelOf: (T) -> String,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val palette = SketchTheme.palette
+    // Uma linha, espalhada na largura; com fonte grande, quebra para a linha de baixo.
+    FlowRow(
+        modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        tabs.forEach { tab ->
+            val isSelected = tab == selected
+            Box(
+                Modifier
+                    .defaultMinSize(minWidth = SketchTheme.sizes.touchTarget, minHeight = SketchTheme.sizes.touchTarget)
+                    .clip(SketchTheme.shapes.field12)
+                    .then(if (isSelected) Modifier.border(SketchTheme.sizes.border, palette.boundaryIndicator, SketchTheme.shapes.field12) else Modifier)
+                    .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(tab) })
+                    .padding(horizontal = SketchTheme.spacing.x1),
+                contentAlignment = Alignment.Center,
+            ) {
+                SketchText(
+                    labelOf(tab),
+                    style = SketchTheme.typography.label13.copy(fontWeight = if (isSelected) FontWeight.Bold else null),
+                    color = if (isSelected) palette.textPrimary else palette.textSecondary,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }

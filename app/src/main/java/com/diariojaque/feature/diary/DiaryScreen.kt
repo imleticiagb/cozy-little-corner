@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.items
@@ -17,7 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.diariojaque.R
 import com.diariojaque.core.data.DiaryEntrySummary
 import com.diariojaque.core.theme.SketchTheme
-import com.diariojaque.core.theme.components.FilterTag
+import com.diariojaque.core.theme.components.SketchTabRow
 import com.diariojaque.core.theme.components.IrregularMossButton
 import com.diariojaque.core.theme.components.NightEmptyState
 import com.diariojaque.core.theme.components.PencilStrokeCard
@@ -64,22 +66,29 @@ fun DiaryScreen(
         title = "Diário",
         headerArt = Reference.Galhadas,
         actions = { SketchIconButton(R.drawable.ic_calendar, contentDescription = "Abrir calendário", onClick = viewModel::openCalendar) },
-        footer = {
+        footer = if (undo == null && query.quick !in CREATE_TABS) null else {
+            {
             if (undo != null) {
                 UndoBar("Registro excluído", onUndo = viewModel::undoDelete)
             } else {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.x1), verticalArrangement = Arrangement.spacedBy(spacing.x1)) {
-                    IrregularMossButton("Nota", onClick = { onCreate(DiaryEntryType.NOTE) }, leadingIcon = R.drawable.ic_plus)
-                    IrregularMossButton("Lembrete", onClick = { onCreate(DiaryEntryType.REMINDER) }, leadingIcon = R.drawable.ic_plus)
-                    IrregularMossButton("Lista", onClick = { onCreate(DiaryEntryType.LIST) }, leadingIcon = R.drawable.ic_plus)
+                // "Todos" e "Concluídos" só mostram; cada aba de tipo tem o seu botão.
+                when (query.quick) {
+                    QuickFilter.NOTES -> IrregularMossButton("Adicionar nota", onClick = { onCreate(DiaryEntryType.NOTE) }, leadingIcon = R.drawable.ic_plus)
+                    QuickFilter.REMINDERS -> IrregularMossButton("Adicionar lembrete", onClick = { onCreate(DiaryEntryType.REMINDER) }, leadingIcon = R.drawable.ic_plus)
+                    QuickFilter.LISTS -> IrregularMossButton("Adicionar lista", onClick = { onCreate(DiaryEntryType.LIST) }, leadingIcon = R.drawable.ic_plus)
+                    else -> Unit
                 }
+            }
             }
         },
     ) {
         item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.x1), verticalArrangement = Arrangement.spacedBy(spacing.x1)) {
-                QuickFilter.entries.forEach { f -> FilterTag(f.label, selected = query.quick == f, onClick = { viewModel.setFilter(f) }) }
-            }
+            SketchTabRow(
+                tabs = QuickFilter.entries,
+                selected = query.quick,
+                labelOf = { it.label },
+                onSelect = viewModel::setFilter,
+            )
         }
         query.day?.let { day ->
             item {
@@ -104,6 +113,10 @@ fun DiaryScreen(
     }
     DiaryCalendar(viewModel)
 }
+
+
+/** Abas que têm botão de adicionar; "Todos" e "Concluídos" são só para ver. */
+private val CREATE_TABS = setOf(QuickFilter.NOTES, QuickFilter.REMINDERS, QuickFilter.LISTS)
 
 @Composable
 private fun EntryCard(

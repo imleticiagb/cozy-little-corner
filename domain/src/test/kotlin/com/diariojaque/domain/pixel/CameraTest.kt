@@ -14,8 +14,9 @@ class CameraTest {
     }
 
     @Test
-    fun centersOnThePetAndStaysInsideTheRoom() {
-        assertEquals(ArtRect(48, 145, 72, 96), Camera.follow(ArtPoint(84, 200), 72, 96))
+    fun followsThePetShowingTheFootOfTheWallAndStaysInsideTheRoom() {
+        // Bichinho a 14 px do pé da janela (15% de 96): o resto mostra o chão e o pé da parede.
+        assertEquals(ArtRect(48, 118, 72, 96), Camera.follow(ArtPoint(84, 200), 72, 96))
         val corner = Camera.follow(ArtPoint(140, 250), 72, 96)
         assertEquals(ArtRect(72, 160, 72, 96), corner)
         val bed = Camera.follow(RoomLayout.bed, 72, 96)

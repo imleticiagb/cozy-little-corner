@@ -3,8 +3,6 @@ package com.diariojaque.feature.media
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -23,7 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.diariojaque.R
 import com.diariojaque.core.data.MediaItem
 import com.diariojaque.core.theme.SketchTheme
-import com.diariojaque.core.theme.components.FilterTag
+import com.diariojaque.core.theme.components.SketchDropdown
 import com.diariojaque.core.theme.components.IrregularMossButton
 import com.diariojaque.core.theme.components.MoonRating
 import com.diariojaque.core.theme.components.NightEmptyState
@@ -44,7 +42,6 @@ import com.diariojaque.feature.common.appViewModel
 import kotlinx.coroutines.delay
 
 /** Catálogo: busca, filtros, capas com vinheta, luas e favorito (US7). */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MediaScreen(
     onAdd: () -> Unit,
@@ -71,19 +68,30 @@ fun MediaScreen(
     ) {
         item { SketchTextField(value = query.text, onValueChange = viewModel::setText, label = "Buscar por título") }
         item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.x1), verticalArrangement = Arrangement.spacedBy(spacing.x1)) {
-                MediaCategory.entries.forEach { c ->
-                    FilterTag(c.label, selected = c in query.categories, onClick = { viewModel.toggleCategory(c) })
-                }
-            }
-        }
-        item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.x1), verticalArrangement = Arrangement.spacedBy(spacing.x1)) {
-                WatchStatus.entries.forEach { s ->
-                    FilterTag(s.label, selected = s in query.statuses, onClick = { viewModel.toggleStatus(s) })
-                }
-                FilterTag("Apenas favoritos", selected = query.onlyFavorites, onClick = viewModel::toggleOnlyFavorites)
-            }
+            val options = MediaCategory.entries.map(MediaFilter::Category) +
+                WatchStatus.entries.map(MediaFilter::Status) + MediaFilter.Favorites
+            val active = query.categories.size + query.statuses.size + (if (query.onlyFavorites) 1 else 0)
+            SketchDropdown(
+                text = if (active == 0) "Filtros" else "Filtros ($active)",
+                label = "Filtros",
+                options = options,
+                labelOf = MediaFilter::label,
+                selected = { f ->
+                    when (f) {
+                        is MediaFilter.Category -> f.value in query.categories
+                        is MediaFilter.Status -> f.value in query.statuses
+                        MediaFilter.Favorites -> query.onlyFavorites
+                    }
+                },
+                onSelect = { f ->
+                    when (f) {
+                        is MediaFilter.Category -> viewModel.toggleCategory(f.value)
+                        is MediaFilter.Status -> viewModel.toggleStatus(f.value)
+                        MediaFilter.Favorites -> viewModel.toggleOnlyFavorites()
+                    }
+                },
+                keepOpen = true,
+            )
         }
         if (!query.isEmpty) item { QuietTextButton("Limpar filtros", onClick = viewModel::clearFilters) }
         val list = items ?: return@SketchScreen
@@ -166,6 +174,23 @@ fun FavoriteToggle(favorite: Boolean, title: String, onToggle: () -> Unit) {
             contentDescription = null,
             tint = palette.iconPrimary,
         )
+    }
+}
+
+/** Uma opção do menu de filtros: tipo, status ou só favoritas. */
+private sealed interface MediaFilter {
+    val label: String
+
+    data class Category(val value: MediaCategory) : MediaFilter {
+        override val label get() = value.label
+    }
+
+    data class Status(val value: WatchStatus) : MediaFilter {
+        override val label get() = value.label
+    }
+
+    data object Favorites : MediaFilter {
+        override val label = "Apenas favoritos"
     }
 }
 

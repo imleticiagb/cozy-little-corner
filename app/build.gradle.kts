@@ -9,9 +9,33 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
+// Conta Google (spec 004, ADR 0014): o google-services.json é da autora e nunca vai para o git.
+// Sem ele o app compila e a conta aparece como indisponível (BuildConfig.HAS_ACCOUNT).
+val hasAccountConfig = file("google-services.json").exists()
+if (hasAccountConfig) apply(plugin = "com.google.gms.google-services")
+
+// Chaves dos serviços online (ADR 0011): só de local.properties ou do ambiente, nunca do git.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun onlineKey(property: String, env: String): String =
+    (localProperties.getProperty(property) ?: System.getenv(env) ?: "").trim()
+        .replace("\\", "\\\\").replace("\"", "\\\"")
+
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }
+}
+
+// Versão dos APKs de teste: aumentar a cada envio (1.0.0, 1.0.1, 1.0.2...). O APK sai com ela
+// no nome, ex.: cozy-little-corner-1.0.2-debug.apk.
+val appVersionName = "1.0.6"
+val appVersionCode = 7
+
+base {
+    archivesName.set("cozy-little-corner-$appVersionName")
 }
 
 android {
@@ -24,11 +48,14 @@ android {
         applicationId = "com.diariojaque"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Cada teste instrumentado começa com o app limpo (Test Orchestrator).
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
+        // Vazias quando ausentes: o serviço aparece como indisponível (FR-203, FR-204).
+        buildConfigField("boolean", "HAS_ACCOUNT", hasAccountConfig.toString())
+        buildConfigField("String", "TMDB_TOKEN", "\"${onlineKey("tmdb.token", "TMDB_TOKEN")}\"")
     }
 
     signingConfigs {
@@ -75,6 +102,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     testOptions {
@@ -120,6 +148,12 @@ room {
 }
 
 dependencies {
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
     implementation(project(":domain"))
     lintChecks(project(":lint-rules"))
 
@@ -142,6 +176,7 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
 

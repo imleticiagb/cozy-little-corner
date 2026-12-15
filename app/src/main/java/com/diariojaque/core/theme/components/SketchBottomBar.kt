@@ -1,6 +1,12 @@
 package com.diariojaque.core.theme.components
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.Box
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,8 +43,32 @@ fun SketchBottomBar(
 ) {
     val palette = SketchTheme.palette
     val stroke = SketchTheme.sizes.pencilStroke
+    Box(modifier.fillMaxWidth()) {
+        // Borda de cima desfocada: o conteúdo que rola some aos poucos sob a barra, sem linha.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Box(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = -BAR_EDGE_RISE)
+                    .fillMaxWidth()
+                    .height(BAR_EDGE_HEIGHT)
+                    .blur(BAR_EDGE_BLUR, BlurredEdgeTreatment.Unbounded)
+                    .background(palette.surface),
+            )
+        }
+        BarRow(items, selectedIndex, onSelect, stroke)
+    }
+}
+
+private val BAR_EDGE_HEIGHT = 28.dp
+private val BAR_EDGE_RISE = 16.dp
+private val BAR_EDGE_BLUR = 12.dp
+
+@Composable
+private fun BarRow(items: List<BottomBarItem>, selectedIndex: Int, onSelect: (Int) -> Unit, stroke: androidx.compose.ui.unit.Dp) {
+    val palette = SketchTheme.palette
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .background(palette.surface)
             .paperGrainTexture(palette.grainAlpha)

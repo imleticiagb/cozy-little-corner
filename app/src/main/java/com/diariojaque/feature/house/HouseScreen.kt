@@ -17,10 +17,9 @@ import com.diariojaque.core.data.PetState
 import com.diariojaque.core.data.Progress
 import com.diariojaque.core.theme.SketchTheme
 import com.diariojaque.core.theme.components.DeviceSideMargin
-import com.diariojaque.core.theme.components.IrregularMossButton
 import com.diariojaque.core.theme.components.PencilStrokeCard
 import com.diariojaque.core.theme.components.QuietTextButton
-import com.diariojaque.core.theme.components.SectionTitle
+import com.diariojaque.core.theme.components.SketchDropdown
 import com.diariojaque.core.theme.components.SketchScreen
 import com.diariojaque.core.theme.components.SketchText
 import com.diariojaque.core.theme.components.SoftMeter
@@ -72,11 +71,13 @@ fun HouseScreen(
         item {
             HouseDevice(p, pet, reaction, activity, onReactionFinished = viewModel::reactionFinished)
         }
-        item { SectionTitle("Cuidar") }
         item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.x1), verticalArrangement = Arrangement.spacedBy(spacing.x1)) {
-                CareAction.entries.forEach { action -> IrregularMossButton(action.label, onClick = { viewModel.care(action) }, seed = action.ordinal + 30) }
-            }
+            SketchDropdown(
+                text = "Cuidar de ${pet.name}",
+                options = CareAction.entries,
+                labelOf = { it.label },
+                onSelect = viewModel::care,
+            )
         }
         item { RewardNote(message, onShown = viewModel::messageShown) }
         item {

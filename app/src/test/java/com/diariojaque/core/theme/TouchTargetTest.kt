@@ -22,9 +22,20 @@ class TouchTargetTest {
     @Test
     fun everyClickableIsAtLeast48dp() {
         compose.setContent { SketchbookTheme(reducedMotion = true) { ComponentGallery() } }
+        assertTargets(minimum = 10)
+    }
+
+    /** Spec 003 T028: campo de busca, resultados, consentimento e histórico. */
+    @Test
+    fun onlineComponentsAreAtLeast48dp() {
+        compose.setContent { SketchbookTheme(reducedMotion = true) { OnlineComponentGallery() } }
+        assertTargets(minimum = 5)
+    }
+
+    private fun assertTargets(minimum: Int) {
         val clickables = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick), useUnmergedTree = true)
         val count = clickables.fetchSemanticsNodes().size
-        check(count > 10) { "esperava os componentes interativos da galeria, achou $count" }
+        check(count >= minimum) { "esperava os componentes interativos da galeria, achou $count" }
         for (i in 0 until count) {
             val node = clickables[i].fetchSemanticsNode()
             val bounds = node.boundsInRoot

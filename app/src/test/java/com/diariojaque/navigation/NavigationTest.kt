@@ -38,11 +38,11 @@ class NavigationTest {
     val compose = createComposeRule()
 
     @Test
-    fun bottomBarReachesTheFourAreasAndBackReturnsHome() {
+    fun bottomBarReachesTheFiveAreasAndBackReturnsHome() {
         compose.setContent { SketchbookTheme(reducedMotion = true) { AppNavHost() } }
         fun tab(label: String) = compose.onNode(hasText(label) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab))
         tab("Início").assertIsSelected()
-        listOf("Séries", "Diário", "Casinha").forEach { area ->
+        listOf("Séries", "Música", "Diário", "Casinha").forEach { area ->
             tab(area).performClick()
             compose.waitForIdle()
             tab(area).assertIsSelected()

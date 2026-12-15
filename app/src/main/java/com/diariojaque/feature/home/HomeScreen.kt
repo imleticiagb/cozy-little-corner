@@ -25,6 +25,9 @@ import com.diariojaque.core.theme.components.SketchText
 import com.diariojaque.domain.time.DateFormats
 import com.diariojaque.feature.common.RewardNote
 import com.diariojaque.feature.common.appViewModel
+import com.diariojaque.feature.friends.FriendCard
+import com.diariojaque.feature.friends.FriendsViewModel
+import com.diariojaque.feature.friends.PendingRequestsNote
 
 /** No máximo 7 itens de resumo antes da rolagem (FR-003, SC-009). */
 const val HOME_MAX_ITEMS = 7
@@ -39,6 +42,9 @@ data class HomeActions(
     val openRemindersToday: () -> Unit = {},
     val openHouse: () -> Unit = {},
     val write: () -> Unit = {},
+    /** Spec 004: lista de amizades (pedidos) e a tela de uma amiga. */
+    val openFriends: () -> Unit = {},
+    val openFriend: (String) -> Unit = {},
 )
 
 /** Tela inicial: data por extenso, bichinho, atalhos e resumo do dia (US1). */
@@ -46,8 +52,11 @@ data class HomeActions(
 fun HomeScreen(
     actions: HomeActions,
     viewModel: HomeViewModel = appViewModel { HomeViewModel(it.homeSummary, it.water, it.time) },
+    /** Só lê as amizades; quem cria o perfil e pede o apelido é Configurações. */
+    friendsViewModel: FriendsViewModel = appViewModel { FriendsViewModel(it.account, it.cloud, it.settings) },
 ) {
     val summary by viewModel.summary.collectAsStateWithLifecycle()
+    val relations by friendsViewModel.relations.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
     val s = summary
     SketchScreen(
@@ -56,6 +65,13 @@ fun HomeScreen(
     ) {
         if (s == null) return@SketchScreen
         item { PetSummaryCard(s.progress, onOpen = actions.openHouse) }
+        // Amizades (spec 004 FR-312, FR-317): só aparecem com pedido ou amizade.
+        if (relations.received.isNotEmpty()) {
+            item(key = "friend-requests") { PendingRequestsNote(relations.received.size, onOpen = actions.openFriends) }
+        }
+        relations.friends.forEach { friend ->
+            item(key = "friend-${friend.uid}") { FriendCard(friend, onOpen = { actions.openFriend(friend.uid) }) }
+        }
         item { QuickActions(onAddWater = viewModel::addWater, onWrite = actions.write, onVisitHouse = actions.openHouse) }
         item { RewardNote(message, onShown = viewModel::messageShown) }
         item { SectionTitle("Hoje") }

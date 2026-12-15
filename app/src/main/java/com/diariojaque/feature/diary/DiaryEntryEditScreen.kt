@@ -58,6 +58,7 @@ fun DiaryEntryEditScreen(
     }
 
     SketchScreen(
+        mood = com.diariojaque.core.theme.ScreenMood.GRAPHITE,
         title = title,
         onBack = onDone,
         footer = { IrregularMossButton("Salvar", onClick = save, enabled = form.loaded) },

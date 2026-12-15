@@ -60,12 +60,18 @@ class HouseScreensTest {
         assertEquals(4, compose.countText("75"))
     }
 
+    /** As ações de cuidado ficam num menu: abre e escolhe [label]. */
+    private fun care(label: String) {
+        compose.onNodeWithText("Cuidar de Musgo").performClick()
+        compose.onNodeWithText(label).performClick()
+    }
+
     @Test
     fun feedingRaisesHungerWithGentleFeedback() {
         compose.setContent { SketchbookTheme(reducedMotion = true) { HouseScreen(viewModel = vm()) } }
-        compose.waitForText("Alimentar")
+        compose.waitForText("Cuidar de Musgo")
         compose.onNode(hasContentDescription("Musgo está parado")).assertExists()
-        compose.onNodeWithText("Alimentar").performClick()
+        care("Alimentar")
         // SC-101: indicador e reação em menos de 1 s.
         compose.waitUntil(timeoutMillis = 1_000) { progress().activePet?.vitals?.hunger == 100 && compose.countText("100") >= 1 }
         compose.waitForText("+10 XP")
@@ -74,10 +80,10 @@ class HouseScreensTest {
     @Test
     fun secondCareWithinThirtyMinutesRaisesTheMeterWithoutXp() {
         compose.setContent { SketchbookTheme(reducedMotion = true) { HouseScreen(viewModel = vm()) } }
-        compose.waitForText("Brincar")
-        compose.onNodeWithText("Brincar").performClick()
+        compose.waitForText("Cuidar de Musgo")
+        care("Brincar")
         compose.awaitCondition { progress().activePet?.vitals?.mood == 95 }
-        compose.onNodeWithText("Brincar").performClick()
+        care("Brincar")
         compose.awaitCondition { progress().activePet?.vitals?.mood == 100 }
         assertEquals(10, progress().totalXp)
     }
@@ -85,10 +91,10 @@ class HouseScreensTest {
     @Test
     fun sleepHoldsUntilAnotherAction() {
         compose.setContent { SketchbookTheme(reducedMotion = true) { HouseScreen(viewModel = vm()) } }
-        compose.waitForText("Colocar para dormir")
-        compose.onNodeWithText("Colocar para dormir").performClick()
+        compose.waitForText("Cuidar de Musgo")
+        care("Colocar para dormir")
         compose.awaitCondition { compose.onAllNodes(hasContentDescription("Musgo está dormindo")).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Fazer carinho").performClick()
+        care("Fazer carinho")
         compose.awaitCondition { compose.onAllNodes(hasContentDescription("Musgo está dormindo")).fetchSemanticsNodes().isEmpty() }
         assertEquals(100, progress().activePet?.vitals?.rest?.coerceAtMost(100))
     }
@@ -143,11 +149,11 @@ class HouseScreensTest {
         assertTrue("room_xp_side_table" in ids && "room_xp_chair" in ids)
         compose.onNodeWithText("Chega com 600 XP").assertIsDisplayed()
         // Itens iniciais já vêm arrumados; os novos começam guardados.
-        assertEquals(0.6f, progress().items.first { it.itemId == "room_xp_candles" }.x)
+        assertEquals(0.71f, progress().items.first { it.itemId == "room_xp_candles" }.x!!, 1e-4f)
         compose.onAllNodes(androidx.compose.ui.test.hasText("Colocar"))[0].performClick()
         compose.awaitCondition { progress().items.count { it.placed } == 5 }
         compose.onNode(hasContentDescription("Mover Velas para a direita")).performClick()
-        compose.awaitCondition { progress().items.first { it.itemId == "room_xp_candles" }.x!! > 0.64f }
+        compose.awaitCondition { progress().items.first { it.itemId == "room_xp_candles" }.x!! > 0.75f }
         compose.onAllNodes(androidx.compose.ui.test.hasText("Guardar"))[0].performClick()
         compose.awaitCondition { progress().items.count { it.placed } == 4 }
     }

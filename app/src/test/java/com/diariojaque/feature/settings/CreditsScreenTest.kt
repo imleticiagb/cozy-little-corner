@@ -43,5 +43,10 @@ class CreditsScreenTest {
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("shubibubi.itch.io/cozy-interior"))
         compose.onNodeWithText("shubibubi.itch.io/cozy-interior").performClick()
         assertNull(shadowOf(ApplicationProvider.getApplicationContext<Application>()).nextStartedActivity)
+        // Spec 003 T060: atribuição do TMDB e do Last.fm.
+        listOf(TMDB_NOTICE, MUSIC_NOTICE).forEach { text ->
+            compose.onNode(hasScrollAction()).performScrollToNode(hasText(text))
+            compose.waitForText(text)
+        }
     }
 }

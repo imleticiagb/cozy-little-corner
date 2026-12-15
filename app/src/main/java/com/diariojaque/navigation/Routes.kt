@@ -15,8 +15,14 @@ import kotlinx.serialization.Serializable
 @Serializable data class MealEdit(val id: Long? = null)
 @Serializable data object Media
 @Serializable data class MediaEdit(val id: Long? = null)
+@Serializable data class Music(val section: String = "PLAYED")
 @Serializable data class Diary(val day: String? = null, val filter: String? = null)
 @Serializable data class DiaryEntryEdit(val id: Long? = null, val type: String = "NOTE")
 @Serializable data object House
 @Serializable data object PetCollection
 @Serializable data object Decorate
+// Conta e amizades (spec 004, contracts/ui-and-navigation.md). A conta fica dentro de Configurações.
+@Serializable data object Friends
+@Serializable data class Friend(val uid: String)
+@Serializable data object Sharing
+@Serializable data object CloudBackup

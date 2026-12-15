@@ -1,0 +1,37 @@
+{
+  "created": "2026-12-09T12:00:00.000Z",
+  "count": 3,
+  "offset": 0,
+  "release-groups": [
+    {
+      "id": "0da340a2-b6ee-4ef7-a3b3-3a7d5b3c1f3a",
+      "score": 100,
+      "title": "Blonde",
+      "first-release-date": "2016-08-20",
+      "primary-type": "Album",
+      "artist-credit": [
+        {"name": "Frank Ocean", "joinphrase": "", "artist": {"id": "e520459c-dff4-491d-a6e4-c97be35e0044", "name": "Frank Ocean"}}
+      ]
+    },
+    {
+      "id": "6b4c1f8a-2f5d-3d2e-9a67-3c7c1d8a9f10",
+      "score": 90,
+      "title": "Blonde on Blonde",
+      "first-release-date": "1966-06-20",
+      "primary-type": "Album",
+      "artist-credit": [
+        {"name": "Bob Dylan", "artist": {"id": "72c536dc-7137-4477-a521-567eeb840fa8", "name": "Bob Dylan"}}
+      ]
+    },
+    {
+      "id": "1f0e6c5d-7a2b-4c3d-8e9f-0a1b2c3d4e5f",
+      "score": 80,
+      "title": "Blonde Duets",
+      "primary-type": "EP",
+      "artist-credit": [
+        {"joinphrase": " & ", "artist": {"id": "a", "name": "Primeira Pessoa"}},
+        {"name": "Segunda Pessoa", "joinphrase": ""}
+      ]
+    }
+  ]
+}

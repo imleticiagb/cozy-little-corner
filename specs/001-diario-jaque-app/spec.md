@@ -333,18 +333,23 @@ remover itens de decoração, reabrir o app e conferir.
 
 #### Geral
 
-- **FR-000a**: Todas as funcionalidades MUST funcionar sem conexão com a internet; a única
-  exceção é obter a imagem de uma capa informada por URL (FR-034), que degrada para ilustração
-  substituta.
+- **FR-000a**: Todas as funcionalidades MUST funcionar sem conexão com a internet. Exceções
+  (spec 003, FR-205): obter a imagem de uma capa informada por URL (FR-034), que degrada para
+  ilustração substituta; e as buscas online de obras (TMDB) e de álbuns (MusicBrainz). As buscas
+  são opcionais, desligadas por padrão e deixam o cadastro manual disponível. O histórico de
+  músicas da spec 003 é contado no próprio aparelho e funciona sem internet.
 - **FR-000b**: Todos os dados criados MUST permanecer salvos após fechar e reabrir o app,
   reiniciar o aparelho ou atualizar o app.
 - **FR-000c**: Toda exclusão MUST pedir confirmação ou oferecer desfazer por pelo menos 5 s.
 - **FR-000d**: Nenhum dado pessoal MUST ser enviado para fora do aparelho.
 - **FR-000e**: Todos os textos da interface MUST estar em português do Brasil.
 - **FR-000f**: Os dados do app MUST NOT ser incluídos no backup automático do sistema na nuvem;
-  MUST ser permitida apenas a transferência direta entre aparelhos (por cabo ou na configuração
+  MUST ser permitida a transferência direta entre aparelhos (por cabo ou na configuração
   de um aparelho novo), incluindo registros, progresso, preferências e capas copiadas; no
-  Android 8.0 e 8.1 nenhum backup é permitido (ver situações-limite).
+  Android 8.0 e 8.1 nenhuma transferência pelo sistema é permitida (ver situações-limite).
+  *Revisão de 2026-12-10 (spec 004, constituição v1.7.0):* com login Google e a opção "Guardar
+  meus dados na conta" ligada pela pessoa, os dados MAY ser sincronizados com a conta dela no
+  Firebase; diário e medicamentos MUST NOT sair do aparelho em nenhum caso (spec 004 FR-331).
 
 #### Módulo 1 — Tela inicial e navegação
 

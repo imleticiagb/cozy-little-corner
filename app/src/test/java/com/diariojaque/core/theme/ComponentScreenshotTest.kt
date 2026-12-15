@@ -34,4 +34,14 @@ class ComponentScreenshotTest {
             }
         }
     }
+
+    @Test
+    fun onlineLight() = captureRoboImage("src/test/snapshots/components_online_light.png") {
+        SketchbookTheme(ThemeMode.LIGHT, reducedMotion = true) { OnlineComponentGallery() }
+    }
+
+    @Test
+    fun onlineDark() = captureRoboImage("src/test/snapshots/components_online_dark.png") {
+        SketchbookTheme(ThemeMode.DARK, reducedMotion = true) { OnlineComponentGallery() }
+    }
 }

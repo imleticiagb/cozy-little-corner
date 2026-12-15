@@ -110,9 +110,12 @@ class SelfCareRepositoryTest {
     @Test
     fun placeOnlyUnlockedItemsInsideTheirArea() = runBlocking {
         env.seeder.seedIfNeeded()
-        assertTrue(repo.placeItem("room_xp_candles", 0.3f, 0.1f).isSuccess)
-        val candles = repo.progress.first().items.first { it.itemId == "room_xp_candles" }
-        assertEquals(140f / 256, candles.y!!, 1e-4f) // vela é de chão: volta para o chão
+        assertTrue(repo.placeItem("room_xp_monstera", 0.3f, 0.1f).isSuccess)
+        val monstera = repo.progress.first().items.first { it.itemId == "room_xp_monstera" }
+        assertEquals(140f / 256, monstera.y!!, 1e-4f) // planta de chão: volta para o chão
+        assertTrue(repo.placeItem("room_xp_shelf", 0.3f, 0.9f).isSuccess)
+        val shelf = repo.progress.first().items.first { it.itemId == "room_xp_shelf" }
+        assertEquals(124f / 256, shelf.y!!, 1e-4f) // prateleira é de parede
         assertTrue(repo.placeItem("room_lv_heart_frame", 0.5f, 0.9f).isSuccess)
         val frame = repo.progress.first().items.first { it.itemId == "room_lv_heart_frame" }
         assertEquals(124f / 256, frame.y!!, 1e-4f) // quadro é de parede

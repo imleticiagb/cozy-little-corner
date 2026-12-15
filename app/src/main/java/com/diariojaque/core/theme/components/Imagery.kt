@@ -206,7 +206,7 @@ fun NightEmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.x2),
     ) {
-        ReferenceDrawing(Reference.Lua, Modifier.size(SketchTheme.sizes.illustrationMedium))
+        ReferenceDrawing(Reference.Lua, Modifier.size(SketchTheme.sizes.illustrationMedium), backdrop = palette.nightBackground)
         SketchText(phrase, style = SketchTheme.typography.note20, color = palette.nightInk)
     }
 }

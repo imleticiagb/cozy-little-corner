@@ -25,8 +25,8 @@ object RoomCatalog {
         RoomItemDef(id, name, area, RoomUnlock.ByLevel(level))
 
     val items: List<RoomItemDef> = listOf(
-        xp("room_xp_candles", "Velas", FLOOR, 0),
-        xp("room_xp_shelf", "Prateleira baixa", FLOOR, 0),
+        xp("room_xp_candles", "Velas", WALL, 0),
+        xp("room_xp_shelf", "Prateleira", WALL, 0),
         xp("room_xp_monstera", "Monstera", FLOOR, 0),
         xp("room_xp_rug", "Tapete trançado", FLOOR, 0),
         xp("room_xp_side_table", "Mesinha", FLOOR, 200),

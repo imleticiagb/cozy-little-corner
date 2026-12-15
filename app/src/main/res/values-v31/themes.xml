@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    No Android 12+ o sistema mostra uma abertura com o ícone do app (um dos desenhos) antes do
+    app. Somada à tela de carregamento, parecia que a entrada aparecia duas vezes nas aberturas
+    do zero. Aqui a abertura do sistema fica só no papel, sem ícone.
+    -->
+    <style name="Theme.DiarioJaque" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground">@color/paper</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/paper</item>
+    </style>
+</resources>

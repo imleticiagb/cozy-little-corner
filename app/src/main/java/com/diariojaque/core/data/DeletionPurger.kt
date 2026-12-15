@@ -20,6 +20,10 @@ class DeletionPurger(private val context: Context, private val db: AppDatabase) 
         val covers = media.deletedBefore(cutoff).mapNotNull { it.coverLocalPath }
         media.purgeDeleted(cutoff)
         covers.forEach { File(context.filesDir, it).delete() }
+        val albums = db.albumDao()
+        val albumCovers = albums.deletedBefore(cutoff).mapNotNull { it.coverLocalPath }
+        albums.purgeDeleted(cutoff)
+        albumCovers.forEach { File(context.filesDir, it).delete() }
     }
 
     companion object {

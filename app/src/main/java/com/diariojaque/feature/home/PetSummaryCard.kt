@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.semantics
 import com.diariojaque.core.data.Progress
 import com.diariojaque.core.theme.SketchTheme
@@ -36,11 +37,13 @@ fun PetSummaryCard(progress: Progress, onOpen: () -> Unit, modifier: Modifier = 
             BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 // Recorte do quarto que acompanha o bichinho, na escala da Casinha (FR-118).
                 val width = ((maxWidth.value.toInt()) / Camera.SCALE).coerceAtMost(SceneScale.ROOM_WIDTH_PX)
+                // Cantos arredondados, sem moldura.
                 HouseScene(
                     pet = pet,
                     items = progress.items,
                     scale = Camera.SCALE,
                     viewport = width to CARD_HEIGHT_PX,
+                    modifier = Modifier.clip(SketchTheme.shapes.card16),
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(SketchTheme.spacing.half)) {

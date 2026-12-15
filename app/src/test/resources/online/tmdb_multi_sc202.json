@@ -1,0 +1,17 @@
+{
+  "page": 1,
+  "results": [
+    {"id": 129, "media_type": "movie", "title": "A Viagem de Chihiro", "original_title": "千と千尋の神隠し", "release_date": "2001-07-20", "genre_ids": [16, 10751, 14], "original_language": "ja", "overview": "Chihiro entra num mundo de espíritos.", "poster_path": "/chihiro.jpg", "expected": "MOVIE"},
+    {"id": 496243, "media_type": "movie", "title": "Parasita", "original_title": "기생충", "release_date": "2019-05-30", "genre_ids": [35, 53, 18], "original_language": "ko", "overview": "Uma família pobre se infiltra na casa de uma família rica.", "poster_path": "/parasita.jpg", "expected": "MOVIE"},
+    {"id": 194, "media_type": "movie", "title": "O Fabuloso Destino de Amélie Poulain", "original_title": "Le Fabuleux Destin d'Amélie Poulain", "release_date": "2001-04-25", "genre_ids": [35, 10749], "original_language": "fr", "overview": "Amélie decide mudar a vida das pessoas ao seu redor.", "poster_path": "/amelie.jpg", "expected": "MOVIE"},
+    {"id": 666, "media_type": "movie", "title": "Central do Brasil", "original_title": "Central do Brasil", "release_date": "1998-04-03", "genre_ids": [18], "original_language": "pt", "overview": "Dora escreve cartas para analfabetos na estação.", "poster_path": "/central.jpg", "expected": "MOVIE"},
+    {"id": 372058, "media_type": "movie", "title": "Your Name.", "original_title": "君の名は。", "release_date": "2016-08-26", "genre_ids": [16, 10749, 18], "original_language": "ja", "overview": "Dois jovens trocam de corpo em sonhos.", "poster_path": "/yourname.jpg", "expected": "MOVIE"},
+    {"id": 1396, "media_type": "tv", "name": "Breaking Bad", "original_name": "Breaking Bad", "first_air_date": "2008-01-20", "genre_ids": [18, 80], "original_language": "en", "origin_country": ["US"], "overview": "Um professor de química muda de vida.", "poster_path": "/bb.jpg", "expected": "SERIES"},
+    {"id": 70523, "media_type": "tv", "name": "Dark", "original_name": "Dark", "first_air_date": "2017-12-01", "genre_ids": [80, 18, 9648], "original_language": "de", "origin_country": ["DE"], "overview": "O sumiço de uma criança revela segredos de quatro famílias.", "poster_path": "/dark.jpg", "expected": "SERIES"},
+    {"id": 31910, "media_type": "tv", "name": "Mushi-Shi", "original_name": "蟲師", "first_air_date": "2005-10-23", "genre_ids": [16, 18, 9648], "original_language": "ja", "origin_country": ["JP"], "overview": "Ginko viaja estudando os mushi.", "poster_path": "/mushishi.jpg", "expected": "ANIME"},
+    {"id": 31911, "media_type": "tv", "name": "Fullmetal Alchemist: Brotherhood", "original_name": "鋼の錬金術師 FULLMETAL ALCHEMIST", "first_air_date": "2009-04-05", "genre_ids": [16, 10759, 10765], "original_language": "ja", "origin_country": ["JP"], "overview": "Dois irmãos buscam a pedra filosofal.", "poster_path": "/fma.jpg", "expected": "ANIME"},
+    {"id": 94796, "media_type": "tv", "name": "Pousando no Amor", "original_name": "사랑의 불시착", "first_air_date": "2019-12-14", "genre_ids": [35, 18], "original_language": "ko", "origin_country": ["KR"], "overview": "Uma herdeira sul-coreana cai de parapente na Coreia do Norte.", "poster_path": "/cloy.jpg", "expected": "DORAMA"}
+  ],
+  "total_pages": 1,
+  "total_results": 10
+}

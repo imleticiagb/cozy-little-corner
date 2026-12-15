@@ -26,4 +26,8 @@ data class MediaItemEntity(
     @ColumnInfo(name = "created_at") val createdAt: Instant,
     @ColumnInfo(name = "updated_at") val updatedAt: Instant,
     @ColumnInfo(name = "deleted_at") val deletedAt: Instant? = null,
+    /** Sinopse (spec 003 FR-213), até 2000 caracteres; nula nas obras antigas. */
+    val synopsis: String? = null,
+    /** `"movie:<id>"`/`"tv:<id>"` do TMDB, só para avisar repetidos; nunca exibido. */
+    @ColumnInfo(name = "tmdb_ref") val tmdbRef: String? = null,
 )

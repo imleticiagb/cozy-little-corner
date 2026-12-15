@@ -93,13 +93,16 @@ class MediaAndDiaryScreensTest {
         compose.onNode(hasContentDescription("Buscar por título")).performTextReplacement("mus")
         compose.awaitCondition { compose.countText("Amélie") == 0 }
         assertEquals(1, compose.countText("Música Viva"))
+        // Filtros num menu: fica aberto para combinar; toque fora fecha.
+        compose.onNode(hasContentDescription("Filtros: Filtros")).performClick()
         compose.onNodeWithText("Apenas favoritos").performClick()
         compose.awaitCondition { compose.countText("Música Viva") == 0 }
-        compose.onNodeWithText("Mushishi").assertIsDisplayed()
         compose.onNodeWithText("Filme").performClick()
         compose.waitForText("Nada encontrado com esses filtros.")
-        compose.onNodeWithText("Limpar filtros").performClick()
-        compose.waitForText("Amélie")
+        // Desmarcar no próprio menu volta a mostrar tudo o que bate com a busca.
+        compose.onNodeWithText("Filme").performClick()
+        compose.onNodeWithText("Apenas favoritos").performClick()
+        compose.waitForText("Música Viva")
     }
 
     @Test
@@ -185,5 +188,26 @@ class MediaAndDiaryScreensTest {
         compose.waitForText("1 de 2 itens", substring = true)
         val items = runBlocking { env.diary.entries(DiaryQuery()).first().single().items }
         assertEquals(listOf(true, false), items.map { it.done })
+    }
+
+    /** "Todos" só mostra; cada aba de tipo tem o seu botão de adicionar. */
+    @Test
+    fun eachDiaryTabHasItsOwnAddButton() {
+        var created: DiaryEntryType? = null
+        val vm = DiaryViewModel(env.diary, env.time)
+        compose.setContent {
+            SketchbookTheme(reducedMotion = true) { DiaryScreen(onCreate = { created = it }, onOpen = { _, _ -> }, viewModel = vm) }
+        }
+        compose.waitForText("As páginas ainda estão em branco.")
+        assertEquals(0, compose.countText("Adicionar", substring = true))
+        compose.onNodeWithText("Notas").performClick()
+        compose.onNodeWithText("Adicionar nota").performClick()
+        assertEquals(DiaryEntryType.NOTE, created)
+        compose.onNodeWithText("Lembretes").performClick()
+        compose.onNodeWithText("Adicionar lembrete").performClick()
+        assertEquals(DiaryEntryType.REMINDER, created)
+        compose.onNodeWithText("Listas").performClick()
+        compose.onNodeWithText("Adicionar lista").performClick()
+        assertEquals(DiaryEntryType.LIST, created)
     }
 }

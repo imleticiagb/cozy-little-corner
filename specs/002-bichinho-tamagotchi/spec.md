@@ -59,6 +59,15 @@ substituído.
   noite foi escurecido e azulado, menos a janela e a luz da lua no chão. Bichinhos e itens dos
   packs seguem sem recoloração.
 
+### Session 2026-12-09
+
+- Q: O que muda na aparência da Casinha e do Início? → A: As ações de cuidado ficam num menu
+  "Cuidar de {nome}" (os quatro botões ocupavam meia tela). A prévia do bichinho no Início e os
+  desenhos de referência ganham cantos arredondados, sem moldura (o esfumado fica só na cena
+  noturna). A prateleira e as velas passam a ser de parede; itens guardados fora da sua área
+  voltam para a posição inicial. A telinha da Casinha deixa o bichinho perto do pé da janela,
+  para aparecer também o pé da parede com quadros e prateleiras.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Cuidar do bichinho no aparelho de tamagotchi (Priority: P1)

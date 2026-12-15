@@ -41,6 +41,7 @@ import com.diariojaque.feature.wellness.water.WaterHistoryViewModel
 import com.diariojaque.feature.wellness.water.WaterScreen
 import com.diariojaque.feature.wellness.water.WaterViewModel
 import com.diariojaque.testing.TestEnv
+import com.diariojaque.testing.seedListens
 import com.diariojaque.testing.awaitCondition
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.Instant
@@ -120,6 +121,174 @@ class ScreensScreenshotTest {
         fill()
         val vm = MedicationsViewModel(env.medications, env.time)
         shoot("medications", ThemeMode.DARK, { vm.doses.value?.isNotEmpty() == true }) { MedicationsScreen({}, {}, {}, viewModel = vm) }
+    }
+
+    /** Spec 003 T032: Configurações com a seção "Serviços online" (histórico ligado, com o nome). */
+    @Test
+    fun settingsLight() {
+        runBlocking { env.settings.setOnline(com.diariojaque.core.online.OnlineService.TMDB, true) }
+        val vm = com.diariojaque.feature.settings.SettingsViewModel(
+            env.settings, { true }, env.listening,
+        ) { true }
+        // Conta falsa e desconectada: a captura não depende de o google-services.json existir.
+        val account = com.diariojaque.feature.account.AccountViewModel(
+            com.diariojaque.testing.FakeAccountGateway(), com.diariojaque.testing.FakeCloudStore(com.diariojaque.testing.FakeCloudBackend()), env.settings,
+        )
+        shoot("settings", ThemeMode.LIGHT, { vm.state.value.onlineTmdb }) {
+            com.diariojaque.feature.settings.SettingsScreen(onBack = {}, viewModel = vm, accountViewModel = account)
+        }
+    }
+
+    /** Spec 004 T033: seção de conta com a pessoa conectada (apelido, código, amizades). */
+    private fun accountSettings(name: String, mode: ThemeMode, signedIn: Boolean) {
+        val backend = com.diariojaque.testing.FakeCloudBackend()
+        val gateway = com.diariojaque.testing.FakeAccountGateway()
+        if (signedIn) {
+            runBlocking { env.settings.setAccountProfile("Leti", "ABCDEF12", "leti@example.com") }
+            backend.profiles["uid-leti"] = com.diariojaque.core.cloud.Profile("uid-leti", "Leti", "ABCDEF12")
+            backend.profiles["uid-amiga"] = com.diariojaque.core.cloud.Profile("uid-amiga", "Bia", "QRST2345")
+            backend.requests += "uid-amiga" to "uid-leti"
+            gateway.signInAs(com.diariojaque.core.cloud.Session("uid-leti", "leti@example.com", "Letícia"))
+        }
+        val account = com.diariojaque.feature.account.AccountViewModel(gateway, com.diariojaque.testing.FakeCloudStore(backend), env.settings)
+        val settingsVm = com.diariojaque.feature.settings.SettingsViewModel(env.settings)
+        shoot(name, mode, { !signedIn || account.ui.value.profile != null && account.pendingRequests.value == 1 }) {
+            com.diariojaque.feature.settings.SettingsScreen(onBack = {}, viewModel = settingsVm, accountViewModel = account)
+        }
+    }
+
+    @Test
+    fun settingsAccountSignedOutLight() = accountSettings("settings_account_out", ThemeMode.LIGHT, signedIn = false)
+
+    @Test
+    fun settingsAccountLight() = accountSettings("settings_account", ThemeMode.LIGHT, signedIn = true)
+
+    @Test
+    fun settingsAccountDark() = accountSettings("settings_account", ThemeMode.DARK, signedIn = true)
+
+    /** Spec 004 T041: Amizades com pedido recebido, enviado e uma amiga; Início com o cartão. */
+    private fun friendsWorld(): Pair<com.diariojaque.testing.FakeAccountGateway, com.diariojaque.testing.FakeCloudBackend> {
+        val backend = com.diariojaque.testing.FakeCloudBackend()
+        val gateway = com.diariojaque.testing.FakeAccountGateway()
+        runBlocking { env.settings.setAccountProfile("Leti", "ABCDEF12", "leti@example.com") }
+        listOf("uid-leti" to "Leti", "uid-bia" to "Bia", "uid-carol" to "Carol", "uid-duda" to "Duda").forEachIndexed { i, (uid, nick) ->
+            backend.profiles[uid] = com.diariojaque.core.cloud.Profile(uid, nick, "ABCDEF1$i")
+        }
+        backend.friendships += com.diariojaque.domain.social.PairId.of("uid-leti", "uid-bia")
+        backend.requests += "uid-carol" to "uid-leti"
+        backend.requests += "uid-leti" to "uid-duda"
+        gateway.signInAs(com.diariojaque.core.cloud.Session("uid-leti", "leti@example.com", "Letícia"))
+        return gateway to backend
+    }
+
+    private fun friends(mode: ThemeMode) {
+        val (gateway, backend) = friendsWorld()
+        val vm = com.diariojaque.feature.friends.FriendsViewModel(gateway, com.diariojaque.testing.FakeCloudStore(backend), env.settings)
+        shoot("friends", mode, { vm.relations.value.friends.isNotEmpty() && vm.relations.value.received.isNotEmpty() }) {
+            com.diariojaque.feature.friends.FriendsScreen(onBack = {}, viewModel = vm)
+        }
+    }
+
+    @Test
+    fun friendsLight() = friends(ThemeMode.LIGHT)
+
+    @Test
+    fun friendsDark() = friends(ThemeMode.DARK)
+
+    @Test
+    fun friendsEmptyLight() {
+        val backend = com.diariojaque.testing.FakeCloudBackend()
+        val gateway = com.diariojaque.testing.FakeAccountGateway()
+        runBlocking { env.settings.setAccountProfile("Leti", "ABCDEF12", null) }
+        gateway.signInAs(com.diariojaque.core.cloud.Session("uid-leti", null, "Letícia"))
+        val vm = com.diariojaque.feature.friends.FriendsViewModel(gateway, com.diariojaque.testing.FakeCloudStore(backend), env.settings)
+        shoot("friends_empty", ThemeMode.LIGHT, { vm.me.value != null }) {
+            com.diariojaque.feature.friends.FriendsScreen(onBack = {}, viewModel = vm)
+        }
+    }
+
+    @Test
+    fun homeWithFriendLight() {
+        fill()
+        val (gateway, backend) = friendsWorld()
+        val home = HomeViewModel(env.homeSummary, env.water, env.time)
+        val friends = com.diariojaque.feature.friends.FriendsViewModel(gateway, com.diariojaque.testing.FakeCloudStore(backend), env.settings)
+        shoot("home_friend", ThemeMode.LIGHT, { home.summary.value != null && friends.relations.value.friends.isNotEmpty() }) {
+            HomeScreen(HomeActions(), home, friends)
+        }
+    }
+
+    @Test
+    fun nicknameSheetLight() {
+        shoot("nickname_sheet", ThemeMode.LIGHT, { true }) {
+            com.diariojaque.feature.account.NicknameSheet(draft = "Letícia", error = null, onChange = {}, onSave = {}, onDismiss = {})
+        }
+    }
+
+    /** Spec 003 T042: cadastro de obra com resultados do TMDB e com o pedido de consentimento. */
+    @Test
+    fun mediaEditSearchLight() {
+        runBlocking { env.settings.setOnline(com.diariojaque.core.online.OnlineService.TMDB, true) }
+        val http = com.diariojaque.testing.FakeHttp { 200 to com.diariojaque.testing.fixture("tmdb_multi_mushishi.json") }
+        val vm = com.diariojaque.feature.media.MediaEditViewModel(
+            env.media, null, com.diariojaque.core.online.OnlineServices(env.settings, http.client, "token-falso"), env.settings,
+        )
+        vm.search?.onQueryChange("mushishi")
+        shoot("media_edit_search", ThemeMode.LIGHT, { vm.search?.ui?.value?.results?.isNotEmpty() == true }) {
+            com.diariojaque.feature.media.MediaEditScreen(id = null, onDone = {}, viewModel = vm)
+        }
+    }
+
+    @Test
+    fun mediaEditConsentDark() {
+        val http = com.diariojaque.testing.FakeHttp()
+        val vm = com.diariojaque.feature.media.MediaEditViewModel(
+            env.media, null, com.diariojaque.core.online.OnlineServices(env.settings, http.client, "token-falso"), env.settings,
+        )
+        vm.search?.onFocus()
+        shoot("media_edit_consent", ThemeMode.DARK, { vm.search?.ui?.value?.needsConsent == true }) {
+            com.diariojaque.feature.media.MediaEditScreen(id = null, onDone = {}, viewModel = vm)
+        }
+    }
+
+    /** Spec 003 T053 e T059: aba Música (álbuns, vazia, histórico) e cadastro de álbum. */
+    private fun music(
+        name: String,
+        mode: ThemeMode,
+        access: Boolean = true,
+        listens: Boolean = false,
+        view: com.diariojaque.feature.music.MusicView = com.diariojaque.feature.music.MusicView.PLAYED,
+        ready: (com.diariojaque.feature.music.HistoryViewModel) -> Boolean,
+    ) {
+        if (listens) env.seedListens()
+        val history = com.diariojaque.feature.music.HistoryViewModel(
+            env.listening, env.settings,
+            kotlinx.coroutines.flow.MutableStateFlow(if (listens) com.diariojaque.testing.playingIvy else null), env.time,
+        ) { access }
+        history.setView(view)
+        shoot(name, mode, { ready(history) }) { com.diariojaque.feature.music.MusicScreen(viewModel = history) }
+    }
+
+    @Test
+    fun musicEmptyLight() = music("music_empty", ThemeMode.LIGHT) { h -> h.days.value?.isEmpty() == true }
+
+    @Test
+    fun musicHistoryConsentLight() = music("music_history_consent", ThemeMode.LIGHT, access = false) { h -> h.days.value != null }
+
+    @Test
+    fun musicHistoryLight() = music("music_history", ThemeMode.LIGHT, listens = true) { h -> h.days.value?.isNotEmpty() == true }
+
+    @Test
+    fun musicHistoryDark() = music("music_history", ThemeMode.DARK, listens = true) { h -> h.days.value?.isNotEmpty() == true }
+
+    @Test
+    fun musicTopTracksLight() = music("music_top_tracks", ThemeMode.LIGHT, listens = true, view = com.diariojaque.feature.music.MusicView.TRACKS) { h ->
+        h.topTracks.value.isNotEmpty() && h.scrobbles.value != null
+    }
+
+    @Test
+    fun musicTopAlbumsDark() = music("music_top_albums", ThemeMode.DARK, listens = true, view = com.diariojaque.feature.music.MusicView.ALBUMS) { h ->
+        h.topAlbums.value.isNotEmpty() && h.scrobbles.value != null
     }
 
     @Test

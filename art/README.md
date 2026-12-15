@@ -85,7 +85,7 @@ entrar no APK.
 
 Versões grátis, baixadas em 2026-12-07. Licenças copiadas das páginas do itch.io nessa data.
 Todos proíbem redistribuir os arquivos; por isso o repositório não pode ser público
-(Princípio XIV).
+(Princípio XIV). O envio particular do APK à amiga está registrado no fim deste arquivo.
 
 | Pasta | Pack | Autor e fonte | Licença (versão grátis) |
 |---|---|---|---|
@@ -108,11 +108,25 @@ Todos proíbem redistribuir os arquivos; por isso o repositório não pode ser p
 | `ref-cabelo-coral.jpg` | cabelo coral longo, mão no rosto, orelha pontuda |
 | `ref-abraco-lua.jpg` | figura abraçando a lua sobre fundo escuro |
 
-- **Origem: desconhecida.** Busca reversa em 2026-12-07: o Google Lens encontrou
-  `ref-elfo-gola-alta.jpg` no Duitang como avatar, com crédito "ins: conyang_316". A busca no
-  perfil de @conyang_316 (portfólio e Instagram) não encontrou nenhum dos quatro desenhos, e o
-  estilo dela é diferente. Há sinais de que possam ter sido gerados por IA (mesmo formato
-  960 × 960, textura uniforme, anatomia que se desfaz).
-- **Permissão:** nenhuma confirmada.
-- **Restrição:** só uso pessoal. Enquanto estes arquivos estiverem no APK ou no repositório, o
-  APK e o repositório MUST NOT ser distribuídos publicamente (Princípio XIV).
+- **Origem:** gerados por IA, segundo a autora (declaração de 2026-12-09). Busca reversa em
+  2026-12-07: o Google Lens encontrou `ref-elfo-gola-alta.jpg` no Duitang como avatar, com
+  crédito "ins: conyang_316". A busca no perfil de @conyang_316 (portfólio e Instagram) não
+  encontrou nenhum dos quatro desenhos, e o estilo dela é diferente; os sinais (mesmo formato
+  960 × 960, textura uniforme, anatomia que se desfaz) batem com a declaração da autora.
+- **Restrição:** uso pessoal. O APK e o repositório MUST NOT ser distribuídos publicamente
+  (Princípio XIV).
+
+### Envio particular à amiga (decisão da autora, 2026-12-09)
+
+A constituição v1.7.0 permite enviar o APK, em particular e sem custo, a uma única amiga da
+autora, para as duas usarem a amizade (spec 004). A autora decidiu que isso cabe:
+
+- nas licenças **não comerciais** da shubibubi e da Kelano Studio (nenhuma venda, nenhum uso
+  comercial, os arquivos não são redistribuídos como pack, só dentro do app);
+- na licença da Elthen (permite uso comercial e não comercial);
+- nos desenhos de referência, gerados por IA segundo a autora.
+
+**Ressalva assumida pela autora:** a versão grátis da ToffeeCraft diz "uso pessoal; não
+redistribuir". Enviar o APK à amiga é um uso além do pessoal estrito; a autora registrou que
+assume essa ressalva. Qualquer outra pessoa além da amiga exige uma nova emenda da constituição
+(e, para a ToffeeCraft, a licença paga ou trocar esses itens).
